@@ -44,27 +44,29 @@
 </head>
 <body>
 
+<a class="skip-link" href="#content">Skip to main content</a>
 <header>
     <button class="logo" data-action="home" aria-label="Tallfind home">Tall<em>find</em></button>
     <nav class="header-nav" aria-label="Directory sections">
-        <div role="tablist">
-            <button class="pill pill-sm on" id="tab-home"  role="tab" aria-selected="true"  data-action="tab" data-tab="home">Home</button>
-            <button class="pill pill-sm"    id="tab-men"   role="tab" aria-selected="false" data-action="tab" data-tab="men">Men's</button>
-            <button class="pill pill-sm"    id="tab-women" role="tab" aria-selected="false" data-action="tab" data-tab="women">Women's</button>
-        </div>
+        <a class="pill pill-sm on" id="tab-home" href="/" aria-current="page" data-action="tab" data-tab="home">Home</a>
+        <a class="pill pill-sm" id="tab-men" href="/?tab=men" data-action="tab" data-tab="men">Men's</a>
+        <a class="pill pill-sm" id="tab-women" href="/?tab=women" data-action="tab" data-tab="women">Women's</a>
         <a class="pill pill-sm" href="resources/index.html">Resources</a>
     </nav>
-    <div class="search-wrap">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <label for="searchInput" class="sr-only">Search stores</label>
-        <input type="text" id="searchInput" placeholder="Search by store, size, inseam...">
-    </div>
+    <form class="search-wrap" role="search" id="storeSearch">
+        <label for="searchInput" class="sr-only" id="searchLabel">Search men's stores</label>
+        <input type="search" id="searchInput" placeholder="Search men's stores">
+        <button type="submit" aria-label="Search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </button>
+    </form>
     <div class="header-actions">
-        <button class="pill pill-ghost pill-sm" data-action="open-modal">+<span class="btn-label"> Submit</span></button>
-        <button class="pill pill-ghost pill-sm" data-action="open-feedback">&#x2709;<span class="btn-label"> Feedback</span></button>
+        <button class="pill pill-ghost pill-sm" data-action="open-modal" aria-haspopup="dialog" aria-controls="modalOverlay" aria-label="Submit a Store">Submit</button>
+        <button class="pill pill-ghost pill-sm" data-action="open-feedback" aria-haspopup="dialog" aria-controls="feedbackOverlay" aria-label="Feedback">Feedback</button>
     </div>
 </header>
 
+<main id="content" tabindex="-1">
 <!-- HOMEPAGE -->
 <div id="homepageSection">
     <div id="homepageContent">
@@ -79,14 +81,14 @@
 
 <div class="wrap">
     <!-- DIRECTORY -->
-    <main id="mainContent" style="display:none">
+    <div id="mainContent" style="display:none">
         <div class="dir-hero">
-            <h1 class="dir-title" id="dirTitle">Men's Tall</h1>
+            <h1 class="dir-title" id="dirTitle" tabindex="-1">Men's Tall</h1>
             <p class="dir-meta" id="dirMeta"></p>
         </div>
 
         <div class="toolbar">
-            <div class="filter-pills">
+            <div class="filter-pills" role="group" aria-label="Store filters">
                 <button class="pill pill-sm on"  id="f-all"          data-action="filter" data-filter="all">All</button>
                 <button class="pill pill-sm"     id="f-tallSpecific"  data-action="filter" data-filter="tallSpecific">Tall-Only ★</button>
                 <button class="pill pill-sm"     id="f-hasTops"       data-action="filter" data-filter="hasTops">Tops</button>
@@ -100,12 +102,12 @@
                     <option value="az">A–Z (flat)</option>
                     <option value="inseam">Longest inseam</option>
                 </select>
-                <span class="store-count" id="storeCount"></span>
+                <span class="store-count" id="storeCount" role="status" aria-atomic="true"></span>
                 <button class="clear-btn" id="clearBtn" style="display:none" data-action="clear">Clear all</button>
             </div>
         </div>
 
-        <div class="inseam-row" id="inseamRow">
+        <div class="inseam-row" id="inseamRow" role="group" aria-label="Minimum inseam in inches">
             <span class="inseam-label">Min. inseam</span>
             <button class="pill pill-sm on" data-ins="0"  data-action="inseam">Any</button>
             <button class="pill pill-sm"    data-ins="34" data-action="inseam">34"+</button>
@@ -117,83 +119,86 @@
 
         <div class="grid" id="storeGrid"></div>
         <div class="no-results" id="noResults" style="display:none">No stores match your current filters. Try broadening your search or <button class="text-link" data-action="clear">clearing all filters</button>.</div>
-    </main>
+    </div>
 </div>
+</main>
+<footer class="hp-footer" id="homeFooter" hidden></footer>
 
 <!-- SUBMIT MODAL -->
-<div class="modal-overlay" id="modalOverlay" aria-hidden="true" role="dialog" aria-labelledby="modalTitle">
+<dialog class="modal-overlay" id="modalOverlay" aria-labelledby="modalTitle">
     <div class="modal">
         <div class="modal-header">
             <h2 class="modal-title" id="modalTitle">Submit a Store</h2>
-            <button class="modal-close" aria-label="Close" data-action="close-modal">&#xd7;</button>
+            <button class="modal-close" autofocus aria-label="Close" data-action="close-modal"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
         </div>
-        <p class="modal-sub">Know a store with genuine tall sizing that we're missing? Submit it below and our team will review it for inclusion.</p>
-        <div id="formSuccess" class="form-success">
+        <p class="modal-sub">Know a store with genuine tall sizing that we're missing? Submit it below and our team will review it for inclusion. Fields marked * are required.</p>
+        <div id="formSuccess" class="form-success" tabindex="-1">
             Thank you!
             <p>We'll review this store and add it to the directory if it meets our criteria.</p>
         </div>
         <form id="submitForm" action="https://formspree.io/f/mojpvnol" method="POST">
-            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:0;width:0;opacity:0">
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
             <div class="form-row">
                 <div class="form-group">
-                    <label class="form-label">Store Name *</label>
-                    <input class="form-input" name="store_name" placeholder="e.g. Gap" required>
+                    <label class="form-label" for="storeName">Store Name *</label>
+                    <input class="form-input" id="storeName" name="store_name" placeholder="e.g. Gap" required>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Website URL *</label>
-                    <input class="form-input" name="url" type="url" placeholder="https://..." required>
+                    <label class="form-label" for="storeUrl">Website URL *</label>
+                    <input class="form-input" id="storeUrl" name="url" type="url" placeholder="https://..." required>
                 </div>
             </div>
             <div class="form-row">
                 <div class="form-group">
-                    <label class="form-label">Section</label>
-                    <select class="form-select" name="section">
+                    <label class="form-label" for="storeSection">Section</label>
+                    <select class="form-select" id="storeSection" name="section">
                         <option value="men">Men's</option>
                         <option value="women">Women's</option>
                         <option value="both">Both</option>
                     </select>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Max Inseam / Bottom Sizes</label>
-                    <input class="form-input" name="inseam" placeholder='e.g. 38" or sizes 0-20'>
+                    <label class="form-label" for="storeInseam">Max Inseam / Bottom Sizes</label>
+                    <input class="form-input" id="storeInseam" name="inseam" placeholder='e.g. 38" or sizes 0-20'>
                 </div>
             </div>
             <div class="form-group">
-                <label class="form-label">Tall Top Sizes</label>
-                <input class="form-input" name="top_sizes" placeholder="e.g. Tall S-3XL">
+                <label class="form-label" for="storeTopSizes">Tall Top Sizes</label>
+                <input class="form-input" id="storeTopSizes" name="top_sizes" placeholder="e.g. Tall S-3XL">
             </div>
             <label class="form-check">
                 <input type="checkbox" name="tall_specific" value="yes">
                 <span>This store is tall-specific (entire store designed for tall people)</span>
             </label>
             <div class="form-group">
-                <label class="form-label">Notes</label>
-                <textarea class="form-textarea" name="notes" placeholder="Anything else worth knowing: quality, selection gaps, international shipping, etc."></textarea>
+                <label class="form-label" for="storeNotes">Notes</label>
+                <textarea class="form-textarea" id="storeNotes" name="notes" placeholder="Anything else worth knowing: quality, selection gaps, international shipping, etc."></textarea>
             </div>
-            <button type="submit" class="form-submit">Submit Store</button>
+            <p role="alert" tabindex="-1"></p>
+            <button type="submit" class="form-submit" aria-live="polite">Submit Store</button>
             <p class="form-note">All submissions are reviewed before being added. No account required.</p>
         </form>
     </div>
-</div>
+</dialog>
 
 <!-- FEEDBACK MODAL -->
-<div class="modal-overlay" id="feedbackOverlay" aria-hidden="true" role="dialog" aria-labelledby="feedbackTitle">
+<dialog class="modal-overlay" id="feedbackOverlay" aria-labelledby="feedbackTitle">
     <div class="modal">
         <div class="modal-header">
             <h2 class="modal-title" id="feedbackTitle">Site Feedback</h2>
-            <button class="modal-close" aria-label="Close" data-action="close-feedback">&#xd7;</button>
+            <button class="modal-close" autofocus aria-label="Close" data-action="close-feedback"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
         </div>
-        <p class="modal-sub">Found an error, missing a store, or have an idea to improve Tallfind? We'd love to hear it.</p>
-        <div id="feedbackSuccess" class="form-success">
+        <p class="modal-sub">Found an error, missing a store, or have an idea to improve Tallfind? We'd love to hear it. Fields marked * are required.</p>
+        <div id="feedbackSuccess" class="form-success" tabindex="-1">
             Feedback received
             <p>Thank you for helping improve Tallfind.</p>
         </div>
         <form id="feedbackForm" action="https://formspree.io/f/xgopvljl" method="POST">
             <input type="hidden" name="_subject" value="Tallfind Feedback">
-            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:0;width:0;opacity:0">
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
             <div class="form-group">
-                <label class="form-label">What kind of feedback?</label>
-                <select class="form-select" name="type">
+                <label class="form-label" for="feedbackType">What kind of feedback?</label>
+                <select class="form-select" id="feedbackType" name="type">
                     <option value="suggestion">Suggestion</option>
                     <option value="missing_store">Missing store</option>
                     <option value="wrong_info">Wrong info</option>
@@ -202,17 +207,18 @@
                 </select>
             </div>
             <div class="form-group">
-                <label class="form-label">Your feedback *</label>
-                <textarea class="form-textarea" name="feedback" placeholder="Tell us what's on your mind..." required></textarea>
+                <label class="form-label" for="feedbackMessage">Your feedback *</label>
+                <textarea class="form-textarea" id="feedbackMessage" name="feedback" placeholder="Tell us what's on your mind..." required></textarea>
             </div>
             <div class="form-group">
-                <label class="form-label">Email (optional, if you'd like a reply)</label>
-                <input class="form-input" name="email" type="email" placeholder="you@example.com">
+                <label class="form-label" for="feedbackEmail">Email (optional, if you'd like a reply)</label>
+                <input class="form-input" id="feedbackEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com">
             </div>
-            <button type="submit" class="form-submit">Send Feedback</button>
+            <p role="alert" tabindex="-1"></p>
+            <button type="submit" class="form-submit" aria-live="polite">Send Feedback</button>
         </form>
     </div>
-</div>
+</dialog>
 
 <script src="assets/affiliate.js"></script>
 <script src="assets/shared.js"></script>

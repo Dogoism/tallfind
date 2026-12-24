@@ -97,23 +97,13 @@ function pushTabURL() {
 function applyURLStateToUI(st) {
     document.getElementById('searchInput').value = st.q;
     listSort = st.sort;
-    minInseam = st.ins;
-    ['favorites', 'tallSpecific', 'hasTops', 'hasBottoms'].forEach(k => {
-        AF[k] = st.ft.includes(k);
-        const el = document.getElementById('f-' + k);
-        if (el) el.classList.toggle('on', AF[k]);
-    });
-    const any = Object.values(AF).some(Boolean);
-    const fAll = document.getElementById('f-all');
-    if (fAll) fAll.classList.toggle('on', !any);
-    document.querySelectorAll('[data-ins]').forEach(b =>
-        b.classList.toggle('on', +b.dataset.ins === st.ins));
+    minInseam = tab === 'men' ? st.ins : 0;
+    Object.keys(AF).forEach(k => { AF[k] = st.ft.includes(k); });
     const sel = document.getElementById('sortSelect');
     if (sel) {
         syncSortSelectOptions();
         sel.value = listSort;
     }
-    updateClear();
 }
 
 function syncSortSelectOptions() {
@@ -135,15 +125,38 @@ function normalizeTab(v) {
 
 // ── FAVORITES ────────────────────────────────────────────────────────────────
 function getFavs() {
-    try { return JSON.parse(localStorage.getItem('tallfind_favs') || '[]'); } catch { return []; }
+    try {
+        const saved = JSON.parse(localStorage.getItem('tallfind_favs') || '[]');
+        return Array.isArray(saved) ? saved : [];
+    } catch { return []; }
 }
 function setFavs(arr) { localStorage.setItem('tallfind_favs', JSON.stringify(arr)); }
-function toggleFav(name) {
+function toggleFav(button) {
+    const name = button.dataset.favName;
     const favs = getFavs();
     const idx = favs.indexOf(name);
     if (idx > -1) favs.splice(idx, 1); else favs.push(name);
-    setFavs(favs);
+    const card = button.closest('.card-wrap');
+    card.querySelector('[role="alert"]')?.remove();
+    try {
+        setFavs(favs);
+    } catch {
+        const error = document.createElement('p');
+        error.setAttribute('role', 'alert');
+        card.appendChild(error);
+        error.textContent = 'Could not update favorites. Check your browser’s site storage settings and try again.';
+        return;
+    }
+    if (!AF.favorites) {
+        button.setAttribute('aria-pressed', String(idx === -1));
+        return;
+    }
+    // Removing a saved store replaces the grid. Keep the user's position.
+    const grid = document.getElementById('storeGrid');
+    const position = [...grid.querySelectorAll('.fav-btn')].indexOf(button);
     render();
+    const remaining = grid.querySelectorAll('.fav-btn');
+    (remaining[position] || remaining[position - 1] || document.getElementById('f-favorites')).focus();
 }
 
 // ── HELPERS ──────────────────────────────────────────────────────────────────
@@ -158,7 +171,7 @@ function safeUrl(url) {
     }
 }
 
-const arrowSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>';
+const arrowSvg = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>';
 
 function generateDesc(s, isMen) {
     if (s.notes) return s.notes;
@@ -222,10 +235,18 @@ function switchTab(t, opts) {
     ['home', 'men', 'women'].forEach(id => {
         const el = document.getElementById('tab-' + id);
         el.classList.toggle('on', tab === id);
-        el.setAttribute('aria-selected', tab === id);
+        if (tab === id) el.setAttribute('aria-current', 'page');
+        else el.removeAttribute('aria-current');
     });
 
+    clearTimeout(_searchTimer);
+    const search = document.getElementById('searchInput');
+    search.placeholder = tab === 'women' ? "Search women's stores" : "Search men's stores";
+    document.getElementById('searchLabel').textContent = search.placeholder;
+    document.getElementById('homeFooter').hidden = tab !== 'home';
     if (tab === 'home') {
+        document.title = 'Tallfind | Reviewed Tall Clothing Directory';
+        search.value = '';
         document.getElementById('homepageSection').style.display = '';
         document.getElementById('mainContent').style.display = 'none';
         renderHomepage();
@@ -243,24 +264,15 @@ function switchTab(t, opts) {
     syncSortSelectOptions();
 
     document.getElementById('dirTitle').textContent = tab === 'men' ? "Men's Tall" : "Women's Tall";
+    document.title = document.getElementById('dirTitle').textContent + ' Clothing | Tallfind';
     document.getElementById('dirMeta').textContent = tab === 'men'
         ? menStores.length + ' hand-checked stores with genuine tall sizing for men 6\'2" and above. Filter by inseam, store type, and more.'
         : womenStores.length + ' hand-checked stores with tall sizing for women 5\'9" and above. Filter by store type, sizing, and more.';
 
     clearFilters(true, !!opts.preserveSearch);
 
-    if (opts.filter) {
-        AF[opts.filter] = true;
-        document.getElementById('f-' + opts.filter).classList.add('on');
-        document.getElementById('f-all').classList.remove('on');
-        updateClear();
-    }
-    if (opts.inseam) {
-        minInseam = opts.inseam;
-        document.querySelectorAll('[data-ins]').forEach(b =>
-            b.classList.toggle('on', +b.dataset.ins === opts.inseam));
-        updateClear();
-    }
+    if (opts.filter) AF[opts.filter] = true;
+    if (opts.inseam) minInseam = opts.inseam;
 
     if (_historyReady && !opts.skipHistory) {
         pushTabURL();
@@ -277,15 +289,15 @@ function renderHomepage() {
 
     var af = (window.Tallfind && window.Tallfind.affiliates) || null;
 
-    var marqueeStores = [], seen = {};
+    var brands = [], seen = {};
     menStores.concat(womenStores).forEach(function(s) {
-        if (!seen[s.name] && s.tallSpecific) { marqueeStores.push(s); seen[s.name] = true; }
+        if (!seen[s.name] && s.tallSpecific) { brands.push(s); seen[s.name] = true; }
     });
     menStores.concat(womenStores).forEach(function(s) {
-        if (!seen[s.name]) { marqueeStores.push(s); seen[s.name] = true; }
+        if (!seen[s.name]) { brands.push(s); seen[s.name] = true; }
     });
-    marqueeStores = marqueeStores.slice(0, 16);
-    var marqueeHTML = marqueeStores.map(function(s) {
+    brands = brands.slice(0, 16);
+    var brandsHTML = brands.map(function(s) {
         var url = af ? af.affiliateUrl(s) : s.url;
         var href = safeUrl(url);
         var safeName = escapeHtml(s.name);
@@ -316,7 +328,7 @@ function renderHomepage() {
     +   '<div class="hp-hero-overlay"></div>'
     +   '<div class="hp-hero-content">'
     +     '<div class="hp-pill">Curated Tall Clothing Directory</div>'
-    +     '<h1>Find brands that actually fit.</h1>'
+    +     '<h1 tabindex="-1">Find brands that actually fit.</h1>'
     +     '<p>A hand-reviewed directory of ' + total + ' tall-friendly stores for men and women. Every store verified, every size range confirmed.</p>'
     +     '<button class="hp-cta" data-action="tab" data-tab="men">Browse the Directory ' + arrowSvg + '</button>'
     +   '</div>'
@@ -327,37 +339,33 @@ function renderHomepage() {
     // ── BROWSE CARDS ──
     + '<div class="hp-section-label">Browse by Category</div>'
     + '<section class="hp-browse-grid">'
-    +   '<div class="hp-browse-card hp-browse-card-sage" role="button" tabindex="0" data-action="tab" data-tab="men">'
+    +   '<a class="hp-browse-card hp-browse-card-sage" href="/?tab=men" data-action="tab" data-tab="men">'
     +     '<div>'
     +       '<h2>Men’s Tall</h2>'
     +       '<p>' + menStores.length + ' vetted stores with inseams up to ' + maxIns + '"</p>'
     +     '</div>'
     +     '<span class="hp-browse-cta">Browse directory ' + arrowSvg + '</span>'
-    +   '</div>'
-    +   '<div class="hp-browse-card hp-browse-card-sand" role="button" tabindex="0" data-action="tab" data-tab="women">'
+    +   '</a>'
+    +   '<a class="hp-browse-card hp-browse-card-sand" href="/?tab=women" data-action="tab" data-tab="women">'
     +     '<div>'
     +       '<h2>Women’s Tall</h2>'
     +       '<p>' + womenStores.length + ' vetted stores with extended length options</p>'
     +     '</div>'
     +     '<span class="hp-browse-cta">Browse directory ' + arrowSvg + '</span>'
-    +   '</div>'
+    +   '</a>'
     + '</section>'
 
-    // ── BRAND MARQUEE ──
-    + '<div class="hp-marquee">'
-    +   '<div class="hp-marquee-track">' + marqueeHTML + marqueeHTML + '</div>'
-    + '</div>'
+    + '<nav class="hp-brands" aria-label="Featured brands">' + brandsHTML + '</nav>';
 
-    // ── FOOTER ──
-    + '<footer class="hp-footer">'
-    +   '<div class="hp-footer-inner">'
+    document.getElementById('homeFooter').innerHTML =
+        '<div class="hp-footer-inner">'
     +     '<div class="hp-footer-grid">'
     +       '<div class="hp-footer-brand">'
     +         '<div class="hp-footer-logo">Tall<em>find</em></div>'
     +         '<p>Curated tall fashion<br>for men and women.</p>'
     +       '</div>'
     +       '<div class="hp-footer-col">'
-    +         '<h5>Directory</h5>'
+    +         '<h2>Directory</h2>'
     +         '<ul>'
     +           '<li><a href="/?tab=men" data-action="tab" data-tab="men">Men’s Tall</a></li>'
     +           '<li><a href="/?tab=women" data-action="tab" data-tab="women">Women’s Tall</a></li>'
@@ -366,7 +374,7 @@ function renderHomepage() {
     +         '</ul>'
     +       '</div>'
     +       '<div class="hp-footer-col">'
-    +         '<h5>Trust</h5>'
+    +         '<h2>Trust</h2>'
     +         '<ul>'
     +           '<li><a href="/about/">About</a></li>'
     +           '<li><a href="/how-we-review/">How We Review</a></li>'
@@ -376,107 +384,92 @@ function renderHomepage() {
     +         '</ul>'
     +       '</div>'
     +       '<div class="hp-footer-col">'
-    +         '<h5>Resources</h5>'
+    +         '<h2>Resources</h2>'
     +         '<ul>'
-    +           '<li><a href="/?modal=submit" data-action="open-modal">Submit a Store</a></li>'
-    +           '<li><a href="/?modal=feedback" data-action="open-feedback">Send Feedback</a></li>'
+    +           '<li><a href="/?modal=submit" data-action="open-modal" aria-haspopup="dialog">Submit a Store</a></li>'
+    +           '<li><a href="/?modal=feedback" data-action="open-feedback" aria-haspopup="dialog">Send Feedback</a></li>'
     +         '</ul>'
     +       '</div>'
     +     '</div>'
     +     '<div class="hp-footer-bottom">'
-    +       '<span>© ' + _now.getFullYear() + ' Tallfind · Some outbound links may be affiliate links. <a href="/how-we-review/#disclosure" style="color:rgba(255,253,246,0.6);text-decoration:underline">How this works</a>.</span>'
-    +       '<span>Data sourced from community research by <a href="https://www.reddit.com/u/wildthingking" target="_blank" rel="noopener" style="color:rgba(255,253,246,0.5);text-decoration:underline">u/wildthingking</a></span>'
+    +       '<span>© ' + _now.getFullYear() + ' Tallfind · Some outbound links may be affiliate links. <a href="/how-we-review/#disclosure">How this works</a>.</span>'
+    +       '<span>Data sourced from community research by <a href="https://www.reddit.com/u/wildthingking" target="_blank" rel="noopener">u/wildthingking</a></span>'
     +     '</div>'
-    +   '</div>'
-    + '</footer>';
+    +   '</div>';
 }
 
 // ── MODALS ───────────────────────────────────────────────────────────────────
-let _activeOverlay = null;
-let _triggerEl = null;
-
-function openOverlay(id) {
-    _triggerEl = document.activeElement;
-    _activeOverlay = id;
-    const el = document.getElementById(id);
-    el.classList.add('open');
-    el.setAttribute('aria-hidden', 'false');
+function openOverlay(id, trigger) {
+    const dialog = document.getElementById(id);
+    // Give the browser a return target even on direct links and pointer activation.
+    const opener = trigger || document.querySelector('header [aria-controls="' + id + '"]');
+    opener.focus({ preventScroll: true });
+    dialog.showModal();
     document.body.style.overflow = 'hidden';
-    setTimeout(() => {
-        const focusable = el.querySelector('button, input, select, textarea, [tabindex]:not([tabindex="-1"])');
-        if (focusable) focusable.focus();
-    }, 50);
 }
-function closeOverlay(id) {
-    _activeOverlay = null;
-    const el = document.getElementById(id);
-    el.classList.remove('open');
-    el.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-    if (_triggerEl && _triggerEl.focus) { _triggerEl.focus(); _triggerEl = null; }
-}
-function openModal()     { openOverlay('modalOverlay'); }
-function closeModal()    { closeOverlay('modalOverlay'); }
-function openFeedback()  { openOverlay('feedbackOverlay'); }
-function closeFeedback() { closeOverlay('feedbackOverlay'); }
 
-if (_BROWSER) document.querySelectorAll('.modal-overlay').forEach(overlay => {
-    overlay.addEventListener('click', e => {
-        if (e.target === overlay && _activeOverlay) closeOverlay(_activeOverlay);
+if (_BROWSER) document.querySelectorAll('.modal-overlay').forEach(dialog => {
+    dialog.addEventListener('click', e => {
+        if (e.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+        if (!document.querySelector('.modal-overlay[open]')) document.body.style.overflow = '';
     });
 });
 
-// Keyboard: Escape, Tab trapping, arrow nav, Enter on role=button
-if (_BROWSER) document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && _activeOverlay) {
-        closeOverlay(_activeOverlay);
-        return;
-    }
-    if (e.key === 'Tab' && _activeOverlay) {
-        const overlay = document.getElementById(_activeOverlay);
-        const focusable = [...overlay.querySelectorAll('button, input, select, textarea, [tabindex]:not([tabindex="-1"])')];
-        if (!focusable.length) return;
-        const first = focusable[0], last = focusable[focusable.length - 1];
-        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-    }
-    if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && document.activeElement?.getAttribute('role') === 'tab') {
-        const tabs = ['home', 'men', 'women'];
-        const idx = tabs.indexOf(tab);
-        const next = e.key === 'ArrowRight' ? (idx + 1) % 3 : (idx + 2) % 3;
-        switchTab(tabs[next]);
-        document.getElementById('tab-' + tabs[next]).focus();
-        e.preventDefault();
-    }
-    if (e.key === 'Enter') {
-        var actionEl = e.target.closest ? e.target.closest('[data-action][role="button"]') : null;
-        if (actionEl) actionEl.click();
-    }
-});
+// Keep correction guidance beside the field after the browser's validation bubble fades.
+function bindFormSubmit(formId, successId) {
+    const form = document.getElementById(formId);
+    const btn = form.querySelector('.form-submit');
+    const defaultLabel = btn.textContent;
+    const submitError = form.querySelector('[role="alert"]');
+    const success = document.getElementById(successId);
+    form.querySelectorAll('[required], [type="email"]').forEach(field => {
+        const error = document.createElement('small');
+        error.id = field.id + 'Error';
+        error.hidden = true;
+        field.after(error);
+        field.setAttribute('aria-describedby', error.id);
+        field.addEventListener('invalid', () => {
+            field.setAttribute('aria-invalid', 'true');
+            if (field.type === 'url') error.textContent = 'Enter a full URL, such as https://example.com.';
+            else if (field.type === 'email') error.textContent = 'Enter an email like name@example.com or leave this field blank.';
+            else error.textContent = 'This field is required.';
+            error.hidden = false;
+        });
+        field.addEventListener('input', () => {
+            if (!field.validity.valid) return;
+            field.removeAttribute('aria-invalid');
+            error.textContent = '';
+            error.hidden = true;
+        });
+    });
 
-// Form submit
-function bindFormSubmit(formId, successId, defaultLabel) {
-    document.getElementById(formId).addEventListener('submit', async function(e) {
+    form.addEventListener('submit', async function(e) {
         e.preventDefault();
-        const btn = this.querySelector('.form-submit');
-        btn.textContent = 'Sending...'; btn.disabled = true;
+        if (btn.hasAttribute('aria-disabled')) return;
+        submitError.textContent = '';
+        btn.textContent = 'Sending...';
+        btn.setAttribute('aria-disabled', 'true');
         try {
-            const res = await fetch(this.action, {
-                method: 'POST', body: new FormData(this),
+            const res = await fetch(form.action, {
+                method: 'POST', body: new FormData(form),
                 headers: { Accept: 'application/json' }
             });
-            if (res.ok) {
-                this.style.display = 'none';
-                document.getElementById(successId).style.display = 'block';
-            } else { throw new Error(); }
+            if (!res.ok) throw new Error();
+            form.hidden = true;
+            success.style.display = 'block';
+            success.focus();
         } catch {
-            btn.textContent = defaultLabel; btn.disabled = false;
-            alert('Something went wrong. Please try again.');
+            btn.textContent = defaultLabel;
+            btn.removeAttribute('aria-disabled');
+            submitError.textContent = 'We could not send this form. Your entries are still here. Please try again.';
+            submitError.focus();
         }
     });
 }
-if (_BROWSER) bindFormSubmit('submitForm', 'formSuccess', 'Submit Store');
-if (_BROWSER) bindFormSubmit('feedbackForm', 'feedbackSuccess', 'Send Feedback');
+if (_BROWSER) bindFormSubmit('submitForm', 'formSuccess');
+if (_BROWSER) bindFormSubmit('feedbackForm', 'feedbackSuccess');
 
 // ── EVENT DELEGATION ─────────────────────────────────────────────────────────
 if (_BROWSER) document.addEventListener('click', function (e) {
@@ -484,26 +477,28 @@ if (_BROWSER) document.addEventListener('click', function (e) {
     if (favBtn) {
         e.preventDefault();
         e.stopPropagation();
-        toggleFav(favBtn.dataset.favName);
+        toggleFav(favBtn);
         return;
     }
 
     var el = e.target.closest ? e.target.closest('[data-action]') : null;
     if (!el) return;
 
+    if (el.matches('a') && (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)) return;
     var action = el.dataset.action;
     switch (action) {
         case 'home':
             e.preventDefault();
             switchTab('home');
-            window.scrollTo(0, 0);
+            focusHeading();
             break;
         case 'tab':
             e.preventDefault();
             var opts = {};
             if (el.dataset.filter) opts.filter = el.dataset.filter;
             if (el.dataset.inseam) opts.inseam = parseInt(el.dataset.inseam, 10);
-            switchTab(el.dataset.tab, Object.keys(opts).length ? opts : undefined);
+            switchTab(el.dataset.tab, opts);
+            focusHeading();
             break;
         case 'filter':
             toggleFilter(el.dataset.filter);
@@ -513,20 +508,19 @@ if (_BROWSER) document.addEventListener('click', function (e) {
             break;
         case 'clear':
             clearFilters();
+            document.getElementById('f-all').focus();
             break;
         case 'open-modal':
             e.preventDefault();
-            openModal();
-            break;
-        case 'close-modal':
-            closeModal();
+            openOverlay('modalOverlay', el);
             break;
         case 'open-feedback':
             e.preventDefault();
-            openFeedback();
+            openOverlay('feedbackOverlay', el);
             break;
+        case 'close-modal':
         case 'close-feedback':
-            closeFeedback();
+            el.closest('dialog').close();
             break;
         case 'reload':
             location.reload();
@@ -538,10 +532,6 @@ if (_BROWSER) document.addEventListener('click', function (e) {
 function toggleFilter(key) {
     if (key === 'all') { clearFilters(); return; }
     AF[key] = !AF[key];
-    document.getElementById('f-' + key).classList.toggle('on', AF[key]);
-    const any = Object.values(AF).some(Boolean);
-    document.getElementById('f-all').classList.toggle('on', !any);
-    updateClear();
     trackEvent('filter_used', { filter_key: key, tab });
     render();
     replaceFilterURL();
@@ -549,54 +539,71 @@ function toggleFilter(key) {
 
 function setInseam(v) {
     minInseam = v;
-    document.querySelectorAll('[data-ins]').forEach(b =>
-        b.classList.toggle('on', +b.dataset.ins === v));
-    updateClear();
     trackEvent('filter_used', { filter_key: 'inseam', min_inseam: v, tab });
     render();
     replaceFilterURL();
 }
 
 function clearFilters(silent, keepSearch) {
-    ['favorites', 'tallSpecific', 'hasTops', 'hasBottoms'].forEach(k => {
-        AF[k] = false;
-        document.getElementById('f-' + k).classList.remove('on');
-    });
-    document.getElementById('f-all').classList.add('on');
+    Object.keys(AF).forEach(k => { AF[k] = false; });
     minInseam = 0;
-    document.querySelectorAll('[data-ins]').forEach(b => b.classList.toggle('on', b.dataset.ins === '0'));
     if (!keepSearch) document.getElementById('searchInput').value = '';
-    document.getElementById('clearBtn').style.display = 'none';
     if (!silent) {
         render();
         replaceFilterURL();
     }
 }
 
-function updateClear() {
-    const active = Object.values(AF).some(Boolean) || minInseam > 0
+function syncFilterControls() {
+    function setPressed(button, on) {
+        button.classList.toggle('on', on);
+        button.setAttribute('aria-pressed', String(on));
+    }
+    const any = Object.values(AF).some(Boolean);
+    setPressed(document.getElementById('f-all'), !any);
+    Object.keys(AF).forEach(k => setPressed(document.getElementById('f-' + k), AF[k]));
+    document.querySelectorAll('[data-ins]').forEach(b => setPressed(b, +b.dataset.ins === minInseam));
+    const active = any || (tab === 'men' && minInseam > 0)
         || document.getElementById('searchInput').value.trim() !== '';
     document.getElementById('clearBtn').style.display = active ? '' : 'none';
 }
 
+function focusHeading() {
+    const heading = document.querySelector('#' + (tab === 'home' ? 'homepageContent' : 'mainContent') + ' h1');
+    if (heading) heading.focus();
+}
+
 let _searchTimer;
-if (_BROWSER) document.getElementById('searchInput').addEventListener('input', () => {
-    updateClear();
-    const q = document.getElementById('searchInput').value.trim();
-    if (tab === 'home' && q) {
-        switchTab('men', { preserveSearch: true });
-        return;
-    }
-    clearTimeout(_searchTimer);
-    _searchTimer = setTimeout(function () {
-        if (tab === 'men' || tab === 'women') {
-            const ql = document.getElementById('searchInput').value.trim().length;
-            if (ql) trackEvent('search', { query_length: ql, tab });
+if (_BROWSER) {
+    // The home search changes views, so wait for an explicit submission.
+    document.getElementById('storeSearch').addEventListener('submit', e => {
+        e.preventDefault();
+        clearTimeout(_searchTimer);
+        if (tab === 'home') switchTab('men', { preserveSearch: true });
+        else {
+            render();
+            replaceFilterURL();
         }
-        render();
-        replaceFilterURL();
-    }, 150);
-});
+        focusHeading();
+    });
+    document.getElementById('searchInput').addEventListener('input', e => {
+        if (tab === 'home') return;
+        clearTimeout(_searchTimer);
+        _searchTimer = setTimeout(() => {
+            const length = e.target.value.trim().length;
+            if (length) trackEvent('search', { query_length: length, tab });
+            render();
+            replaceFilterURL();
+        }, 150);
+    });
+    // Avoid adding a hash navigation to the SPA's filter history.
+    document.querySelector('.skip-link').addEventListener('click', e => {
+        e.preventDefault();
+        const content = document.getElementById('content');
+        content.focus();
+        content.scrollIntoView();
+    });
+}
 
 function nameSort(arr) {
     return arr.slice().sort((a, b) => a.name.localeCompare(b.name));
@@ -616,6 +623,7 @@ function sortFlatInseamMen(list) {
 
 // ── RENDER ───────────────────────────────────────────────────────────────────
 function render() {
+    syncFilterControls();
     const q = document.getElementById('searchInput').value.toLowerCase().trim();
     const isMen = tab === 'men';
     const data = isMen ? menStores : womenStores;
@@ -634,7 +642,10 @@ function render() {
     document.getElementById('storeCount').textContent = list.length + ' store' + (list.length !== 1 ? 's' : '');
     document.getElementById('storeGrid').style.display = list.length ? '' : 'none';
     document.getElementById('noResults').style.display = list.length ? 'none' : '';
-    if (!list.length) return;
+    if (!list.length) {
+        document.getElementById('storeGrid').replaceChildren();
+        return;
+    }
 
     const tallOnly = list.filter(s => s.tallSpecific);
     const mainstream = list.filter(s => !s.tallSpecific);
@@ -652,6 +663,7 @@ function render() {
     let html = '';
 
     const af = (window.Tallfind && window.Tallfind.affiliates) || null;
+    const titleTag = !useFlat && tallOnly.length && mainstream.length ? 'h3' : 'h2';
     const renderCard = (s, idx) => {
         const hasUrl = !!s.url;
         const finalUrl = af ? af.affiliateUrl(s) : s.url;
@@ -689,16 +701,17 @@ function render() {
         const safeGenderLabel = escapeHtml(genderLabel);
 
         return '<div class="card-wrap">'
-            + (hasUrl && safeHref ? '<a class="link-card' + featClass + '" href="' + safeHref + '" data-store="' + dataStore + '" data-store-slug="' + escapeHtml(storeSlug || '') + '" data-store-name="' + safeName + '" data-affiliate-network="' + escapeHtml(network) + '" target="_blank" rel="noopener noreferrer sponsored" aria-label="' + safeName + '">' : '<div class="link-card' + featClass + '">')
+            + (hasUrl && safeHref ? '<a class="link-card' + featClass + '" href="' + safeHref + '" data-store="' + dataStore + '" data-store-slug="' + escapeHtml(storeSlug || '') + '" data-store-name="' + safeName + '" data-affiliate-network="' + escapeHtml(network) + '" target="_blank" rel="noopener noreferrer sponsored">' : '<div class="link-card' + featClass + '">')
             + '<div>'
             + '<div class="link-category">' + safeGenderLabel + ' · ' + safeCatLabel + '</div>'
-            + '<div class="link-title">' + safeName + '</div>'
+            + '<' + titleTag + ' class="link-title">' + safeName + '</' + titleTag + '>'
             + (desc ? '<div class="link-description">' + safeDesc + '</div>' : '')
             + '</div>'
             + (hasUrl && safeHref ? '<div class="link-action"><span>Visit Store</span>' + arrowSvg + '</div>' : '')
             + '<div class="stats-row">' + stats.map(st => '<span class="stat' + (st.highlight ? ' stat-highlight' : '') + '">' + escapeHtml(st.text) + '</span>').join('') + '</div>'
             + (hasUrl && safeHref ? '</a>' : '</div>')
-            + '<button class="fav-btn' + (isFaved ? ' active' : '') + '" data-fav-name="' + safeName + '" aria-label="' + (isFaved ? 'Remove from favorites' : 'Save to favorites') + '">' + (isFaved ? '♥' : '♡') + '</button>'
+            + '<button class="fav-btn" data-fav-name="' + safeName + '" aria-label="Save ' + safeName + ' to favorites" aria-pressed="' + isFaved + '">'
+            + '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21L3 12C-3 5 6 -1 12 6C18 -1 27 5 21 12Z"/></svg></button>'
             + '</div>';
     };
 
@@ -739,10 +752,11 @@ async function initApp() {
         if (st.tab !== 'home') render();
         _skipUrlSync = false;
         const path = tab === 'home' ? location.pathname : location.pathname + buildQueryString();
+        if (location.hash === '#searchInput') document.getElementById('searchInput').focus();
         history.replaceState({ tab }, '', path);
         _historyReady = true;
-        if (st.modal === 'submit') { openModal(); }
-        else if (st.modal === 'feedback') { openFeedback(); }
+        if (st.modal === 'submit') { openOverlay('modalOverlay'); }
+        else if (st.modal === 'feedback') { openOverlay('feedbackOverlay'); }
         window.addEventListener('popstate', function () {
             _skipUrlSync = true;
             const next = readURLState();
@@ -751,6 +765,7 @@ async function initApp() {
             if (next.tab !== 'home') render();
             _skipUrlSync = false;
             replaceFilterURL();
+            focusHeading();
         });
         const sortSel = document.getElementById('sortSelect');
         if (sortSel) {
@@ -762,7 +777,9 @@ async function initApp() {
             });
         }
     } catch (error) {
-        document.getElementById('homepageContent').innerHTML = '<div class="wrap" style="padding-top:24px;padding-bottom:24px;"><p>We could not load the directory data.</p><p style="margin-top:8px;"><button class="pill pill-sm" data-action="reload">Try again</button></p></div>';
+        document.getElementById('homepageSection').style.display = '';
+        document.getElementById('mainContent').style.display = 'none';
+        document.getElementById('homepageContent').innerHTML = '<div class="wrap" style="padding-top:24px;padding-bottom:24px;"><div role="alert"><h1>We could not load the directory data.</h1></div><p style="margin-top:8px;"><button class="pill pill-sm" data-action="reload">Try again</button></p></div>';
     }
 }
 
