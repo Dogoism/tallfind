@@ -23,22 +23,22 @@
 
     // ── Header / Footer markup ───────────────────────────────────────────────
     var headerHTML =
-        '<header>'
+        '<a class="skip-link" href="#content">Skip to main content</a>'
+        + '<header>'
         + '<a class="logo" href="' + ROOT_URL + '" aria-label="Tallfind home">Tall<em>find</em></a>'
         + '<nav class="header-nav" aria-label="Directory sections">'
         +   '<a class="pill pill-sm" href="' + ROOT_URL + '">Home</a>'
         +   '<a class="pill pill-sm" href="' + ROOT_URL + '?tab=men">Men\'s</a>'
         +   '<a class="pill pill-sm" href="' + ROOT_URL + '?tab=women">Women\'s</a>'
-        +   '<a class="pill pill-sm" href="' + RESOURCES_URL + '">Resources</a>'
+        +   '<a class="pill pill-sm" href="' + RESOURCES_URL + '"' + (document.body.dataset.page === 'resources' ? ' aria-current="page"' : '') + '>Resources</a>'
         + '</nav>'
-        + '<div class="search-wrap">'
+        + '<a class="search-wrap" href="' + ROOT_URL + '?tab=men#searchInput" aria-label="Search stores">'
         +   '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>'
-        +   '<label for="searchShortcut" class="sr-only">Search stores</label>'
-        +   '<input type="text" id="searchShortcut" placeholder="Search by store, size, inseam..." readonly>'
-        + '</div>'
+        +   '<span>Search stores</span>'
+        + '</a>'
         + '<div class="header-actions">'
-        +   '<a class="pill pill-ghost pill-sm" href="' + ROOT_URL + '?modal=submit">+<span class="btn-label"> Submit</span></a>'
-        +   '<a class="pill pill-ghost pill-sm" href="' + ROOT_URL + '?modal=feedback">✉<span class="btn-label"> Feedback</span></a>'
+        +   '<a class="pill pill-ghost pill-sm" href="' + ROOT_URL + '?modal=submit" aria-label="Submit a Store">Submit</a>'
+        +   '<a class="pill pill-ghost pill-sm" href="' + ROOT_URL + '?modal=feedback" aria-label="Feedback">Feedback</a>'
         + '</div>'
         + '</header>';
 
@@ -51,7 +51,7 @@
             +       '<p>Curated tall fashion<br>for men and women.</p>'
             +     '</div>'
             +     '<div class="hp-footer-col">'
-            +       '<h5>Directory</h5>'
+            +       '<h2>Directory</h2>'
             +       '<ul>'
             +         '<li><a href="' + ROOT_URL + '?tab=men">Men’s Tall</a></li>'
             +         '<li><a href="' + ROOT_URL + '?tab=women">Women’s Tall</a></li>'
@@ -59,7 +59,7 @@
             +       '</ul>'
             +     '</div>'
             +     '<div class="hp-footer-col">'
-            +       '<h5>Trust</h5>'
+            +       '<h2>Trust</h2>'
             +       '<ul>'
             +         '<li><a href="' + pageUrl('about') + '">About</a></li>'
             +         '<li><a href="' + pageUrl('how-we-review') + '">How We Review</a></li>'
@@ -70,7 +70,7 @@
             +     '</div>'
             +   '</div>'
             +   '<div class="hp-footer-bottom">'
-            +     '<span>© ' + new Date().getFullYear() + ' Tallfind · Some outbound links may be affiliate links. <a href="' + pageUrl('how-we-review') + '#disclosure" style="color:rgba(255,253,246,0.6);text-decoration:underline">How this works</a>.</span>'
+            +     '<span>© ' + new Date().getFullYear() + ' Tallfind · Some outbound links may be affiliate links. <a href="' + pageUrl('how-we-review') + '#disclosure">How this works</a>.</span>'
             +   '</div>'
             + '</div>'
             + '</footer>';
@@ -79,20 +79,18 @@
     // ── Consent banner ───────────────────────────────────────────────────────
     function renderConsentBanner() {
         if (document.getElementById('consentBanner')) return;
-        var banner = document.createElement('div');
+        var banner = document.createElement('section');
         banner.id = 'consentBanner';
         banner.className = 'consent-banner';
-        banner.setAttribute('role', 'dialog');
-        banner.setAttribute('aria-live', 'polite');
-        banner.setAttribute('aria-label', 'Analytics consent');
+        banner.setAttribute('aria-labelledby', 'consentTitle');
         banner.innerHTML =
-            '<div class="consent-title">Privacy settings</div>'
+            '<div class="consent-title" id="consentTitle">Privacy settings</div>'
             + '<div class="consent-text">We use analytics to understand site usage and improve Tallfind. You can accept or reject analytics tracking.</div>'
             + '<div class="consent-actions">'
-            +   '<button id="consentReject" class="pill pill-sm pill-ghost" type="button">Reject</button>'
-            +   '<button id="consentAccept" class="pill pill-sm" type="button">Accept</button>'
+            +   '<button id="consentReject" class="pill pill-sm pill-ghost" type="button" aria-label="Reject analytics">Reject</button>'
+            +   '<button id="consentAccept" class="pill pill-sm" type="button" aria-label="Accept analytics">Accept</button>'
             + '</div>';
-        document.body.appendChild(banner);
+        document.querySelector('header').after(banner);
 
         var configured = false;
         function configureGA() {
@@ -101,7 +99,8 @@
             gtag('config', GA_ID);
         }
         function setConsent(choice) {
-            localStorage.setItem(CONSENT_KEY, choice);
+            var hadFocus = banner.contains(document.activeElement);
+            try { localStorage.setItem(CONSENT_KEY, choice); } catch (e) { /* Storage disabled. */ }
             if (typeof gtag === 'function') {
                 if (choice === 'accepted') {
                     gtag('consent', 'update', { analytics_storage: 'granted' });
@@ -116,9 +115,11 @@
                 }
             }
             banner.classList.remove('open');
+            if (hadFocus) document.getElementById('content').focus();
         }
 
-        var saved = localStorage.getItem(CONSENT_KEY);
+        var saved;
+        try { saved = localStorage.getItem(CONSENT_KEY); } catch (e) { /* Prompt on this visit. */ }
         if (saved === 'accepted') setConsent('accepted');
         else if (saved === 'rejected') setConsent('rejected');
         else banner.classList.add('open');
@@ -188,13 +189,6 @@
         renderConsentBanner();
         installOutboundTracker();
         applyAffiliates();
-
-        var searchShortcut = document.getElementById('searchShortcut');
-        if (searchShortcut) {
-            searchShortcut.addEventListener('click', function () {
-                location.href = '/?tab=men';
-            });
-        }
     }
 
     if (document.readyState === 'loading') {
