@@ -12,6 +12,7 @@ If this PR adds or edits a store, complete this checklist:
 - [ ] I checked whether this is tall-specific or mainstream-with-tall-sizing.
 - [ ] I checked tops/bottoms availability.
 - [ ] I checked for duplicate store names/domains.
+- [ ] I updated `DATA_UPDATED` in `assets/app.js`.
 
 Source links:
 

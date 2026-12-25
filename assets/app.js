@@ -1,3 +1,6 @@
+// Month the store data last changed. Update with data/men.json or data/women.json.
+const DATA_UPDATED = 'August 2026';
+
 let menStores = [];
 let womenStores = [];
 
@@ -171,43 +174,17 @@ function safeUrl(url) {
     }
 }
 
+const NEW_TAB = '<span class="sr-only"> (opens in new tab)</span>';
 const arrowSvg = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>';
 
+// Without an editor's note, show the recorded sizes instead of filler copy.
 function generateDesc(s, isMen) {
     if (s.notes) return s.notes;
-
-    if (s.tallSpecific) {
-        if (isMen) {
-            if (s.hasTops && s.hasBottoms) {
-                if (s.inseam >= 40) return 'Purpose-built for tall men with inseams up to ' + s.inseamD + '. Full range of tops and bottoms in proper tall proportions.';
-                if (s.inseam >= 38) return 'Dedicated tall brand with tops and bottoms. Inseams reach ' + s.inseamD + ', which puts it well above average.';
-                return 'Tall-specific brand with both tops and bottoms designed around taller frames.';
-            }
-            if (s.hasTops) return 'Dedicated tall brand focused on tops in genuine tall cuts.';
-            if (s.hasBottoms) return 'Tall-specific brand with bottoms' + (s.inseam ? ' reaching ' + s.inseamD + ' inseam' : ' in extended lengths') + '.';
-        } else {
-            if (s.hasTops && s.hasBottoms) return 'Dedicated tall brand with tops and bottoms cut for taller proportions.';
-            if (s.hasTops) return 'Tall-specific brand focused on tops for taller frames.';
-            if (s.hasBottoms) return 'Dedicated tall brand specializing in bottoms with extended lengths.';
-        }
-        return 'Dedicated tall brand.';
-    }
-
-    // Mainstream
-    const has = s.hasTops && s.hasBottoms ? 'tops and bottoms' : s.hasTops ? 'tops' : 'bottoms';
-    if (isMen) {
-        if (s.inseam >= 38) return 'Solid mainstream option with tall ' + has + '. Inseams go up to ' + s.inseamD + '.';
-        if (s.inseam >= 36) return 'Carries tall ' + has + ' with inseams to ' + s.inseamD + '. Reliable for the basics.';
-        if (s.inseam) return 'Has a tall section for ' + has + '. Inseam tops out at ' + s.inseamD + '.';
-        if (!s.hasTops && s.hasBottoms) return 'Tall sizing for bottoms only. Worth checking for specific pieces.';
-        if (s.hasTops && !s.hasBottoms) return 'Carries tall tops but no tall bottoms. Good for layering pieces.';
-        return 'Mainstream retailer with a dedicated tall section for ' + has + '.';
-    } else {
-        if (!_skip(s.bottomSizes) && !_skip(s.topSizes)) return 'Mainstream retailer with tall options for ' + has + '. Decent range in both categories.';
-        if (s.hasTops && !s.hasBottoms) return 'Carries tall tops but limited bottom options.';
-        if (!s.hasTops && s.hasBottoms) return 'Tall sizing focused on bottoms and extended lengths.';
-        return 'Mainstream retailer with a tall section for ' + has + '.';
-    }
+    const parts = [];
+    if (s.hasTops && !_skip(s.topSizes)) parts.push('Tops: ' + s.topSizes);
+    if (s.hasBottoms && isMen && !_skip(s.waist)) parts.push('Waist or size: ' + s.waist);
+    if (s.hasBottoms && !isMen && !_skip(s.bottomSizes)) parts.push('Bottoms: ' + s.bottomSizes);
+    return parts.join(' · ') || 'Check the store for current sizes.';
 }
 
 function matchesSearch(s, q, isMen) {
@@ -266,8 +243,8 @@ function switchTab(t, opts) {
     document.getElementById('dirTitle').textContent = tab === 'men' ? "Men's Tall" : "Women's Tall";
     document.title = document.getElementById('dirTitle').textContent + ' Clothing | Tallfind';
     document.getElementById('dirMeta').textContent = tab === 'men'
-        ? menStores.length + ' hand-checked stores with genuine tall sizing for men 6\'2" and above. Filter by inseam, store type, and more.'
-        : womenStores.length + ' hand-checked stores with tall sizing for women 5\'9" and above. Filter by store type, sizing, and more.';
+        ? menStores.length + ' stores to try if you\'re a man 6\'2" or taller. Filter by inseam, store type, and more.'
+        : womenStores.length + ' stores to try if you\'re a woman 5\'9" or taller. Filter by store type, sizing, and more.';
 
     clearFilters(true, !!opts.preserveSearch);
 
@@ -282,9 +259,14 @@ function switchTab(t, opts) {
     if (!opts.preserveSearch) window.scrollTo(0, 0);
 }
 
+// Stores that sell both men's and women's clothes appear in both lists.
+function countStores() {
+    return new Set(menStores.concat(womenStores).map(s => s.domain)).size;
+}
+
 // ── HOMEPAGE RENDER ──────────────────────────────────────────────────────────
 function renderHomepage() {
-    const total = menStores.length + womenStores.length;
+    const total = countStores();
     const maxIns = menStores.reduce(function(m, s) { return s.inseam && s.inseam > m ? s.inseam : m; }, 0);
 
     var af = (window.Tallfind && window.Tallfind.affiliates) || null;
@@ -306,14 +288,10 @@ function renderHomepage() {
                 + ' data-store-name="' + safeName + '"'
                 + ' data-store-slug="' + escapeHtml(af ? af.slugFor(s) : '') + '"'
                 + ' data-affiliate-network="' + escapeHtml(af ? af.networkFor(s) : 'none') + '"'
-                + '>' + safeName + '</a>';
+                + '>' + safeName + NEW_TAB + '</a>';
         }
         return '<span class="hp-brand">' + safeName + '</span>';
     }).join('');
-
-    var _months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-    var _now = new Date();
-    var updatedStr = 'Updated ' + _months[_now.getMonth()] + ' ' + _now.getFullYear();
 
     document.getElementById('homepageContent').innerHTML =
     // ── HERO ──
@@ -323,33 +301,33 @@ function renderHomepage() {
     +     '<source media="(max-width: 640px)" type="image/webp" srcset="assets/hero-mobile.webp">'
     +     '<source media="(max-width: 640px)" type="image/jpeg" srcset="assets/hero-mobile.jpg">'
     +     '<source type="image/webp" srcset="assets/hero.webp">'
-    +     '<img class="hp-hero-img" src="assets/hero.jpg" alt="Three tall figures in curated fits — denim and tee, black vest and trousers, cream sweater and chocolate pants" loading="eager" fetchpriority="high">'
+    +     '<img class="hp-hero-img" src="assets/hero.jpg" alt="Three tall figures standing outdoors: denim and tee, black vest and trousers, cream sweater and chocolate pants" loading="eager" fetchpriority="high">'
     +   '</picture>'
     +   '<div class="hp-hero-overlay"></div>'
     +   '<div class="hp-hero-content">'
-    +     '<div class="hp-pill">Curated Tall Clothing Directory</div>'
+    +     '<div class="hp-pill">Tall Clothing Directory</div>'
     +     '<h1 tabindex="-1">Find brands that actually fit.</h1>'
-    +     '<p>A hand-reviewed directory of ' + total + ' tall-friendly stores for men and women. Every store verified, every size range confirmed.</p>'
+    +     '<p>' + total + ' stores for tall men and women, with the inseams and sizes we have on file for each.</p>'
     +     '<button class="hp-cta" data-action="tab" data-tab="men">Browse the Directory ' + arrowSvg + '</button>'
     +   '</div>'
-    +   '<div class="hp-hero-meta"><span>' + total + ' Stores Reviewed</span><span>' + updatedStr + '</span></div>'
+    +   '<div class="hp-hero-meta"><span>' + total + ' Stores</span><span>Store data updated ' + DATA_UPDATED + '</span></div>'
     + '</div>'
     + '</section>'
 
     // ── BROWSE CARDS ──
-    + '<div class="hp-section-label">Browse by Category</div>'
+    + '<h2 class="hp-section-label">Browse by category</h2>'
     + '<section class="hp-browse-grid">'
     +   '<a class="hp-browse-card hp-browse-card-sage" href="/?tab=men" data-action="tab" data-tab="men">'
     +     '<div>'
-    +       '<h2>Men’s Tall</h2>'
-    +       '<p>' + menStores.length + ' vetted stores with inseams up to ' + maxIns + '"</p>'
+    +       '<h3>Men’s Tall</h3>'
+    +       '<p>' + menStores.length + ' stores with inseams up to ' + maxIns + '"</p>'
     +     '</div>'
     +     '<span class="hp-browse-cta">Browse directory ' + arrowSvg + '</span>'
     +   '</a>'
     +   '<a class="hp-browse-card hp-browse-card-sand" href="/?tab=women" data-action="tab" data-tab="women">'
     +     '<div>'
-    +       '<h2>Women’s Tall</h2>'
-    +       '<p>' + womenStores.length + ' vetted stores with extended length options</p>'
+    +       '<h3>Women’s Tall</h3>'
+    +       '<p>' + womenStores.length + ' stores with tall or longer sizing</p>'
     +     '</div>'
     +     '<span class="hp-browse-cta">Browse directory ' + arrowSvg + '</span>'
     +   '</a>'
@@ -362,7 +340,7 @@ function renderHomepage() {
     +     '<div class="hp-footer-grid">'
     +       '<div class="hp-footer-brand">'
     +         '<div class="hp-footer-logo">Tall<em>find</em></div>'
-    +         '<p>Curated tall fashion<br>for men and women.</p>'
+    +         '<p>Tall clothing stores<br>for men and women.</p>'
     +       '</div>'
     +       '<div class="hp-footer-col">'
     +         '<h2>Directory</h2>'
@@ -392,8 +370,8 @@ function renderHomepage() {
     +       '</div>'
     +     '</div>'
     +     '<div class="hp-footer-bottom">'
-    +       '<span>© ' + _now.getFullYear() + ' Tallfind · Some outbound links may be affiliate links. <a href="/how-we-review/#disclosure">How this works</a>.</span>'
-    +       '<span>Data sourced from community research by <a href="https://www.reddit.com/u/wildthingking" target="_blank" rel="noopener">u/wildthingking</a></span>'
+    +       '<span>© ' + new Date().getFullYear() + ' Tallfind · Some outbound links may be affiliate links. <a href="/how-we-review/#disclosure">How this works</a>.</span>'
+    +       '<span>Data sourced from community research by <a href="https://www.reddit.com/u/wildthingking" target="_blank" rel="noopener">u/wildthingking' + NEW_TAB + '</a></span>'
     +     '</div>'
     +   '</div>';
 }
@@ -665,7 +643,6 @@ function render() {
     const af = (window.Tallfind && window.Tallfind.affiliates) || null;
     const titleTag = !useFlat && tallOnly.length && mainstream.length ? 'h3' : 'h2';
     const renderCard = (s, idx) => {
-        const hasUrl = !!s.url;
         const finalUrl = af ? af.affiliateUrl(s) : s.url;
         const safeHref = safeUrl(finalUrl);
         const dataStore = encodeURIComponent(s.name);
@@ -701,15 +678,16 @@ function render() {
         const safeGenderLabel = escapeHtml(genderLabel);
 
         return '<div class="card-wrap">'
-            + (hasUrl && safeHref ? '<a class="link-card' + featClass + '" href="' + safeHref + '" data-store="' + dataStore + '" data-store-slug="' + escapeHtml(storeSlug || '') + '" data-store-name="' + safeName + '" data-affiliate-network="' + escapeHtml(network) + '" target="_blank" rel="noopener noreferrer sponsored">' : '<div class="link-card' + featClass + '">')
+            + '<div class="link-card' + featClass + '">'
             + '<div>'
             + '<div class="link-category">' + safeGenderLabel + ' · ' + safeCatLabel + '</div>'
             + '<' + titleTag + ' class="link-title">' + safeName + '</' + titleTag + '>'
-            + (desc ? '<div class="link-description">' + safeDesc + '</div>' : '')
+            + '<div class="link-description">' + safeDesc + '</div>'
             + '</div>'
-            + (hasUrl && safeHref ? '<div class="link-action"><span>Visit Store</span>' + arrowSvg + '</div>' : '')
+            // CSS stretches this link over the card, so its name stays short for screen readers.
+            + (safeHref ? '<a class="link-action" href="' + safeHref + '" data-store="' + dataStore + '" data-store-slug="' + escapeHtml(storeSlug || '') + '" data-store-name="' + safeName + '" data-affiliate-network="' + escapeHtml(network) + '" target="_blank" rel="noopener noreferrer sponsored"><span>Visit ' + safeName + NEW_TAB + '</span>' + arrowSvg + '</a>' : '')
             + '<div class="stats-row">' + stats.map(st => '<span class="stat' + (st.highlight ? ' stat-highlight' : '') + '">' + escapeHtml(st.text) + '</span>').join('') + '</div>'
-            + (hasUrl && safeHref ? '</a>' : '</div>')
+            + '</div>'
             + '<button class="fav-btn" data-fav-name="' + safeName + '" aria-label="Save ' + safeName + ' to favorites" aria-pressed="' + isFaved + '">'
             + '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21L3 12C-3 5 6 -1 12 6C18 -1 27 5 21 12Z"/></svg></button>'
             + '</div>';
@@ -741,8 +719,7 @@ async function initApp() {
             (window.Tallfind && window.Tallfind.affiliates && window.Tallfind.affiliates.ready) || Promise.resolve()
         ]);
         sortStoreArrays();
-        const _total = menStores.length + womenStores.length;
-        const _metaText = 'A hand-reviewed directory of ' + _total + ' tall-friendly clothing stores for men and women. Every store verified, every size range confirmed.';
+        const _metaText = 'A directory of ' + countStores() + ' clothing stores with tall sizing for men and women. Compare inseams, top sizes and tall-only brands.';
         document.getElementById('metaDesc').setAttribute('content', _metaText);
         document.getElementById('ogDesc').setAttribute('content', _metaText);
         const st = readURLState();

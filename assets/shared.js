@@ -48,7 +48,7 @@
             +   '<div class="hp-footer-grid">'
             +     '<div class="hp-footer-brand">'
             +       '<div class="hp-footer-logo">Tall<em>find</em></div>'
-            +       '<p>Curated tall fashion<br>for men and women.</p>'
+            +       '<p>Tall clothing stores<br>for men and women.</p>'
             +     '</div>'
             +     '<div class="hp-footer-col">'
             +       '<h2>Directory</h2>'
