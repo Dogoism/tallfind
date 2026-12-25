@@ -140,20 +140,19 @@ describe('generateDesc', () => {
         expect(generateDesc({ notes: 'Custom blurb' }, true)).toBe('Custom blurb');
     });
 
-    it('describes tall-specific men by inseam tier', () => {
-        const base = { tallSpecific: true, hasTops: true, hasBottoms: true, inseamD: '40"' };
-        expect(generateDesc({ ...base, inseam: 40 }, true)).toContain('Purpose-built for tall men');
-        expect(generateDesc({ ...base, inseam: 38, inseamD: '38"' }, true)).toContain('Inseams reach 38"');
-        expect(generateDesc({ ...base, inseam: 34, inseamD: '34"' }, true)).toContain('both tops and bottoms designed around taller frames');
+    it('lists recorded sizes for men', () => {
+        const s = { hasTops: true, hasBottoms: true, topSizes: 'Tall M-2XL', waist: '28"-40"' };
+        expect(generateDesc(s, true)).toBe('Tops: Tall M-2XL · Waist or size: 28"-40"');
     });
 
-    it('describes mainstream men with a tall section', () => {
-        const s = { tallSpecific: false, hasTops: true, hasBottoms: true, inseam: 38, inseamD: '38"' };
-        expect(generateDesc(s, true)).toContain('Solid mainstream option');
+    it('lists recorded sizes for women', () => {
+        const s = { hasTops: true, hasBottoms: true, topSizes: 'XS-2XL', bottomSizes: '2-20' };
+        expect(generateDesc(s, false)).toBe('Tops: XS-2XL · Bottoms: 2-20');
     });
 
-    it('describes tall-specific women', () => {
-        const s = { tallSpecific: true, hasTops: true, hasBottoms: true };
-        expect(generateDesc(s, false)).toContain('cut for taller proportions');
+    it('omits unknown sizes', () => {
+        const s = { hasTops: true, hasBottoms: true, topSizes: 'Tall M-2XL', bottomSizes: 'Varies' };
+        expect(generateDesc(s, false)).toBe('Tops: Tall M-2XL');
+        expect(generateDesc({ ...s, topSizes: 'Varies' }, false)).toBe('Check the store for current sizes.');
     });
 });

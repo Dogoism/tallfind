@@ -2,7 +2,7 @@
 
 ## What it is
 - Tallfind is a static web directory for finding tall-friendly clothing stores.
-- It curates hand-reviewed entries for men and women, with verified sizing metadata.
+- It lists stores for men and women, with sizing details where available.
 
 ## Who it's for
 - Primary persona: tall shoppers (men ~6'2"+ and women ~5'9"+) who struggle to find reliable tall sizing across brands.

@@ -128,7 +128,7 @@
         .hp-pill {
             display: inline-flex; align-items: center; gap: 8px;
             padding: 6px 16px; border-radius: var(--pill);
-            font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+            font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
             background: rgba(12,24,38,0.35); border: 1px solid rgba(255,255,255,0.48);
             color: #fff;
             width: fit-content; margin-bottom: 20px;
@@ -147,14 +147,14 @@
             position: relative; padding: 0 32px 24px; background: rgba(12,24,38,0.78);
             flex-wrap: wrap; justify-content: flex-end;
             display: flex; gap: 24px;
-            font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em;
+            font-size: 12px; text-transform: uppercase; letter-spacing: 0.15em;
             font-weight: 600; color: #fff;
         }
 
         /* Section labels */
         .hp-section-label {
             max-width: 1280px; margin: 0 auto; padding: 0 48px 20px;
-            font-size: 11px; font-weight: 600; text-transform: uppercase;
+            font-size: 12px; font-weight: 600; text-transform: uppercase;
             letter-spacing: 0.12em; color: var(--bronze);
             display: flex; align-items: center; gap: 14px;
         }
@@ -178,7 +178,7 @@
         .hp-browse-card-sand { background: var(--beige); }
         .hp-browse-card-sage:hover { background: #DCEEEE; }
         .hp-browse-card-sand:hover { background: #E7EBF5; }
-        .hp-browse-card h2 {
+        .hp-browse-card h3 {
             font-family: var(--serif); font-size: clamp(1.6rem, 3vw, 2.2rem);
             font-weight: 400; letter-spacing: -0.02em; margin-bottom: 8px;
         }
@@ -228,7 +228,7 @@
             margin-top: 12px; font-size: 13px; color: #CBD5E1;
         }
         .hp-footer-col h2 {
-            font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em;
+            font-size: 12px; text-transform: uppercase; letter-spacing: 0.15em;
             margin-bottom: 20px; color: #CBD5E1;
         }
         .hp-footer-col ul { list-style: none; }
@@ -239,7 +239,7 @@
         .hp-footer-col li:hover { color: #FFFFFF; }
         .hp-footer-bottom {
             display: flex; justify-content: space-between; margin-top: 56px; flex-wrap: wrap; gap: 12px; line-height: 1.6;
-            font-size: 10px; color: #CBD5E1; letter-spacing: 0.05em;
+            font-size: 12px; color: #CBD5E1; letter-spacing: 0.05em;
         }
         .hp-footer-bottom a { color: white; text-decoration: underline; }
         .text-link {
@@ -310,6 +310,7 @@
         .card-wrap { position: relative; display: flex; flex-direction: column; }
         .card-wrap [role="alert"] { margin: 8px; color: #982D21; }
         .link-card {
+            position: relative;
             background: var(--surface); border-radius: var(--card-r);
             padding: 24px; min-height: 180px;
             display: flex; flex-direction: column;
@@ -329,7 +330,7 @@
         .link-card.featured-clay:hover { background: #F8FAFC; }
         .link-category {
             padding-right: 26px;
-            font-size: 10px; font-weight: 600; text-transform: uppercase;
+            font-size: 12px; font-weight: 600; text-transform: uppercase;
             letter-spacing: 0.1em; color: var(--muted); margin-bottom: 10px;
         }
         .link-title {
@@ -343,6 +344,17 @@
         .link-action {
             display: inline-flex; align-items: center; gap: 8px;
             font-size: 12px; font-weight: 600; margin-top: auto;
+            color: inherit; text-decoration: none;
+        }
+        /* The whole card is the click target and shows the focus ring. */
+        .link-action::after { content: ''; position: absolute; inset: 0; border-radius: var(--card-r); }
+        .link-action:focus-visible { outline: none; box-shadow: none; }
+        .link-action:focus-visible::after {
+            outline: 3px solid #104C55; outline-offset: 2px;
+            box-shadow: 0 0 0 6px white;
+        }
+        @media (forced-colors: active) {
+            .link-action:focus-visible::after { outline-color: Highlight; }
         }
         .link-action svg { width: 14px; height: 14px; flex-shrink: 0; transition: transform 0.18s; }
         .link-card:hover .link-action svg { transform: translate(2px, -2px); }
@@ -355,7 +367,7 @@
         .link-card.featured-sand .stats-row,
         .link-card.featured-clay .stats-row { border-top-color: rgba(31,41,55,0.14); }
         .stat {
-            font-size: 11px; font-weight: 500;
+            font-size: 12px; font-weight: 500;
             padding: 4px 10px; border-radius: var(--pill);
             background: rgba(255,255,255,0.55); border: 1px solid rgba(31,41,55,0.1);
         }
@@ -381,7 +393,7 @@
 
         /* ── PROSE (trust + landing pages) ─────── */
         .prose { max-width: 720px; margin: 0 auto; padding: 48px 0 80px; font-size: 16px; line-height: 1.7; color: var(--text); }
-        .prose .eyebrow { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--bronze); margin-bottom: 12px; }
+        .prose .eyebrow { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--bronze); margin-bottom: 12px; }
         .prose h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.2rem, 4.5vw, 3.2rem); line-height: 1.08; letter-spacing: -0.03em; margin-bottom: 20px; }
         .prose h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.6rem, 3vw, 2rem); line-height: 1.15; letter-spacing: -0.02em; margin: 48px 0 14px; }
         .prose h3 { font-size: 1.05rem; font-weight: 600; margin: 28px 0 8px; }
@@ -437,7 +449,7 @@
         .modal-close:hover { border-color: var(--text); color: var(--text); }
         .modal-sub { font-size: 13px; color: var(--muted); margin-bottom: 28px; line-height: 1.5; }
         .form-group { min-width: 0; display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
-        .form-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); }
+        .form-label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); }
         .form-input, .form-select, .form-textarea {
             max-width: 100%; width: 100%; padding: 10px 14px; border: 1px solid var(--border-strong);
             border-radius: var(--pill); background: var(--surface);
@@ -460,7 +472,7 @@
         .form-group small, form [role="alert"] { color: #982D21; line-height: 1.5; }
         [aria-invalid="true"] { border-color: #982D21; }
         .form-submit:hover { opacity: 0.85; }
-        .form-note { font-size: 11px; color: var(--muted); text-align: center; margin-top: 10px; line-height: 1.5; }
+        .form-note { font-size: 12px; color: var(--muted); text-align: center; margin-top: 10px; line-height: 1.5; }
         .form-note a { color: var(--text); }
         .form-success {
             text-align: center; padding: 24px 0;
