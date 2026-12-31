@@ -396,6 +396,8 @@
             cursor: pointer; font-size: 13px; color: var(--muted);
             transition: var(--transition); line-height: 1;
         }
+        /* Links that leave Tallfind end with ↗. The Shop button carries its own. */
+        a[target="_blank"]:not(.shop-btn)::after { content: " ↗"; content: " ↗" / ""; white-space: nowrap; }
         .fav-btn:hover { transform: scale(1.1); background: var(--surface); border-color: var(--border-strong); }
         .fav-btn[aria-pressed="true"] svg { fill: currentColor; }
         .fav-btn[aria-pressed="true"] { color: #c0392b; border-color: #c0392b; background: var(--surface); }
@@ -454,8 +456,12 @@
         }
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { transition: none !important; }
-            /* The brand marquee is exempt: it has its own pause button. */
-            *:not(.hp-marquee-track), *::before, *::after { transform: none !important; }
+            *, *::before, *::after { transform: none !important; }
+            /* Reduced motion: the brand banner does not move. It becomes a still, wrapped list. */
+            .hp-marquee-track { animation: none; width: auto; }
+            .hp-marquee-set { flex: 1; flex-wrap: wrap; justify-content: center; white-space: normal; gap: 10px 32px; padding: 0 16px; }
+            .hp-marquee-set[aria-hidden="true"], .hp-marquee-controls { display: none; }
+            .hp-marquee { padding-bottom: 48px; }
             .skip-link:not(:focus) { top: -100vh; }
         }
 
@@ -600,4 +606,33 @@
         @media (max-height: 600px) {
             header { position: static; }
             html { scroll-padding-top: 8px; }
+        }
+
+        /* ── TAP TARGETS ─────────────────────────
+           Below 768px every control is at least 44 by 44 CSS px. */
+        @media (max-width: 767px) {
+            .pill, .pill-sm, .chip, .hp-shortcuts a, .form-select, .sort-select { min-height: 44px; }
+            .header-nav .pill, .header-actions .pill { min-width: 44px; }
+            .fav-btn { width: 44px; height: 44px; top: 10px; right: 10px; }
+            .link-title { padding-right: 44px; }
+            .clear-btn, .text-link, .hp-browse-cta, .logo {
+                display: inline-flex; align-items: center; min-height: 44px; min-width: 44px;
+            }
+            .search-wrap button { min-width: 44px; min-height: 44px; }
+            .search-wrap input { min-height: 44px; }
+            .hp-brand { display: inline-flex; align-items: center; min-height: 44px; }
+            select.sort-select, .form-input, .form-select, .form-textarea, .search-wrap { min-height: 44px; }
+            .filter-pills .pill, .inseam-row .pill { min-width: 44px; }
+            .modal-close { width: 44px; height: 44px; }
+            .form-check { min-height: 44px; }
+            .hp-footer-col a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+        }
+
+        /* Narrowest phones: keep the header to two rows (logo and sections, then search and actions). */
+        @media (max-width: 400px) {
+            .logo { font-size: 18px; min-width: 0; }
+            .header-nav { gap: 2px; flex-wrap: nowrap; }
+            .header-nav .pill { font-size: 12px; padding-inline: 2px; }
+            .search-wrap { flex-basis: 110px; padding-left: 8px; padding-right: 0; }
+            .header-actions { width: auto; gap: 0; }
         }
