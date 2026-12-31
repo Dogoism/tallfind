@@ -257,7 +257,14 @@ function shopUrl(s) {
     return s.collectionUrl || s.url;
 }
 
+// Sizes are stored with a typographic inch mark (″) but people type a plain quote.
+// Treat every double-quote style as the same character so 40" finds 40″.
+function normalizeMarks(text) {
+    return String(text || '').toLowerCase().replace(/[″“”„‟〃]/g, '"').replace(/[′‘’]/g, "'");
+}
+
 function matchesSearch(s, q) {
+    q = normalizeMarks(q).trim();
     if (!q) return true;
     const fields = [
         s.name, s.domain, s.note || '', s.classification || '',
@@ -265,7 +272,7 @@ function matchesSearch(s, q) {
         s.hasTops ? 'tops shirts' : '',
         s.hasBottoms ? 'bottoms pants jeans' : ''
     ].concat(sizingRows(s).map(r => r.value));
-    const text = fields.join(' ').toLowerCase();
+    const text = normalizeMarks(fields.join(' '));
     const terms = q.split(/\s+/).filter(Boolean);
     return terms.every(term => text.includes(term));
 }
@@ -287,7 +294,7 @@ function switchTab(t, opts) {
     document.getElementById('searchLabel').textContent = search.placeholder;
     document.getElementById('homeFooter').hidden = tab !== 'home';
     if (tab === 'home') {
-        document.title = 'Tallfind | Reviewed Tall Clothing Directory';
+        document.title = HOME_TITLE;
         if (!opts.preserveSearch) search.value = '';
         document.getElementById('homepageSection').style.display = '';
         document.getElementById('mainContent').style.display = 'none';
@@ -365,11 +372,12 @@ function searchAllStores(q) {
     return stores.map(rec => {
         const views = ['men', 'women'].filter(d => rec[d]).map(d => storeView(rec, d));
         const hits = views.filter(v => matchesSearch(v, q));
-        return hits.length ? { name: rec.name, url: rec.url, dirs: views.map(v => v.dir), views } : null;
+        return hits.length ? { name: rec.name, url: rec.url, dirs: views.map(v => v.dir), views, hits } : null;
     }).filter(Boolean).sort(_cmp);
 }
 
 const DIR_LABEL = { men: 'Men’s', women: 'Women’s' };
+const HOME_TITLE = 'Tallfind | Reviewed Tall Clothing Directory';
 
 function renderSearchResults(q) {
     const results = searchAllStores(q);
@@ -386,11 +394,16 @@ function renderSearchResults(q) {
             const safeName = escapeHtml(r.name);
             const links = r.dirs.map(d => '<li><a class="dir-link" href="/?tab=' + d + '&q=' + encodeURIComponent(r.name) + '" data-action="tab" data-tab="' + d + '" data-query="' + safeName + '">'
                 + '<span class="sr-only">' + safeName + ' in </span>' + DIR_LABEL[d] + ' ' + ARROW_IN + '</a></li>').join('');
-            const v = r.views[0];
+            // Show the note from the directory that matched. When both match and
+            // their notes differ, show each one under its directory's name.
+            const noted = r.hits.filter(x => x.note);
+            const sameNote = noted.every(x => x.note === noted[0].note);
+            const notes = (sameNote ? noted.slice(0, 1) : noted).map(x =>
+                '<p class="card-note">' + (r.views.length > 1 && !(sameNote && noted.length === r.views.length) ? DIR_LABEL[x.dir] + ': ' : '') + escapeHtml(x.note) + '</p>').join('');
             return '<div class="card-wrap"><div class="store-card">'
                 + '<h2 class="link-title">' + safeName + '</h2>'
                 + '<ul class="badges">' + r.views.map(x => '<li class="badge badge-class">' + DIR_LABEL[x.dir] + ': ' + (x.tallSpecific ? '★ ' : '') + escapeHtml(x.classification) + '</li>').join('') + '</ul>'
-                + (v.note ? '<p class="card-note">' + escapeHtml(v.note) + '</p>' : '')
+                + notes
                 + '<p class="dir-links-label">See sizes in</p><ul class="dir-links">' + links + '</ul>'
                 + '</div></div>';
         }).join('') + '</div>';
@@ -402,7 +415,10 @@ function renderHome() {
     const q = document.getElementById('searchInput').value.trim();
     document.getElementById('homeFooter').hidden = !!q;
     if (q) renderSearchResults(q);
-    else renderHomepage();
+    else {
+        document.title = HOME_TITLE;
+        renderHomepage();
+    }
 }
 
 // ── HOMEPAGE RENDER ──────────────────────────────────────────────────────────
@@ -814,8 +830,9 @@ function emptyStateText(data, q, favs) {
     const fixes = [];
     activeFilters().forEach(c => {
         let n;
+        // Count what the grid would show: inch matches, plus named-length stores when they are switched on.
         if (c.id === 'inseam') n = data.filter(s => passesFilters(s, q, favs)).length;
-        else n = data.filter(s => passesFilters(s, q, favs, c.id) && passesInseam(s)).length;
+        else n = data.filter(s => passesFilters(s, q, favs, c.id) && (passesInseam(s) || (includeNamed && isNamedOnly(s)))).length;
         if (n > 0) fixes.push('“' + c.label + '” (' + n + ' store' + (n !== 1 ? 's' : '') + ')');
     });
     if (!fixes.length) return 'No stores match these filters together. Clear all to start again.';

@@ -276,3 +276,22 @@ describe('isNamedOnly', () => {
         expect(isNamedOnly(storeView(record, 'men'))).toBe(false);
     });
 });
+
+describe('inch marks in search', () => {
+    const man = storeView(record, 'men');
+
+    it('finds a size typed with a plain quote', () => {
+        expect(matchesSearch(man, '40"')).toBe(true);
+        expect(matchesSearch(man, '40″')).toBe(true);
+        expect(matchesSearch(man, '41"')).toBe(false);
+    });
+});
+
+describe('searchAllStores hits', () => {
+    it('records which directory matched', () => {
+        buildDirectories([record]);
+        const [result] = searchAllStores('x-long');
+        expect(result.hits.map(h => h.dir)).toEqual(['women']);
+        expect(result.dirs).toEqual(['men', 'women']);
+    });
+});
