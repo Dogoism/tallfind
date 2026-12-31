@@ -12,3 +12,5 @@ Recommended GitHub protection settings for the default branch:
 - Require review from Code Owners.
 - Require the `Validate data and formatting` status check to pass after the workflow has run once.
 - Block force pushes and branch deletion.
+
+After changing `data/stores.json`, run `python3 tools/build_directories.py` and commit both regenerated directory pages.
