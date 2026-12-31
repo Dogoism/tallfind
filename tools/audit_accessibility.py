@@ -53,19 +53,19 @@ def layout(page):
 
 def check_directory(page, scan):
     page.goto(ORIGIN)
-    expect(page.locator('.hp-cta')).to_be_visible()
+    expect(page.locator('.hp-cta').first).to_be_visible()
     press = page.keyboard.press
     press('Tab')
     expect(page.locator('.skip-link')).to_be_focused()
     press('Enter')
     expect(page.locator('main')).to_be_focused()
     press('Tab')
-    expect(page.locator('.hp-cta')).to_be_focused()
+    expect(page.locator('.hp-cta').first).to_be_focused()
     page.locator('#consentReject').press('Enter')
     expect(page.locator('main')).to_be_focused()
     search = page.locator('#searchInput')
     search.fill('zzzzzzzz')
-    expect(page.locator('.hp-cta')).to_be_visible()
+    expect(page.locator('.hp-cta').first).to_be_visible()
     press('Enter')
     expect(page.locator('#dirTitle')).to_be_focused()
     expect(page.get_by_role('status')).to_have_text('0 stores')
@@ -215,7 +215,7 @@ def run(args):
                 page.add_style_tag(content=SPACING)
                 layout(page)
             page.goto(ORIGIN + '/tall-directory.html')
-            expect(page.locator('.hp-cta')).to_be_visible()
+            expect(page.locator('.hp-cta').first).to_be_visible()
             check_directory(page, scan)
             if width == 320:
                 page.set_viewport_size({'width': 320, 'height': 256})
@@ -227,7 +227,7 @@ def run(args):
             expect(retry).to_be_visible()
             scan('Directory error')
             retry.press('Enter')
-            expect(page.locator('.hp-cta')).to_be_visible()
+            expect(page.locator('.hp-cta').first).to_be_visible()
             page.context.close()
         browser.close()
     if args.output:

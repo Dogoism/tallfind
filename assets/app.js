@@ -104,7 +104,7 @@ function buildQueryString() {
     const q = document.getElementById('searchInput').value.trim();
     if (q) p.set('q', q);
     p.set('sort', listSort);
-    if (tab === 'men') p.set('ins', String(minInseam));
+    p.set('ins', String(minInseam));
     const ftParts = [];
     if (AF.tallSpecific) ftParts.push('tallSpecific');
     if (AF.hasTops) ftParts.push('hasTops');
@@ -132,7 +132,7 @@ function pushTabURL() {
 function applyURLStateToUI(st) {
     document.getElementById('searchInput').value = st.q;
     listSort = st.sort;
-    minInseam = tab === 'men' ? st.ins : 0;
+    minInseam = st.ins;
     Object.keys(AF).forEach(k => { AF[k] = st.ft.includes(k); });
     const sel = document.getElementById('sortSelect');
     if (sel) {
@@ -206,7 +206,9 @@ function safeUrl(url) {
 }
 
 const NEW_TAB = '<span class="sr-only"> (opens in new tab)</span>';
-const arrowSvg = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>';
+// → marks a link that stays on Tallfind, ↗ one that leaves it.
+const ARROW_IN = '<span class="arrow" aria-hidden="true">→</span>';
+const ARROW_OUT = '<span class="arrow" aria-hidden="true">↗</span>';
 
 // Inseams are shown only from the numeric fields: a list of stocked lengths,
 // a range, or the longest length on file.
@@ -230,13 +232,19 @@ function sizingRows(s) {
     return rows;
 }
 
-// Without an editor's note, show the recorded sizes instead of filler copy.
-function generateDesc(s) {
-    if (s.note) return s.note;
-    const parts = sizingRows(s)
-        .filter(r => r.label !== 'Inseam' && r.label !== 'Lengths')
-        .map(r => r.label + ': ' + r.value);
-    return parts.join(' · ') || 'Check the store for current sizes.';
+// "Last verified December 2026", only for a store checked against a recorded source.
+function lastVerifiedLabel(s) {
+    const v = s.verification || {};
+    const m = /^(\d{4})-(\d{2})-\d{2}$/.exec(v.lastVerified || '');
+    if (v.status !== 'verified' || !v.sourceUrl || !m) return '';
+    const month = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August',
+        'September', 'October', 'November', 'December'][parseInt(m[2], 10) - 1];
+    return month ? 'Last verified ' + month + ' ' + m[1] : '';
+}
+
+// Where the Shop button goes: the tall collection when one is on file, else the store's site.
+function shopUrl(s) {
+    return s.collectionUrl || s.url;
 }
 
 function matchesSearch(s, q) {
@@ -284,7 +292,6 @@ function switchTab(t, opts) {
 
     document.getElementById('homepageSection').style.display = 'none';
     document.getElementById('mainContent').style.display = '';
-    document.getElementById('inseamRow').style.display = tab === 'men' ? '' : 'none';
     syncSortSelectOptions();
 
     document.getElementById('dirTitle').textContent = tab === 'men' ? "Men's Tall" : "Women's Tall";
@@ -311,6 +318,29 @@ function countStores() {
     return stores.length;
 }
 
+// One homepage category card with shortcuts into that directory. A shortcut is
+// offered only when it would return at least one store.
+function browseCard(dir, title, summary) {
+    const list = dir === 'men' ? menStores : womenStores;
+    const base = '/?tab=' + dir;
+    const shortcuts = [];
+    if (list.some(s => s.tallSpecific)) {
+        shortcuts.push('<li><a href="' + base + '&ft=tallSpecific" data-action="tab" data-tab="' + dir + '" data-filter="tallSpecific">Tall-Only Brands</a></li>');
+    }
+    [36, 38, 40].forEach(function(n) {
+        if (list.some(s => s.inseamMax != null && s.inseamMax >= n)) {
+            shortcuts.push('<li><a href="' + base + '&ins=' + n + '" data-action="tab" data-tab="' + dir + '" data-inseam="' + n + '"'
+                + ' aria-label="' + n + ' inch inseam or longer">' + n + '″+</a></li>');
+        }
+    });
+    return '<div class="hp-browse-card">'
+        + '<h3>' + title + '</h3>'
+        + '<p>' + summary + '</p>'
+        + (shortcuts.length ? '<ul class="hp-shortcuts" aria-label="' + title + ' shortcuts">' + shortcuts.join('') + '</ul>' : '')
+        + '<a class="hp-browse-cta" href="' + base + '" data-action="tab" data-tab="' + dir + '">Browse all ' + list.length + ' stores ' + ARROW_IN + '</a>'
+        + '</div>';
+}
+
 // ── HOMEPAGE RENDER ──────────────────────────────────────────────────────────
 function renderHomepage() {
     const total = countStores();
@@ -327,7 +357,7 @@ function renderHomepage() {
     });
     brands = brands.slice(0, 16);
     var brandsHTML = brands.map(function(s) {
-        var url = af ? af.affiliateUrl(s) : s.url;
+        var url = af ? af.affiliateUrl({ name: s.name, url: shopUrl(s) }) : shopUrl(s);
         var href = safeUrl(url);
         var safeName = escapeHtml(s.name);
         if (href) {
@@ -355,7 +385,10 @@ function renderHomepage() {
     +     '<div class="hp-pill">Tall Clothing Directory</div>'
     +     '<h1 tabindex="-1">Find brands that actually fit.</h1>'
     +     '<p>' + total + ' stores for tall men and women, with the inseams and sizes we have on file for each.</p>'
-    +     '<button class="hp-cta" data-action="tab" data-tab="men">Browse the Directory ' + arrowSvg + '</button>'
+    +     '<div class="hp-cta-row">'
+    +       '<a class="hp-cta" href="/?tab=men" data-action="tab" data-tab="men">Shop Men’s ' + ARROW_IN + '</a>'
+    +       '<a class="hp-cta" href="/?tab=women" data-action="tab" data-tab="women">Shop Women’s ' + ARROW_IN + '</a>'
+    +     '</div>'
     +     '<p class="hp-hero-meta">Store data updated ' + DATA_UPDATED + '</p>'
     +   '</div>'
     + '</div>'
@@ -364,20 +397,8 @@ function renderHomepage() {
     // ── BROWSE CARDS ──
     + '<h2 class="hp-section-label">Browse by category</h2>'
     + '<section class="hp-browse-grid">'
-    +   '<a class="hp-browse-card" href="/?tab=men" data-action="tab" data-tab="men">'
-    +     '<div>'
-    +       '<h3>Men’s Tall</h3>'
-    +       '<p>' + menStores.length + ' stores with inseams up to ' + maxIns + '"</p>'
-    +     '</div>'
-    +     '<span class="hp-browse-cta">Browse directory ' + arrowSvg + '</span>'
-    +   '</a>'
-    +   '<a class="hp-browse-card" href="/?tab=women" data-action="tab" data-tab="women">'
-    +     '<div>'
-    +       '<h3>Women’s Tall</h3>'
-    +       '<p>' + womenStores.length + ' stores with tall or longer sizing</p>'
-    +     '</div>'
-    +     '<span class="hp-browse-cta">Browse directory ' + arrowSvg + '</span>'
-    +   '</a>'
+    +   browseCard('men', 'Men’s Tall', menStores.length + ' stores with inseams up to ' + maxIns + '″')
+    +   browseCard('women', 'Women’s Tall', womenStores.length + ' stores with tall or longer sizing')
     + '</section>'
 
     // ── BRAND MARQUEE ──
@@ -611,7 +632,7 @@ function syncFilterControls() {
     setPressed(document.getElementById('f-all'), !any);
     Object.keys(AF).forEach(k => setPressed(document.getElementById('f-' + k), AF[k]));
     document.querySelectorAll('[data-ins]').forEach(b => setPressed(b, +b.dataset.ins === minInseam));
-    const active = any || (tab === 'men' && minInseam > 0)
+    const active = any || minInseam > 0
         || document.getElementById('searchInput').value.trim() !== '';
     document.getElementById('clearBtn').style.display = active ? '' : 'none';
 }
@@ -682,7 +703,7 @@ function render() {
         if (AF.tallSpecific && !s.tallSpecific) return false;
         if (AF.hasTops && !s.hasTops) return false;
         if (AF.hasBottoms && !s.hasBottoms) return false;
-        if (isMen && minInseam > 0 && (s.inseamMax === null || s.inseamMax < minInseam)) return false;
+        if (minInseam > 0 && (s.inseamMax === null || s.inseamMax < minInseam)) return false;
         if (!matchesSearch(s, q)) return false;
         return true;
     });
@@ -713,39 +734,35 @@ function render() {
     const af = (window.Tallfind && window.Tallfind.affiliates) || null;
     const titleTag = !useFlat && tallOnly.length && mainstream.length ? 'h3' : 'h2';
     const renderCard = (s) => {
-        const finalUrl = af ? af.affiliateUrl(s) : s.url;
+        const dest = shopUrl(s);
+        const finalUrl = af ? af.affiliateUrl({ name: s.name, url: dest }) : dest;
         const safeHref = safeUrl(finalUrl);
         const dataStore = encodeURIComponent(s.name);
         const storeSlug = af ? af.slugFor(s) : '';
         const network = af ? af.networkFor(s) : 'none';
 
-        const desc = generateDesc(s);
+        // Classification first, then what the store sells. Tall-Only keeps its star
+        // so the badge reads without colour.
+        const badges = ['<li class="badge badge-class' + (s.tallSpecific ? ' badge-tall-only' : '') + '">'
+            + (s.tallSpecific ? '★ ' : '') + escapeHtml(s.classification) + '</li>'];
+        if (s.hasTops) badges.push('<li class="badge">Tops</li>');
+        if (s.hasBottoms) badges.push('<li class="badge">Bottoms</li>');
 
-        const stats = [];
-        if (s.tallSpecific) stats.push({ text: '★ Tall-Only', highlight: true });
-        else stats.push({ text: s.classification, highlight: false });
-
-        if (s.hasTops && s.hasBottoms) stats.push({ text: 'Tops & Bottoms', highlight: false });
-        else if (s.hasTops) stats.push({ text: 'Tops', highlight: false });
-        else if (s.hasBottoms) stats.push({ text: 'Bottoms', highlight: false });
-
-        const inseamText = formatInseam(s);
-        if (inseamText) stats.push({ text: inseamText + ' inseam', highlight: s.inseamMax >= 38 });
-        else if (s.namedLengths.length) stats.push({ text: s.namedLengths.join(' / '), highlight: false });
+        const rows = sizingRows(s).map(r =>
+            '<div class="sizing-row"><dt>' + escapeHtml(r.label) + '</dt><dd>' + escapeHtml(r.value) + '</dd></div>').join('');
+        const verified = lastVerifiedLabel(s);
 
         const isFaved = favs.includes(s.name);
         const safeName = escapeHtml(s.name);
-        const safeDesc = escapeHtml(desc);
 
         return '<div class="card-wrap">'
-            + '<div class="link-card">'
-            + '<div>'
+            + '<div class="store-card">'
             + '<' + titleTag + ' class="link-title">' + safeName + '</' + titleTag + '>'
-            + '<div class="link-description">' + safeDesc + '</div>'
-            + '</div>'
-            // CSS stretches this link over the card, so its name stays short for screen readers.
-            + (safeHref ? '<a class="link-action" href="' + safeHref + '" data-store="' + dataStore + '" data-store-slug="' + escapeHtml(storeSlug || '') + '" data-store-name="' + safeName + '" data-affiliate-network="' + escapeHtml(network) + '" target="_blank" rel="noopener noreferrer sponsored"><span>Visit ' + safeName + NEW_TAB + '</span>' + arrowSvg + '</a>' : '')
-            + '<div class="stats-row">' + stats.map(st => '<span class="stat' + (st.highlight ? ' stat-highlight' : '') + '">' + escapeHtml(st.text) + '</span>').join('') + '</div>'
+            + '<ul class="badges">' + badges.join('') + '</ul>'
+            + (rows ? '<dl class="sizing">' + rows + '</dl>' : '')
+            + (s.note ? '<p class="card-note">' + escapeHtml(s.note) + '</p>' : '')
+            + (verified ? '<p class="card-verified">' + escapeHtml(verified) + '</p>' : '')
+            + (safeHref ? '<a class="shop-btn" href="' + safeHref + '" data-store="' + dataStore + '" data-store-slug="' + escapeHtml(storeSlug || '') + '" data-store-name="' + safeName + '" data-affiliate-network="' + escapeHtml(network) + '" target="_blank" rel="noopener noreferrer sponsored">Shop ' + safeName + ' ' + ARROW_OUT + NEW_TAB + '</a>' : '')
             + '</div>'
             + '<button class="fav-btn" data-fav-name="' + safeName + '" aria-label="Save ' + safeName + ' to favorites" aria-pressed="' + isFaved + '">'
             + '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21L3 12C-3 5 6 -1 12 6C18 -1 27 5 21 12Z"/></svg></button>'
@@ -830,7 +847,8 @@ if (_BROWSER) {
         nameSort,
         sortFlatInseamMen,
         matchesSearch,
-        generateDesc,
+        lastVerifiedLabel,
+        shopUrl,
         formatInseam,
         sizingRows,
         storeView,

@@ -9,7 +9,8 @@ const {
     nameSort,
     sortFlatInseamMen,
     matchesSearch,
-    generateDesc,
+    lastVerifiedLabel,
+    shopUrl,
     formatInseam,
     sizingRows,
     storeView,
@@ -198,17 +199,27 @@ describe('matchesSearch', () => {
     });
 });
 
-describe('generateDesc', () => {
-    it('uses the note verbatim when present', () => {
-        expect(generateDesc({ note: 'Custom blurb' })).toBe('Custom blurb');
+describe('lastVerifiedLabel', () => {
+    const verified = { status: 'verified', sourceUrl: 'https://www.testtall.com/size-guide', lastVerified: '2026-12-31' };
+
+    it('shows the month and year for a verified store', () => {
+        expect(lastVerifiedLabel({ verification: verified })).toBe('Last verified December 2026');
     });
 
-    it('lists recorded sizes when there is no note', () => {
-        expect(generateDesc(storeView(record, 'men'))).toBe('Waist: 30–40″ · Tops: Tall M–3XL');
+    it('shows nothing without a source, a date, or verified status', () => {
+        expect(lastVerifiedLabel({ verification: { ...verified, sourceUrl: null } })).toBe('');
+        expect(lastVerifiedLabel({ verification: { ...verified, lastVerified: null } })).toBe('');
+        expect(lastVerifiedLabel({ verification: { ...verified, status: 'needs review' } })).toBe('');
+        expect(lastVerifiedLabel({})).toBe('');
+    });
+});
+
+describe('shopUrl', () => {
+    it('prefers the tall collection link', () => {
+        expect(shopUrl({ url: 'https://x.com', collectionUrl: 'https://x.com/tall' })).toBe('https://x.com/tall');
     });
 
-    it('falls back when nothing is on file', () => {
-        const s = { note: null, inseamMax: null, inseams: [], namedLengths: [] };
-        expect(generateDesc(s)).toBe('Check the store for current sizes.');
+    it('falls back to the store site', () => {
+        expect(shopUrl({ url: 'https://x.com', collectionUrl: null })).toBe('https://x.com');
     });
 });
