@@ -209,17 +209,39 @@
 
 
 
-        /* Keep every brand visible and reachable without a scrolling ticker. */
-        .hp-brands {
-            display: flex; flex-wrap: wrap;
-            max-width: 1280px; margin: 0 auto; padding: 0 48px 80px; gap: 10px 28px;
+        /* Brand marquee. It pauses on hover, on keyboard focus and from its button,
+           and becomes a still, wrapped list when reduced motion is requested. */
+        .hp-marquee { overflow: hidden; padding: 32px 0 20px; }
+        .hp-marquee-track {
+            display: flex; width: max-content;
+            animation: hp-scroll 60s linear infinite;
+            will-change: transform;
         }
+        .hp-marquee-set { display: flex; flex: none; white-space: nowrap; gap: 64px; padding-right: 64px; }
+        .hp-marquee:hover .hp-marquee-track,
+        .hp-marquee:focus-within .hp-marquee-track,
+        .hp-marquee.paused .hp-marquee-track { animation-play-state: paused; }
+        /* Keyboard focus returns the track to its start so the browser can scroll the focused brand into view. */
+        .hp-marquee:has(:focus-visible) .hp-marquee-track { animation: none; }
         .hp-brand {
-            font-family: var(--serif); font-size: clamp(20px, 2.2vw, 26px);
-            color: var(--text); letter-spacing: -0.02em; min-height: 24px;
+            font-family: var(--serif); font-size: 44px; font-weight: 400;
+            color: var(--border-strong); letter-spacing: -0.02em;
+            transition: color 0.3s; flex-shrink: 0;
         }
         a.hp-brand { text-decoration: none; }
-        .hp-brand:hover { color: var(--bronze); text-decoration: underline; }
+        .hp-brand:hover { color: var(--bronze); }
+        @keyframes hp-scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .hp-marquee-controls { text-align: center; padding: 0 16px 56px; }
+        @media (prefers-reduced-motion: reduce) {
+            .hp-marquee { padding-inline: 24px; }
+            .hp-marquee-track { animation: none; width: auto; }
+            .hp-marquee-set { flex: 1; flex-wrap: wrap; justify-content: center; white-space: normal; gap: 12px 32px; padding-right: 0; }
+            .hp-marquee-set[aria-hidden="true"], .hp-marquee-controls { display: none; }
+            .hp-marquee { padding-bottom: 72px; }
+        }
 
         /* Footer */
         .hp-footer {
@@ -509,7 +531,6 @@
             .header-actions .pill { padding-inline: 5px; }
             .hp-browse-grid { padding: 0 24px 60px; }
             .hp-section-label { padding: 0 24px 20px; }
-            .hp-brands { padding: 0 24px 60px; }
             .hp-footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
             .modal { padding: 28px; margin: 12px; }
             .form-row { grid-template-columns: 1fr; }
@@ -527,7 +548,9 @@
             .hp-hero { min-height: max(70vh, 420px); }
             .hp-browse-grid { grid-template-columns: 1fr; padding: 0 16px 48px; }
             .hp-section-label { padding: 0 16px 16px; }
-            .hp-brands { padding: 0 16px 48px; gap: 8px 20px; }
+            .hp-marquee { padding-top: 20px; }
+            .hp-marquee-track { animation-duration: 45s; }
+            .hp-marquee-controls { padding-bottom: 40px; }
             .hp-footer-grid { grid-template-columns: 1fr; gap: 28px; }
 
             .dir-title { font-size: 2rem; }
@@ -549,6 +572,8 @@
             .hp-hero { min-height: max(60vh, 360px); }
             .hp-hero-content h1 { font-size: 2rem; }
             .hp-browse-card { padding: 28px 24px; min-height: 160px; }
+            .hp-marquee-track { animation-duration: 35s; }
+            .hp-brand { font-size: 32px; }
             .dir-title { font-size: 1.7rem; }
             .header-actions .pill { padding-inline: 4px; }
         }

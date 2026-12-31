@@ -333,8 +333,24 @@ function renderHomepage() {
     +   '</a>'
     + '</section>'
 
-    + '<h2 class="hp-section-label" id="brandsLabel">Tall-only brands</h2>'
-    + '<nav class="hp-brands" aria-labelledby="brandsLabel">' + brandsHTML + '</nav>';
+    // ── BRAND MARQUEE ──
+    // The second copy only fills the loop, so it is hidden from keyboards and screen readers.
+    + '<div class="hp-marquee" id="brandMarquee">'
+    +   '<div class="hp-marquee-track">'
+    +     '<nav class="hp-marquee-set" aria-label="Tall-only brands">' + brandsHTML + '</nav>'
+    +     '<div class="hp-marquee-set" aria-hidden="true" inert>' + brandsHTML + '</div>'
+    +   '</div>'
+    + '</div>'
+    + '<p class="hp-marquee-controls"><button class="pill pill-sm" type="button" data-action="toggle-marquee" aria-pressed="false">Pause moving brands</button></p>';
+
+    // Tabbing through the brands scrolls each one into view; put the strip back when focus leaves.
+    var marquee = document.getElementById('brandMarquee');
+    marquee.addEventListener('focusin', function(e) {
+        if (e.target.matches(':focus-visible')) e.target.scrollIntoView({ block: 'nearest', inline: 'center' });
+    });
+    marquee.addEventListener('focusout', function(e) {
+        if (!marquee.contains(e.relatedTarget)) marquee.scrollLeft = 0;
+    });
 
     document.getElementById('homeFooter').innerHTML =
         '<div class="hp-footer-inner">'
@@ -501,6 +517,12 @@ if (_BROWSER) document.addEventListener('click', function (e) {
         case 'close-feedback':
             el.closest('dialog').close();
             break;
+        case 'toggle-marquee': {
+            const paused = document.getElementById('brandMarquee').classList.toggle('paused');
+            el.setAttribute('aria-pressed', String(paused));
+            el.classList.toggle('on', paused);
+            break;
+        }
         case 'reload':
             location.reload();
             break;
