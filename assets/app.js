@@ -556,7 +556,6 @@ function renderHomepage() {
     +     '</div>'
     +     '<div class="hp-footer-bottom">'
     +       '<span>© ' + new Date().getFullYear() + ' Tallfind · Some outbound links may be affiliate links. <a href="/how-we-review/#disclosure">How this works</a>.</span>'
-    +       '<span>Data sourced from community research by <a href="https://www.reddit.com/u/wildthingking" target="_blank" rel="noopener">u/wildthingking' + NEW_TAB + '</a></span>'
     +     '</div>'
     +   '</div>';
 }
