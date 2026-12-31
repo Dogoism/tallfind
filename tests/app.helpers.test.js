@@ -14,6 +14,11 @@ const {
     formatInseam,
     sizingRows,
     storeView,
+    searchAllStores,
+    buildDirectories,
+    passesFilters,
+    isNamedOnly,
+    AF,
 } = app;
 
 describe('escapeHtml', () => {
@@ -221,5 +226,53 @@ describe('shopUrl', () => {
 
     it('falls back to the store site', () => {
         expect(shopUrl({ url: 'https://x.com', collectionUrl: null })).toBe('https://x.com');
+    });
+});
+
+describe('searchAllStores', () => {
+    it('returns a retailer in both directories once, with both labels', () => {
+        buildDirectories([record]);
+        const results = searchAllStores('test tall');
+        expect(results).toHaveLength(1);
+        expect(results[0].dirs).toEqual(['men', 'women']);
+    });
+
+    it('returns nothing for an empty query or no match', () => {
+        buildDirectories([record]);
+        expect(searchAllStores('')).toEqual([]);
+        expect(searchAllStores('zzz')).toEqual([]);
+    });
+});
+
+describe('passesFilters', () => {
+    const man = storeView(record, 'men');
+    const woman = storeView(record, 'women');
+    const reset = () => Object.keys(AF).forEach(k => { AF[k] = false; });
+
+    it('treats classification filters as alternatives', () => {
+        reset();
+        AF.tallSpecific = true;
+        AF.runsLong = true;
+        expect(passesFilters(man, '', [])).toBe(true);
+        expect(passesFilters(woman, '', [])).toBe(true);
+        AF.runsLong = false;
+        expect(passesFilters(woman, '', [])).toBe(false);
+        reset();
+    });
+
+    it('combines category filters with the rest', () => {
+        reset();
+        AF.runsLong = true;
+        AF.hasTops = true;
+        expect(passesFilters(woman, '', [])).toBe(false);
+        expect(passesFilters(woman, '', [], 'hasTops')).toBe(true);
+        reset();
+    });
+});
+
+describe('isNamedOnly', () => {
+    it('is true only for stores with named lengths and no inch inseam', () => {
+        expect(isNamedOnly(storeView(record, 'women'))).toBe(true);
+        expect(isNamedOnly(storeView(record, 'men'))).toBe(false);
     });
 });

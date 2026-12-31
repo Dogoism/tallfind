@@ -400,7 +400,29 @@
         .fav-btn[aria-pressed="true"] svg { fill: currentColor; }
         .fav-btn[aria-pressed="true"] { color: #c0392b; border-color: #c0392b; background: var(--surface); }
 
-        .no-results { padding: 80px 0; text-align: center; color: var(--muted); font-size: 15px; }
+        [hidden] { display: none !important; }
+        .no-results { padding: 64px 0; text-align: center; color: var(--muted); font-size: 15px; line-height: 1.6; }
+        .no-results p { max-width: 640px; margin: 0 auto 16px; }
+        .active-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 14px; }
+        .chip-list { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+        .chip {
+            display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 4px 12px;
+            border-radius: var(--pill); border: 1px solid var(--bronze); background: var(--sage);
+            color: var(--text); font-family: var(--sans); font-size: 13px; font-weight: 500; cursor: pointer;
+        }
+        .chip:hover { background: var(--surface); }
+        .named-line, .fav-notice { margin-top: 12px; font-size: 14px; color: var(--muted); }
+        .active-filters ~ .grid, .named-line ~ .grid { margin-top: 20px; }
+        .search-results { padding-bottom: 64px; }
+        .fav-notice:empty { display: none; }
+        .dir-links-label { margin-top: auto; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+        .dir-links { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+        .dir-link {
+            display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 18px;
+            border-radius: var(--pill); background: var(--text); color: #FFFFFF;
+            font-size: 14px; font-weight: 600; text-decoration: none;
+        }
+        .dir-link:hover { background: var(--bronze); }
 
         /* ── PROSE (trust + landing pages) ─────── */
         .prose { max-width: 720px; margin: 0 auto; padding: 48px 0 80px; font-size: 16px; line-height: 1.7; color: var(--text); }

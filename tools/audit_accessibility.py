@@ -67,8 +67,15 @@ def check_directory(page, scan):
     search.fill('zzzzzzzz')
     expect(page.locator('.hp-cta').first).to_be_visible()
     press('Enter')
+    # The home search covers both directories and stays on the home view.
+    expect(page.get_by_role('heading', name='Search results')).to_be_focused()
+    expect(page.get_by_role('status')).to_contain_text('0 stores')
+    scan('Home search, no results')
+    page.locator('#tab-men').press('Enter')
+    search.fill('zzzzzzzz')
+    press('Enter')
     expect(page.locator('#dirTitle')).to_be_focused()
-    expect(page.get_by_role('status')).to_have_text('0 stores')
+    expect(page.locator('#storeCount')).to_have_text('0 stores')
     page.locator('#noResults button').press('Enter')
     expect(page.locator('#f-all')).to_be_focused()
     for selector in ['#f-hasTops', '[data-ins="36"]']:
