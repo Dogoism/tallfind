@@ -471,5 +471,137 @@
     "bottomSizes": "Tall range",
     "notes": "Major European retailer with dedicated tall women's collection.",
     "url": "https://www.zalando.co.uk"
+  },
+  {
+    "name": "Ariat",
+    "domain": "ariat.com",
+    "tallSpecific": false,
+    "hasTops": false,
+    "hasBottoms": true,
+    "topSizes": "N/A",
+    "bottomSizes": "Long / X-Long",
+    "notes": "Western and work wear; filter bottoms by Long or X-Long length",
+    "url": "https://www.ariat.com"
+  },
+  {
+    "name": "Ashley Stewart",
+    "domain": "ashleystewart.com",
+    "tallSpecific": false,
+    "hasTops": true,
+    "hasBottoms": true,
+    "topSizes": "10–34/36",
+    "bottomSizes": "10–34/36, inseams up to 36\"",
+    "notes": "Plus-size tall collection: dresses, blazers, jumpsuits, and jeans",
+    "url": "https://www.ashleystewart.com"
+  },
+  {
+    "name": "Buckle",
+    "domain": "buckle.com",
+    "tallSpecific": false,
+    "hasTops": false,
+    "hasBottoms": true,
+    "topSizes": "N/A",
+    "bottomSizes": "35\" and 37\" inseams on select jeans",
+    "notes": "Long inseams on select styles only; US shipping only",
+    "url": "https://www.buckle.com"
+  },
+  {
+    "name": "Good American",
+    "domain": "goodamerican.com",
+    "tallSpecific": false,
+    "hasTops": false,
+    "hasBottoms": true,
+    "topSizes": "N/A",
+    "bottomSizes": "32\"–37\" inseams",
+    "notes": "Long inseam denim collection",
+    "url": "https://goodamerican.com"
+  },
+  {
+    "name": "J. Crew",
+    "domain": "jcrew.com",
+    "tallSpecific": false,
+    "hasTops": true,
+    "hasBottoms": true,
+    "topSizes": "Tall range",
+    "bottomSizes": "Tall range",
+    "notes": "Longer sleeves, torso, and inseam; recommended for 5'9\"–6'0\"",
+    "url": "https://www.jcrew.com"
+  },
+  {
+    "name": "JCPenney",
+    "domain": "jcpenney.com",
+    "tallSpecific": false,
+    "hasTops": true,
+    "hasBottoms": true,
+    "topSizes": "Tall - up to XXL",
+    "bottomSizes": "Tall - up to 20T",
+    "notes": null,
+    "url": "https://www.jcpenney.com"
+  },
+  {
+    "name": "Long Legs London",
+    "domain": "longlegslondon.com",
+    "tallSpecific": true,
+    "hasTops": true,
+    "hasBottoms": true,
+    "topSizes": "Varies",
+    "bottomSizes": "34\", 36\", 38\" inseams",
+    "notes": "UK-based; designed for women 5'8\" and taller.",
+    "url": "https://longlegslondon.com"
+  },
+  {
+    "name": "Lululemon",
+    "domain": "lululemon.com",
+    "tallSpecific": false,
+    "hasTops": false,
+    "hasBottoms": true,
+    "topSizes": "N/A",
+    "bottomSizes": "Tall styles up to 34\" inseam",
+    "notes": "Tall versions of select pants and leggings (e.g. Align)",
+    "url": "https://www.lululemon.com"
+  },
+  {
+    "name": "Madewell",
+    "domain": "madewell.com",
+    "tallSpecific": false,
+    "hasTops": false,
+    "hasBottoms": true,
+    "topSizes": "N/A",
+    "bottomSizes": "Tall - 32\"–35\" inseams",
+    "notes": "Tall is the standard fit with a 3\" longer inseam; some Curvy Tall fits",
+    "url": "https://www.madewell.com"
+  },
+  {
+    "name": "NYDJ",
+    "domain": "nydj.com",
+    "tallSpecific": false,
+    "hasTops": false,
+    "hasBottoms": true,
+    "topSizes": "N/A",
+    "bottomSizes": "36\" inseam - sizes 00–18",
+    "notes": "Dedicated 36\" inseam jeans section",
+    "url": "https://www.nydj.com"
+  },
+  {
+    "name": "Tall Size",
+    "domain": "tallsize.com",
+    "tallSpecific": true,
+    "hasTops": true,
+    "hasBottoms": true,
+    "topSizes": "Varies",
+    "bottomSizes": "32\"–40\" inseams",
+    "notes": "Marketplace of 35+ brands for women 5'8\"+; shoes up to US 15. Ships to US and Canada.",
+    "url": "https://www.tallsize.com"
+  },
+  {
+    "name": "Torrid",
+    "domain": "torrid.com",
+    "tallSpecific": false,
+    "hasTops": false,
+    "hasBottoms": true,
+    "topSizes": "N/A",
+    "bottomSizes": "10–30, Tall and Extra Tall inseams",
+    "notes": "Plus-size retailer; pick the Tall or Extra Tall inseam on jeans and pants",
+    "url": "https://www.torrid.com"
   }
 ]
