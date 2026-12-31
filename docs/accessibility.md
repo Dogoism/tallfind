@@ -67,7 +67,7 @@ The tables cover all 55 A and AA criteria in the [W3C recommendation](https://ww
 | 2.1.1–2.1.2 | Keyboard paths covered links, search, filters, favorites, both forms, error recovery, Escape, Tab and Shift+Tab. Native dialogs isolate the page and allow dismissal. |
 | 2.1.4 | Absent. No single-character shortcuts. |
 | 2.2.1 | Absent. No time limits on completing tasks. |
-| 2.2.2 | The homepage brand ticker holds still on hover, on keyboard focus and while a finger is pressed on it. It has no separate pause button. With a reduced-motion preference it does not move and shows as a still, wrapped list. Its repeated copy is inert and hidden from assistive technology. |
+| 2.2.2 | The homepage brand ticker holds still on mouse hover, on keyboard focus and while a finger is pressed on it. It has no separate pause button. With a reduced-motion preference it does not move and shows as a still, wrapped list. Its repeated copy is inert and hidden from assistive technology. |
 | 2.3.1 | No flashing content. |
 | 2.4.1–2.4.2 | Skip links lead to main content. Informational pages and directory views have descriptive titles. |
 | 2.4.3 | Checked focus after changes of view, history navigation, clearing filters, saving, removal, validation, retry, success and closing dialogs. |

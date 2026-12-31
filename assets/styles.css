@@ -221,16 +221,19 @@
 
         /* Brand marquee. It holds still on hover, on keyboard focus and while a finger is pressed on it.
            When reduced motion is requested it does not move at all. */
-        .hp-marquee { overflow: hidden; padding: 32px 0 64px; touch-action: pan-y; }
+        .hp-marquee { overflow: hidden; padding: 32px 0 64px; }
         .hp-marquee-track {
             display: flex; width: max-content;
             animation: hp-scroll 60s linear infinite;
             will-change: transform;
         }
         .hp-marquee-set { display: flex; flex: none; white-space: nowrap; gap: 64px; padding-right: 64px; }
-        .hp-marquee:hover .hp-marquee-track,
-        .hp-marquee:focus-within .hp-marquee-track,
         .hp-marquee.paused .hp-marquee-track { animation-play-state: paused; }
+        /* Hover pauses only where a real pointer can hover. On touch screens :hover sticks
+           after a tap and would leave the banner frozen. */
+        @media (hover: hover) {
+            .hp-marquee:hover .hp-marquee-track { animation-play-state: paused; }
+        }
         /* Keyboard focus returns the track to its start so the browser can scroll the focused brand into view. */
         .hp-marquee:has(:focus-visible) .hp-marquee-track { animation: none; }
         .hp-brand {
@@ -459,6 +462,7 @@
             .hp-marquee-track { animation: none; width: auto; }
             .hp-marquee-set { flex: 1; flex-wrap: wrap; justify-content: center; white-space: normal; gap: 10px 32px; padding: 0 16px; }
             .hp-marquee-set[aria-hidden="true"] { display: none; }
+            .hp-brand { font-size: 28px; }
             .hp-marquee { padding-bottom: 48px; }
             .skip-link:not(:focus) { top: -100vh; }
         }
@@ -620,6 +624,7 @@
             select.sort-select, .form-input, .form-select, .form-textarea, .search-wrap { min-height: 44px; }
             .filter-pills .pill, .inseam-row .pill { min-width: 44px; }
             .modal-close { width: 44px; height: 44px; }
+            .hp-brand { display: inline-flex; align-items: center; min-height: 44px; }
             .form-check { min-height: 44px; }
             .hp-footer-col a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
         }
