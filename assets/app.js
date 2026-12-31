@@ -309,22 +309,22 @@ function renderHomepage() {
     +     '<h1 tabindex="-1">Find brands that actually fit.</h1>'
     +     '<p>' + total + ' stores for tall men and women, with the inseams and sizes we have on file for each.</p>'
     +     '<button class="hp-cta" data-action="tab" data-tab="men">Browse the Directory ' + arrowSvg + '</button>'
+    +     '<p class="hp-hero-meta">Store data updated ' + DATA_UPDATED + '</p>'
     +   '</div>'
-    +   '<div class="hp-hero-meta"><span>' + total + ' Stores</span><span>Store data updated ' + DATA_UPDATED + '</span></div>'
     + '</div>'
     + '</section>'
 
     // ── BROWSE CARDS ──
     + '<h2 class="hp-section-label">Browse by category</h2>'
     + '<section class="hp-browse-grid">'
-    +   '<a class="hp-browse-card hp-browse-card-sage" href="/?tab=men" data-action="tab" data-tab="men">'
+    +   '<a class="hp-browse-card" href="/?tab=men" data-action="tab" data-tab="men">'
     +     '<div>'
     +       '<h3>Men’s Tall</h3>'
     +       '<p>' + menStores.length + ' stores with inseams up to ' + maxIns + '"</p>'
     +     '</div>'
     +     '<span class="hp-browse-cta">Browse directory ' + arrowSvg + '</span>'
     +   '</a>'
-    +   '<a class="hp-browse-card hp-browse-card-sand" href="/?tab=women" data-action="tab" data-tab="women">'
+    +   '<a class="hp-browse-card" href="/?tab=women" data-action="tab" data-tab="women">'
     +     '<div>'
     +       '<h3>Women’s Tall</h3>'
     +       '<p>' + womenStores.length + ' stores with tall or longer sizing</p>'
@@ -333,7 +333,8 @@ function renderHomepage() {
     +   '</a>'
     + '</section>'
 
-    + '<nav class="hp-brands" aria-label="Featured brands">' + brandsHTML + '</nav>';
+    + '<h2 class="hp-section-label" id="brandsLabel">Tall-only brands</h2>'
+    + '<nav class="hp-brands" aria-labelledby="brandsLabel">' + brandsHTML + '</nav>';
 
     document.getElementById('homeFooter').innerHTML =
         '<div class="hp-footer-inner">'
@@ -362,7 +363,7 @@ function renderHomepage() {
     +         '</ul>'
     +       '</div>'
     +       '<div class="hp-footer-col">'
-    +         '<h2>Resources</h2>'
+    +         '<h2>Contribute</h2>'
     +         '<ul>'
     +           '<li><a href="/?modal=submit" data-action="open-modal" aria-haspopup="dialog">Submit a Store</a></li>'
     +           '<li><a href="/?modal=feedback" data-action="open-feedback" aria-haspopup="dialog">Send Feedback</a></li>'
@@ -642,14 +643,12 @@ function render() {
 
     const af = (window.Tallfind && window.Tallfind.affiliates) || null;
     const titleTag = !useFlat && tallOnly.length && mainstream.length ? 'h3' : 'h2';
-    const renderCard = (s, idx) => {
+    const renderCard = (s) => {
         const finalUrl = af ? af.affiliateUrl(s) : s.url;
         const safeHref = safeUrl(finalUrl);
         const dataStore = encodeURIComponent(s.name);
         const storeSlug = af ? af.slugFor(s) : '';
         const network = af ? af.networkFor(s) : 'none';
-        const catLabel = s.tallSpecific ? 'Tall-Only' : 'Tall Section';
-        const genderLabel = isMen ? "Men's" : "Women's";
 
         const desc = generateDesc(s, isMen);
 
@@ -669,18 +668,13 @@ function render() {
             stats.push({ text: s.bottomSizes, highlight: false });
         }
 
-        const featColors = ['featured-sage', 'featured-sand', 'featured-clay'];
-        const featClass = s.tallSpecific && idx < 3 ? ' ' + featColors[idx % 3] : '';
         const isFaved = favs.includes(s.name);
         const safeName = escapeHtml(s.name);
         const safeDesc = escapeHtml(desc);
-        const safeCatLabel = escapeHtml(catLabel);
-        const safeGenderLabel = escapeHtml(genderLabel);
 
         return '<div class="card-wrap">'
-            + '<div class="link-card' + featClass + '">'
+            + '<div class="link-card">'
             + '<div>'
-            + '<div class="link-category">' + safeGenderLabel + ' · ' + safeCatLabel + '</div>'
             + '<' + titleTag + ' class="link-title">' + safeName + '</' + titleTag + '>'
             + '<div class="link-description">' + safeDesc + '</div>'
             + '</div>'
@@ -694,18 +688,18 @@ function render() {
     };
 
     if (useFlat && flatList) {
-        flatList.forEach((s, i) => { html += renderCard(s, i); });
+        flatList.forEach(s => { html += renderCard(s); });
     } else {
         const t = nameSort(tallOnly);
         const m = nameSort(mainstream);
         if (t.length && m.length) {
             html += '<div class="section-break"><h2 class="section-title">Tall-Only Brands</h2><div class="section-line"></div></div>';
         }
-        t.forEach((s, i) => { html += renderCard(s, i); });
+        t.forEach(s => { html += renderCard(s); });
         if (t.length && m.length) {
             html += '<div class="section-break"><h2 class="section-title">Mainstream With Tall Sizing</h2><div class="section-line"></div></div>';
         }
-        m.forEach((s, i) => { html += renderCard(s, i); });
+        m.forEach(s => { html += renderCard(s); });
     }
 
     document.getElementById('storeGrid').innerHTML = html;
