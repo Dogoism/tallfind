@@ -1,5 +1,5 @@
 // Month the store data last changed. Update with data/men.json or data/women.json.
-const DATA_UPDATED = 'August 2026';
+const DATA_UPDATED = 'December 2026';
 
 let menStores = [];
 let womenStores = [];
