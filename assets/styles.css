@@ -209,8 +209,8 @@
 
 
 
-        /* Brand marquee. It pauses on hover, on keyboard focus and from its button,
-           and becomes a still, wrapped list when reduced motion is requested. */
+        /* Brand marquee. It pauses on hover, on keyboard focus and from its button.
+           It keeps moving when reduced motion is requested; the button is the way to stop it. */
         .hp-marquee { overflow: hidden; padding: 32px 0 20px; }
         .hp-marquee-track {
             display: flex; width: max-content;
@@ -235,13 +235,6 @@
             100% { transform: translateX(-50%); }
         }
         .hp-marquee-controls { text-align: center; padding: 0 16px 56px; }
-        @media (prefers-reduced-motion: reduce) {
-            .hp-marquee { padding-inline: 24px; }
-            .hp-marquee-track { animation: none; width: auto; }
-            .hp-marquee-set { flex: 1; flex-wrap: wrap; justify-content: center; white-space: normal; gap: 12px 32px; padding-right: 0; }
-            .hp-marquee-set[aria-hidden="true"], .hp-marquee-controls { display: none; }
-            .hp-marquee { padding-bottom: 72px; }
-        }
 
         /* Footer */
         .hp-footer {
@@ -440,7 +433,9 @@
             :focus-visible { outline-color: Highlight; }
         }
         @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after { transition: none !important; transform: none !important; }
+            *, *::before, *::after { transition: none !important; }
+            /* The brand marquee is exempt: it has its own pause button. */
+            *:not(.hp-marquee-track), *::before, *::after { transform: none !important; }
             .skip-link:not(:focus) { top: -100vh; }
         }
 
