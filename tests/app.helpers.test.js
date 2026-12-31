@@ -295,3 +295,24 @@ describe('searchAllStores hits', () => {
         expect(result.dirs).toEqual(['men', 'women']);
     });
 });
+
+describe('measurement searches', () => {
+    const listed = storeView({ ...record, men: { ...record.men, inseamMin: 34, inseamMax: 38, inseams: [34, 36, 38] } }, 'men');
+
+    it('finds each listed inseam with an inch mark', () => {
+        expect(matchesSearch(listed, '36"')).toBe(true);
+        expect(matchesSearch(listed, '34"')).toBe(true);
+        expect(matchesSearch(listed, '35"')).toBe(false);
+    });
+
+    it('finds both ends of a range', () => {
+        expect(matchesSearch(listed, '30"')).toBe(true);
+        expect(matchesSearch(listed, '40"')).toBe(true);
+    });
+
+    it('matches sizing labels such as inseam and waist', () => {
+        expect(matchesSearch(listed, '38 inseam')).toBe(true);
+        expect(matchesSearch(listed, 'waist')).toBe(true);
+        expect(matchesSearch(storeView(record, 'women'), 'inseam')).toBe(false);
+    });
+});

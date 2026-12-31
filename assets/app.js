@@ -75,6 +75,8 @@ const CLASS_FILTERS = { tallSpecific: 'Tall-Only', runsLong: 'Runs Long', madeTo
 const FILTER_LABELS = { favorites: 'Saved', tallSpecific: 'Tall-Only', runsLong: 'Runs Long', madeToMeasure: 'Made to Measure', hasTops: 'Tops', hasBottoms: 'Bottoms' };
 // With an inseam filter on, also show stores that name their lengths (Long, X-Long) instead of giving inches.
 let includeNamed = false;
+// Set by a link from the homepage search: show exactly this retailer, by name.
+let onlyStore = '';
 let _historyReady = false;
 let _skipUrlSync = false;
 
@@ -99,6 +101,7 @@ function readURLState() {
         ins: INSEAM_TIERS.includes(ins) ? ins : 0,
         ft,
         named: p.get('named') === '1',
+        store: p.get('store') || '',
         modal: p.get('modal')
     };
 }
@@ -114,6 +117,7 @@ function buildQueryString() {
     const ftParts = ['tallSpecific', 'runsLong', 'madeToMeasure', 'hasTops', 'hasBottoms', 'favorites'].filter(k => AF[k]);
     if (ftParts.length) p.set('ft', ftParts.join(','));
     if (includeNamed && minInseam > 0) p.set('named', '1');
+    if (onlyStore) p.set('store', onlyStore);
     return '?' + p.toString();
 }
 
@@ -141,6 +145,7 @@ function applyURLStateToUI(st) {
     listSort = st.sort;
     minInseam = st.ins;
     includeNamed = st.named && st.ins > 0;
+    onlyStore = st.store;
     Object.keys(AF).forEach(k => { AF[k] = st.ft.includes(k); });
     const sel = document.getElementById('sortSelect');
     if (sel) {
@@ -263,6 +268,13 @@ function normalizeMarks(text) {
     return String(text || '').toLowerCase().replace(/[″“”„‟〃]/g, '"').replace(/[′‘’]/g, "'");
 }
 
+// "34, 36, 38\"" and "28–42\"" carry one inch mark for several numbers. Add a marked copy of each
+// number so a search for 36" or 28" finds them.
+function expandMeasurements(text) {
+    return text.replace(/((?:\d+(?:\.\d+)?\s*[,–-]\s*)+)\d+(?:\.\d+)?"/g,
+        (m, earlier) => m + ' ' + earlier.replace(/(\d+(?:\.\d+)?)/g, '$1"'));
+}
+
 function matchesSearch(s, q) {
     q = normalizeMarks(q).trim();
     if (!q) return true;
@@ -271,8 +283,8 @@ function matchesSearch(s, q) {
         s.tallSpecific ? 'tall-specific tall specific dedicated tall-only' : 'mainstream',
         s.hasTops ? 'tops shirts' : '',
         s.hasBottoms ? 'bottoms pants jeans' : ''
-    ].concat(sizingRows(s).map(r => r.value));
-    const text = normalizeMarks(fields.join(' '));
+    ].concat(sizingRows(s).map(r => r.label + ' ' + r.value));
+    const text = expandMeasurements(normalizeMarks(fields.join(' ')));
     const terms = q.split(/\s+/).filter(Boolean);
     return terms.every(term => text.includes(term));
 }
@@ -327,7 +339,7 @@ function switchTab(t, opts) {
 
     if (opts.filter) AF[opts.filter] = true;
     if (opts.inseam) minInseam = opts.inseam;
-    if (opts.query != null) search.value = opts.query;
+    if (opts.store) onlyStore = opts.store;
 
     if (_historyReady && !opts.skipHistory) {
         pushTabURL();
@@ -392,7 +404,7 @@ function renderSearchResults(q) {
     } else {
         html += '<div class="grid">' + results.map(r => {
             const safeName = escapeHtml(r.name);
-            const links = r.dirs.map(d => '<li><a class="dir-link" href="/?tab=' + d + '&q=' + encodeURIComponent(r.name) + '" data-action="tab" data-tab="' + d + '" data-query="' + safeName + '">'
+            const links = r.dirs.map(d => '<li><a class="dir-link" href="/?tab=' + d + '&store=' + encodeURIComponent(r.name) + '" data-action="tab" data-tab="' + d + '" data-store="' + safeName + '">'
                 + '<span class="sr-only">' + safeName + ' in </span>' + DIR_LABEL[d] + ' ' + ARROW_IN + '</a></li>').join('');
             // Show the note from the directory that matched. When both match and
             // their notes differ, show each one under its directory's name.
@@ -640,7 +652,7 @@ if (_BROWSER) document.addEventListener('click', function (e) {
             var opts = {};
             if (el.dataset.filter) opts.filter = el.dataset.filter;
             if (el.dataset.inseam) opts.inseam = parseInt(el.dataset.inseam, 10);
-            if (el.dataset.query) opts.query = el.dataset.query;
+            if (el.dataset.store) opts.store = el.dataset.store;
             switchTab(el.dataset.tab, opts);
             focusHeading();
             break;
@@ -708,6 +720,7 @@ function clearFilters(silent, keepSearch) {
     Object.keys(AF).forEach(k => { AF[k] = false; });
     minInseam = 0;
     includeNamed = false;
+    onlyStore = '';
     if (!keepSearch) document.getElementById('searchInput').value = '';
     if (!silent) {
         render();
@@ -721,12 +734,14 @@ function activeFilters() {
     if (minInseam > 0) chips.push({ id: 'inseam', label: 'Max inseam at least ' + minInseam + '″' });
     const q = document.getElementById('searchInput').value.trim();
     if (q) chips.push({ id: 'search', label: 'Search: ' + q });
+    if (onlyStore) chips.push({ id: 'store', label: 'Store: ' + onlyStore });
     return chips;
 }
 
 function removeFilter(id) {
     if (id === 'inseam') { minInseam = 0; includeNamed = false; }
     else if (id === 'search') document.getElementById('searchInput').value = '';
+    else if (id === 'store') onlyStore = '';
     else if (AF.hasOwnProperty(id)) AF[id] = false;
     render();
     pushFilterURL();
@@ -736,6 +751,7 @@ function removeFilter(id) {
 
 // Does a store pass the current filters? `skip` leaves one filter out, to test what loosening it would do.
 function passesFilters(s, q, favs, skip) {
+    if (skip !== 'store' && onlyStore && s.name !== onlyStore) return false;
     if (skip !== 'favorites' && AF.favorites && !favs.includes(s.name)) return false;
     const classes = Object.keys(CLASS_FILTERS).filter(k => AF[k] && k !== skip).map(k => CLASS_FILTERS[k]);
     if (classes.length && !classes.includes(s.classification)) return false;
@@ -777,13 +793,20 @@ function focusHeading() {
 }
 
 let _searchTimer;
+// Typing and then pressing Enter is one search: report each query once per view.
+let _lastTrackedSearch = '';
+function trackSearch(value) {
+    const q = String(value || '').trim();
+    const key = q ? tab + '|' + q.toLowerCase() : '';
+    if (key && key !== _lastTrackedSearch) trackEvent('search', { query_length: q.length, tab });
+    _lastTrackedSearch = key;
+}
 if (_BROWSER) {
     // The home search changes views, so wait for an explicit submission.
     document.getElementById('storeSearch').addEventListener('submit', e => {
         e.preventDefault();
         clearTimeout(_searchTimer);
-        const length = e.target.querySelector('input').value.trim().length;
-        if (length) trackEvent('search', { query_length: length, tab });
+        trackSearch(e.target.querySelector('input').value);
         if (tab === 'home') renderHome();
         else render();
         pushFilterURL();
@@ -793,8 +816,7 @@ if (_BROWSER) {
         if (tab === 'home') return;
         clearTimeout(_searchTimer);
         _searchTimer = setTimeout(() => {
-            const length = e.target.value.trim().length;
-            if (length) trackEvent('search', { query_length: length, tab });
+            trackSearch(e.target.value);
             render();
             replaceFilterURL();
         }, 150);
@@ -1013,6 +1035,7 @@ if (_BROWSER) {
         buildDirectories,
         passesFilters,
         isNamedOnly,
+        expandMeasurements,
         AF,
     };
 }
