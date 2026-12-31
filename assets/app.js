@@ -1,6 +1,9 @@
-// Month the store data last changed. Update with data/men.json or data/women.json.
+// Month the store data last changed. Update with data/stores.json.
 const DATA_UPDATED = 'December 2026';
 
+// data/stores.json holds one record per retailer. A retailer listed in both
+// directories keeps separate sizing, note and classification under "men" and "women".
+let stores = [];
 let menStores = [];
 let womenStores = [];
 
@@ -12,18 +15,47 @@ function resolveDataUrl(fileName) {
     }
 }
 
+// Flatten one retailer's record into the view a single directory shows.
+function storeView(rec, dir) {
+    const d = rec[dir];
+    const categories = d.categories || [];
+    return {
+        name: rec.name,
+        domain: rec.domain,
+        dir,
+        inBoth: !!(rec.men && rec.women),
+        url: d.url || rec.url,
+        collectionUrl: d.collectionUrl || null,
+        affiliateUrl: rec.affiliateUrl || null,
+        classification: d.classification,
+        tallSpecific: d.classification === 'Tall-Only',
+        hasTops: categories.includes('tops'),
+        hasBottoms: categories.includes('bottoms'),
+        inseamMin: d.inseamMin ?? null,
+        inseamMax: d.inseamMax ?? null,
+        inseams: d.inseams || [],
+        waist: d.waist || null,
+        tops: d.tops || null,
+        bottoms: d.bottoms || null,
+        womensSizes: d.womensSizes || null,
+        namedLengths: d.namedLengths || [],
+        note: d.note || null,
+        verification: d.verification || { status: 'unverified', sourceUrl: null, lastVerified: null }
+    };
+}
+
+function buildDirectories(records) {
+    stores = records;
+    menStores = records.filter(r => r.men).map(r => storeView(r, 'men'));
+    womenStores = records.filter(r => r.women).map(r => storeView(r, 'women'));
+}
+
 async function loadData() {
-    const [menRes, womenRes] = await Promise.all([
-        fetch(resolveDataUrl('men.json')),
-        fetch(resolveDataUrl('women.json'))
-    ]);
-    if (!menRes.ok || !womenRes.ok) {
+    const res = await fetch(resolveDataUrl('stores.json'));
+    if (!res.ok) {
         throw new Error('Failed to load directory data.');
     }
-    [menStores, womenStores] = await Promise.all([
-        menRes.json(),
-        womenRes.json()
-    ]);
+    buildDirectories(await res.json());
 }
 
 // Pre-sort (A-Z, once)
@@ -37,7 +69,14 @@ function sortStoreArrays() {
 let tab = 'home';
 let minInseam = 0;
 let listSort = 'tall';
-const AF = { favorites: false, tallSpecific: false, hasTops: false, hasBottoms: false };
+const AF = { favorites: false, tallSpecific: false, runsLong: false, madeToMeasure: false, hasTops: false, hasBottoms: false };
+// Classification filters widen each other (Tall-Only or Runs Long); every other filter narrows.
+const CLASS_FILTERS = { tallSpecific: 'Tall-Only', runsLong: 'Runs Long', madeToMeasure: 'Made to Measure' };
+const FILTER_LABELS = { favorites: 'Saved', tallSpecific: 'Tall-Only', runsLong: 'Runs Long', madeToMeasure: 'Made to Measure', hasTops: 'Tops', hasBottoms: 'Bottoms' };
+// With an inseam filter on, also show stores that name their lengths (Long, X-Long) instead of giving inches.
+let includeNamed = false;
+// Set by a link from the homepage search: show exactly this retailer, by name.
+let onlyStore = '';
 let _historyReady = false;
 let _skipUrlSync = false;
 
@@ -61,46 +100,52 @@ function readURLState() {
         sort,
         ins: INSEAM_TIERS.includes(ins) ? ins : 0,
         ft,
+        named: p.get('named') === '1',
+        store: p.get('store') || '',
         modal: p.get('modal')
     };
 }
 
 function buildQueryString() {
-    if (tab === 'home') return '';
+    const q = document.getElementById('searchInput').value.trim();
+    if (tab === 'home') return q ? '?q=' + encodeURIComponent(q) : '';
     const p = new URLSearchParams();
     p.set('tab', tab);
-    const q = document.getElementById('searchInput').value.trim();
     if (q) p.set('q', q);
     p.set('sort', listSort);
-    if (tab === 'men') p.set('ins', String(minInseam));
-    const ftParts = [];
-    if (AF.tallSpecific) ftParts.push('tallSpecific');
-    if (AF.hasTops) ftParts.push('hasTops');
-    if (AF.hasBottoms) ftParts.push('hasBottoms');
-    if (AF.favorites) ftParts.push('favorites');
+    p.set('ins', String(minInseam));
+    const ftParts = ['tallSpecific', 'runsLong', 'madeToMeasure', 'hasTops', 'hasBottoms', 'favorites'].filter(k => AF[k]);
     if (ftParts.length) p.set('ft', ftParts.join(','));
+    if (includeNamed && minInseam > 0) p.set('named', '1');
+    if (onlyStore) p.set('store', onlyStore);
     return '?' + p.toString();
 }
 
+// Typing in the search box rewrites the current history entry.
 function replaceFilterURL() {
-    if (!_historyReady || _skipUrlSync || tab === 'home') return;
-    const qs = buildQueryString();
-    history.replaceState({ tab }, '', location.pathname + qs);
+    if (!_historyReady || _skipUrlSync) return;
+    history.replaceState({ tab }, '', location.pathname + buildQueryString());
+}
+
+// A filter, sort or submitted search adds a history entry, so Back undoes one change at a time.
+function pushFilterURL() {
+    if (!_historyReady || _skipUrlSync) return;
+    const next = location.pathname + buildQueryString();
+    if (next === location.pathname + location.search) return;
+    history.pushState({ tab }, '', next);
 }
 
 function pushTabURL() {
     if (!_historyReady || _skipUrlSync) return;
-    if (tab === 'home') {
-        history.pushState({ tab: 'home' }, '', location.pathname);
-        return;
-    }
     history.pushState({ tab }, '', location.pathname + buildQueryString());
 }
 
 function applyURLStateToUI(st) {
     document.getElementById('searchInput').value = st.q;
     listSort = st.sort;
-    minInseam = tab === 'men' ? st.ins : 0;
+    minInseam = st.ins;
+    includeNamed = st.named && st.ins > 0;
+    onlyStore = st.store;
     Object.keys(AF).forEach(k => { AF[k] = st.ft.includes(k); });
     const sel = document.getElementById('sortSelect');
     if (sel) {
@@ -111,15 +156,7 @@ function applyURLStateToUI(st) {
 
 function syncSortSelectOptions() {
     const sel = document.getElementById('sortSelect');
-    if (!sel) return;
-    const optInseam = sel.querySelector('option[value="inseam"]');
-    if (optInseam) {
-        optInseam.disabled = tab === 'women';
-        if (tab === 'women' && listSort === 'inseam') {
-            listSort = 'tall';
-            sel.value = 'tall';
-        }
-    }
+    if (sel) sel.value = listSort;
 }
 
 function normalizeTab(v) {
@@ -150,6 +187,7 @@ function toggleFav(button) {
         error.textContent = 'Could not update favorites. Check your browser’s site storage settings and try again.';
         return;
     }
+    if (idx === -1) showFavNotice();
     if (!AF.favorites) {
         button.setAttribute('aria-pressed', String(idx === -1));
         return;
@@ -162,8 +200,16 @@ function toggleFav(button) {
     (remaining[position] || remaining[position - 1] || document.getElementById('f-favorites')).focus();
 }
 
+// The first time someone saves a store, say once where the list is kept.
+function showFavNotice() {
+    try {
+        if (localStorage.getItem('tallfind_fav_notice')) return;
+        localStorage.setItem('tallfind_fav_notice', '1');
+    } catch { return; }
+    document.getElementById('favNotice').textContent = 'Saved on this device only. Clearing this browser’s site data removes your saved stores.';
+}
+
 // ── HELPERS ──────────────────────────────────────────────────────────────────
-const _skip = v => !v || /^(N\/A|Not listed|Not specified|Varies|Shorts only|None)/i.test(v);
 const escapeHtml = v => String(v ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 function safeUrl(url) {
     try {
@@ -175,32 +221,70 @@ function safeUrl(url) {
 }
 
 const NEW_TAB = '<span class="sr-only"> (opens in new tab)</span>';
-const arrowSvg = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>';
+// → marks a link that stays on Tallfind, ↗ one that leaves it.
+const ARROW_IN = '<span class="arrow" aria-hidden="true">→</span>';
+const ARROW_OUT = '<span class="arrow" aria-hidden="true">↗</span>';
 
-// Without an editor's note, show the recorded sizes instead of filler copy.
-function generateDesc(s, isMen) {
-    if (s.notes) return s.notes;
-    const parts = [];
-    if (s.hasTops && !_skip(s.topSizes)) parts.push('Tops: ' + s.topSizes);
-    if (s.hasBottoms && isMen && !_skip(s.waist)) parts.push('Waist or size: ' + s.waist);
-    if (s.hasBottoms && !isMen && !_skip(s.bottomSizes)) parts.push('Bottoms: ' + s.bottomSizes);
-    return parts.join(' · ') || 'Check the store for current sizes.';
+// Inseams are shown only from the numeric fields: a list of stocked lengths,
+// a range, or the longest length on file.
+function formatInseam(s) {
+    if (s.inseams && s.inseams.length) return s.inseams.join(', ') + '″';
+    if (s.inseamMax == null) return '';
+    if (s.inseamMin != null && s.inseamMin !== s.inseamMax) return s.inseamMin + '–' + s.inseamMax + '″';
+    return 'Up to ' + s.inseamMax + '″';
 }
 
-function matchesSearch(s, q, isMen) {
+// Sizing rows for a card, in display order. A row appears only when the store has that value.
+function sizingRows(s) {
+    const rows = [];
+    const add = (label, value) => { if (value) rows.push({ label, value }); };
+    add('Inseam', formatInseam(s));
+    add('Lengths', (s.namedLengths || []).join(', '));
+    add('Waist', s.waist);
+    add('Tops', s.tops);
+    add('Bottoms', s.bottoms);
+    add("Women's sizes", s.womensSizes);
+    return rows;
+}
+
+// "Last verified December 2026", only for a store checked against a recorded source.
+function lastVerifiedLabel(s) {
+    const v = s.verification || {};
+    const m = /^(\d{4})-(\d{2})-\d{2}$/.exec(v.lastVerified || '');
+    if (v.status !== 'verified' || !v.sourceUrl || !m) return '';
+    const month = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August',
+        'September', 'October', 'November', 'December'][parseInt(m[2], 10) - 1];
+    return month ? 'Last verified ' + month + ' ' + m[1] : '';
+}
+
+// Where the Shop button goes: the tall collection when one is on file, else the store's site.
+function shopUrl(s) {
+    return s.collectionUrl || s.url;
+}
+
+// Sizes are stored with a typographic inch mark (″) but people type a plain quote.
+// Treat every double-quote style as the same character so 40" finds 40″.
+function normalizeMarks(text) {
+    return String(text || '').toLowerCase().replace(/[″“”„‟〃]/g, '"').replace(/[′‘’]/g, "'");
+}
+
+// "34, 36, 38\"" and "28–42\"" carry one inch mark for several numbers. Add a marked copy of each
+// number so a search for 36" or 28" finds them.
+function expandMeasurements(text) {
+    return text.replace(/((?:\d+(?:\.\d+)?\s*[,–-]\s*)+)\d+(?:\.\d+)?"/g,
+        (m, earlier) => m + ' ' + earlier.replace(/(\d+(?:\.\d+)?)/g, '$1"'));
+}
+
+function matchesSearch(s, q) {
+    q = normalizeMarks(q).trim();
     if (!q) return true;
     const fields = [
-        s.name, s.domain, s.notes || '', s.topSizes || '',
+        s.name, s.domain, s.note || '', s.classification || '',
         s.tallSpecific ? 'tall-specific tall specific dedicated tall-only' : 'mainstream',
         s.hasTops ? 'tops shirts' : '',
         s.hasBottoms ? 'bottoms pants jeans' : ''
-    ];
-    if (isMen) {
-        fields.push(s.inseamD || '', s.waist || '');
-    } else {
-        fields.push(s.bottomSizes || '');
-    }
-    const text = fields.join(' ').toLowerCase();
+    ].concat(sizingRows(s).map(r => r.label + ' ' + r.value));
+    const text = expandMeasurements(normalizeMarks(fields.join(' ')));
     const terms = q.split(/\s+/).filter(Boolean);
     return terms.every(term => text.includes(term));
 }
@@ -218,15 +302,15 @@ function switchTab(t, opts) {
 
     clearTimeout(_searchTimer);
     const search = document.getElementById('searchInput');
-    search.placeholder = tab === 'women' ? "Search women's stores" : "Search men's stores";
+    search.placeholder = tab === 'women' ? "Search women's stores" : tab === 'men' ? "Search men's stores" : 'Search stores';
     document.getElementById('searchLabel').textContent = search.placeholder;
     document.getElementById('homeFooter').hidden = tab !== 'home';
     if (tab === 'home') {
-        document.title = 'Tallfind | Reviewed Tall Clothing Directory';
-        search.value = '';
+        document.title = HOME_TITLE;
+        if (!opts.preserveSearch) search.value = '';
         document.getElementById('homepageSection').style.display = '';
         document.getElementById('mainContent').style.display = 'none';
-        renderHomepage();
+        renderHome();
         syncSortSelectOptions();
         if (_historyReady && !opts.skipHistory) {
             pushTabURL();
@@ -237,37 +321,122 @@ function switchTab(t, opts) {
 
     document.getElementById('homepageSection').style.display = 'none';
     document.getElementById('mainContent').style.display = '';
-    document.getElementById('inseamRow').style.display = tab === 'men' ? '' : 'none';
     syncSortSelectOptions();
 
     document.getElementById('dirTitle').textContent = tab === 'men' ? "Men's Tall" : "Women's Tall";
     document.title = document.getElementById('dirTitle').textContent + ' Clothing | Tallfind';
     document.getElementById('dirMeta').textContent = tab === 'men'
         ? menStores.length + ' stores to try if you\'re a man 6\'2" or taller. Filter by inseam, store type, and more.'
-        : womenStores.length + ' stores to try if you\'re a woman 5\'9" or taller. Filter by store type, sizing, and more.';
+        : womenStores.length + ' stores to try if you\'re a woman 5\'9" or taller. Filter by inseam, store type, and more.';
+    // Offer a classification filter only when this directory has a store of that kind.
+    const list = tab === 'men' ? menStores : womenStores;
+    Object.keys(CLASS_FILTERS).forEach(k => {
+        document.getElementById('f-' + k).hidden = !list.some(s => s.classification === CLASS_FILTERS[k]);
+    });
+    document.getElementById('favNotice').textContent = '';
 
     clearFilters(true, !!opts.preserveSearch);
 
     if (opts.filter) AF[opts.filter] = true;
     if (opts.inseam) minInseam = opts.inseam;
+    if (opts.store) onlyStore = opts.store;
 
     if (_historyReady && !opts.skipHistory) {
         pushTabURL();
     }
     render();
-    replaceFilterURL();
     if (!opts.preserveSearch) window.scrollTo(0, 0);
 }
 
-// Stores that sell both men's and women's clothes appear in both lists.
+// A retailer in both directories is one record, so it is counted once.
 function countStores() {
-    return new Set(menStores.concat(womenStores).map(s => s.domain)).size;
+    return stores.length;
+}
+
+// One homepage category card with shortcuts into that directory. A shortcut is
+// offered only when it would return at least one store.
+function browseCard(dir, title, summary) {
+    const list = dir === 'men' ? menStores : womenStores;
+    const base = '/?tab=' + dir;
+    const shortcuts = [];
+    if (list.some(s => s.tallSpecific)) {
+        shortcuts.push('<li><a href="' + base + '&ft=tallSpecific" data-action="tab" data-tab="' + dir + '" data-filter="tallSpecific">Tall-Only Brands</a></li>');
+    }
+    [36, 38, 40].forEach(function(n) {
+        if (list.some(s => s.inseamMax != null && s.inseamMax >= n)) {
+            shortcuts.push('<li><a href="' + base + '&ins=' + n + '" data-action="tab" data-tab="' + dir + '" data-inseam="' + n + '"'
+                + ' aria-label="' + n + ' inch inseam or longer">' + n + '″+</a></li>');
+        }
+    });
+    return '<div class="hp-browse-card">'
+        + '<h3>' + title + '</h3>'
+        + '<p>' + summary + '</p>'
+        + (shortcuts.length ? '<ul class="hp-shortcuts" aria-label="' + title + ' shortcuts">' + shortcuts.join('') + '</ul>' : '')
+        + '<a class="hp-browse-cta" href="' + base + '" data-action="tab" data-tab="' + dir + '">Browse all ' + list.length + ' stores ' + ARROW_IN + '</a>'
+        + '</div>';
+}
+
+// ── HOME SEARCH ──────────────────────────────────────────────────────────────
+// Search both directories at once. A retailer listed in both appears once, with both labels.
+function searchAllStores(q) {
+    q = String(q || '').toLowerCase().trim();
+    if (!q) return [];
+    return stores.map(rec => {
+        const views = ['men', 'women'].filter(d => rec[d]).map(d => storeView(rec, d));
+        const hits = views.filter(v => matchesSearch(v, q));
+        return hits.length ? { name: rec.name, url: rec.url, dirs: views.map(v => v.dir), views, hits } : null;
+    }).filter(Boolean).sort(_cmp);
+}
+
+const DIR_LABEL = { men: 'Men’s', women: 'Women’s' };
+const HOME_TITLE = 'Tallfind | Reviewed Tall Clothing Directory';
+
+function renderSearchResults(q) {
+    const results = searchAllStores(q);
+    document.title = 'Search: ' + q + ' | Tallfind';
+    let html = '<div class="wrap search-results"><div class="dir-hero"><h1 class="dir-title" tabindex="-1">Search results</h1>'
+        + '<p class="dir-meta" role="status">' + results.length + ' store' + (results.length !== 1 ? 's' : '')
+        + ' in the Men’s and Women’s directories for “' + escapeHtml(q) + '”.</p></div>';
+    if (!results.length) {
+        html += '<div class="no-results"><p>No store matches “' + escapeHtml(q) + '”. Check the spelling, or search for a brand name or a size such as 38.</p>'
+            + '<p><a class="pill pill-sm" href="/?tab=men" data-action="tab" data-tab="men">Browse Men’s ' + ARROW_IN + '</a> '
+            + '<a class="pill pill-sm" href="/?tab=women" data-action="tab" data-tab="women">Browse Women’s ' + ARROW_IN + '</a></p></div>';
+    } else {
+        html += '<div class="grid">' + results.map(r => {
+            const safeName = escapeHtml(r.name);
+            const links = r.dirs.map(d => '<li><a class="dir-link" href="/?tab=' + d + '&store=' + encodeURIComponent(r.name) + '" data-action="tab" data-tab="' + d + '" data-store="' + safeName + '">'
+                + '<span class="sr-only">' + safeName + ' in </span>' + DIR_LABEL[d] + ' ' + ARROW_IN + '</a></li>').join('');
+            // Show the note from the directory that matched. When both match and
+            // their notes differ, show each one under its directory's name.
+            const noted = r.hits.filter(x => x.note);
+            const sameNote = noted.every(x => x.note === noted[0].note);
+            const notes = (sameNote ? noted.slice(0, 1) : noted).map(x =>
+                '<p class="card-note">' + (r.views.length > 1 && !(sameNote && noted.length === r.views.length) ? DIR_LABEL[x.dir] + ': ' : '') + escapeHtml(x.note) + '</p>').join('');
+            return '<div class="card-wrap"><div class="store-card">'
+                + '<h2 class="link-title">' + safeName + '</h2>'
+                + '<ul class="badges">' + r.views.map(x => '<li class="badge badge-class">' + DIR_LABEL[x.dir] + ': ' + (x.tallSpecific ? '★ ' : '') + escapeHtml(x.classification) + '</li>').join('') + '</ul>'
+                + notes
+                + '<p class="dir-links-label">See sizes in</p><ul class="dir-links">' + links + '</ul>'
+                + '</div></div>';
+        }).join('') + '</div>';
+    }
+    document.getElementById('homepageContent').innerHTML = html + '</div>';
+}
+
+function renderHome() {
+    const q = document.getElementById('searchInput').value.trim();
+    document.getElementById('homeFooter').hidden = !!q;
+    if (q) renderSearchResults(q);
+    else {
+        document.title = HOME_TITLE;
+        renderHomepage();
+    }
 }
 
 // ── HOMEPAGE RENDER ──────────────────────────────────────────────────────────
 function renderHomepage() {
     const total = countStores();
-    const maxIns = menStores.reduce(function(m, s) { return s.inseam && s.inseam > m ? s.inseam : m; }, 0);
+    const maxIns = menStores.reduce(function(m, s) { return s.inseamMax && s.inseamMax > m ? s.inseamMax : m; }, 0);
 
     var af = (window.Tallfind && window.Tallfind.affiliates) || null;
 
@@ -280,7 +449,7 @@ function renderHomepage() {
     });
     brands = brands.slice(0, 16);
     var brandsHTML = brands.map(function(s) {
-        var url = af ? af.affiliateUrl(s) : s.url;
+        var url = af ? af.affiliateUrl({ name: s.name, url: shopUrl(s) }) : shopUrl(s);
         var href = safeUrl(url);
         var safeName = escapeHtml(s.name);
         if (href) {
@@ -308,7 +477,10 @@ function renderHomepage() {
     +     '<div class="hp-pill">Tall Clothing Directory</div>'
     +     '<h1 tabindex="-1">Find brands that actually fit.</h1>'
     +     '<p>' + total + ' stores for tall men and women, with the inseams and sizes we have on file for each.</p>'
-    +     '<button class="hp-cta" data-action="tab" data-tab="men">Browse the Directory ' + arrowSvg + '</button>'
+    +     '<div class="hp-cta-row">'
+    +       '<a class="hp-cta" href="/?tab=men" data-action="tab" data-tab="men">Shop Men’s ' + ARROW_IN + '</a>'
+    +       '<a class="hp-cta" href="/?tab=women" data-action="tab" data-tab="women">Shop Women’s ' + ARROW_IN + '</a>'
+    +     '</div>'
     +     '<p class="hp-hero-meta">Store data updated ' + DATA_UPDATED + '</p>'
     +   '</div>'
     + '</div>'
@@ -317,20 +489,8 @@ function renderHomepage() {
     // ── BROWSE CARDS ──
     + '<h2 class="hp-section-label">Browse by category</h2>'
     + '<section class="hp-browse-grid">'
-    +   '<a class="hp-browse-card" href="/?tab=men" data-action="tab" data-tab="men">'
-    +     '<div>'
-    +       '<h3>Men’s Tall</h3>'
-    +       '<p>' + menStores.length + ' stores with inseams up to ' + maxIns + '"</p>'
-    +     '</div>'
-    +     '<span class="hp-browse-cta">Browse directory ' + arrowSvg + '</span>'
-    +   '</a>'
-    +   '<a class="hp-browse-card" href="/?tab=women" data-action="tab" data-tab="women">'
-    +     '<div>'
-    +       '<h3>Women’s Tall</h3>'
-    +       '<p>' + womenStores.length + ' stores with tall or longer sizing</p>'
-    +     '</div>'
-    +     '<span class="hp-browse-cta">Browse directory ' + arrowSvg + '</span>'
-    +   '</a>'
+    +   browseCard('men', 'Men’s Tall', menStores.length + ' stores with inseams up to ' + maxIns + '″')
+    +   browseCard('women', 'Women’s Tall', womenStores.length + ' stores with tall or longer sizing')
     + '</section>'
 
     // ── BRAND MARQUEE ──
@@ -492,6 +652,7 @@ if (_BROWSER) document.addEventListener('click', function (e) {
             var opts = {};
             if (el.dataset.filter) opts.filter = el.dataset.filter;
             if (el.dataset.inseam) opts.inseam = parseInt(el.dataset.inseam, 10);
+            if (el.dataset.store) opts.store = el.dataset.store;
             switchTab(el.dataset.tab, opts);
             focusHeading();
             break;
@@ -500,6 +661,15 @@ if (_BROWSER) document.addEventListener('click', function (e) {
             break;
         case 'inseam':
             setInseam(parseInt(el.dataset.ins, 10));
+            break;
+        case 'remove-filter':
+            removeFilter(el.dataset.chip);
+            break;
+        case 'toggle-named':
+            includeNamed = !includeNamed;
+            render();
+            pushFilterURL();
+            document.querySelector('#namedLine button').focus();
             break;
         case 'clear':
             clearFilters();
@@ -535,24 +705,70 @@ function toggleFilter(key) {
     AF[key] = !AF[key];
     trackEvent('filter_used', { filter_key: key, tab });
     render();
-    replaceFilterURL();
+    pushFilterURL();
 }
 
 function setInseam(v) {
     minInseam = v;
+    if (!v) includeNamed = false;
     trackEvent('filter_used', { filter_key: 'inseam', min_inseam: v, tab });
     render();
-    replaceFilterURL();
+    pushFilterURL();
 }
 
 function clearFilters(silent, keepSearch) {
     Object.keys(AF).forEach(k => { AF[k] = false; });
     minInseam = 0;
+    includeNamed = false;
+    onlyStore = '';
     if (!keepSearch) document.getElementById('searchInput').value = '';
     if (!silent) {
         render();
-        replaceFilterURL();
+        pushFilterURL();
     }
+}
+
+// The filters that are on, as chips: [{ id, label }].
+function activeFilters() {
+    const chips = Object.keys(AF).filter(k => AF[k]).map(k => ({ id: k, label: FILTER_LABELS[k] }));
+    if (minInseam > 0) chips.push({ id: 'inseam', label: 'Max inseam at least ' + minInseam + '″' });
+    const q = document.getElementById('searchInput').value.trim();
+    if (q) chips.push({ id: 'search', label: 'Search: ' + q });
+    if (onlyStore) chips.push({ id: 'store', label: 'Store: ' + onlyStore });
+    return chips;
+}
+
+function removeFilter(id) {
+    if (id === 'inseam') { minInseam = 0; includeNamed = false; }
+    else if (id === 'search') document.getElementById('searchInput').value = '';
+    else if (id === 'store') onlyStore = '';
+    else if (AF.hasOwnProperty(id)) AF[id] = false;
+    render();
+    pushFilterURL();
+    // The chip is gone; move focus to the next one, or back to the filters.
+    (document.querySelector('#chipList button') || document.getElementById('f-all')).focus();
+}
+
+// Does a store pass the current filters? `skip` leaves one filter out, to test what loosening it would do.
+function passesFilters(s, q, favs, skip) {
+    if (skip !== 'store' && onlyStore && s.name !== onlyStore) return false;
+    if (skip !== 'favorites' && AF.favorites && !favs.includes(s.name)) return false;
+    const classes = Object.keys(CLASS_FILTERS).filter(k => AF[k] && k !== skip).map(k => CLASS_FILTERS[k]);
+    if (classes.length && !classes.includes(s.classification)) return false;
+    if (skip !== 'hasTops' && AF.hasTops && !s.hasTops) return false;
+    if (skip !== 'hasBottoms' && AF.hasBottoms && !s.hasBottoms) return false;
+    if (skip !== 'search' && !matchesSearch(s, q)) return false;
+    return true;
+}
+
+// Inch filters read the numeric longest inseam only. A store with no inseam on file never passes.
+function passesInseam(s) {
+    return minInseam === 0 || (s.inseamMax != null && s.inseamMax >= minInseam);
+}
+
+// Stores that name their lengths (Long, X-Long) and give no inches: left out of inch filters, counted separately.
+function isNamedOnly(s) {
+    return s.inseamMax == null && s.namedLengths.length > 0;
 }
 
 function syncFilterControls() {
@@ -564,9 +780,11 @@ function syncFilterControls() {
     setPressed(document.getElementById('f-all'), !any);
     Object.keys(AF).forEach(k => setPressed(document.getElementById('f-' + k), AF[k]));
     document.querySelectorAll('[data-ins]').forEach(b => setPressed(b, +b.dataset.ins === minInseam));
-    const active = any || (tab === 'men' && minInseam > 0)
-        || document.getElementById('searchInput').value.trim() !== '';
-    document.getElementById('clearBtn').style.display = active ? '' : 'none';
+    const chips = activeFilters();
+    document.getElementById('activeFilters').style.display = chips.length ? '' : 'none';
+    document.getElementById('chipList').innerHTML = chips.map(c =>
+        '<li><button class="chip" data-action="remove-filter" data-chip="' + c.id + '" aria-label="Remove filter: ' + escapeHtml(c.label) + '">'
+        + escapeHtml(c.label) + ' <span aria-hidden="true">✕</span></button></li>').join('');
 }
 
 function focusHeading() {
@@ -575,24 +793,30 @@ function focusHeading() {
 }
 
 let _searchTimer;
+// Typing and then pressing Enter is one search: report each query once per view.
+let _lastTrackedSearch = '';
+function trackSearch(value) {
+    const q = String(value || '').trim();
+    const key = q ? tab + '|' + q.toLowerCase() : '';
+    if (key && key !== _lastTrackedSearch) trackEvent('search', { query_length: q.length, tab });
+    _lastTrackedSearch = key;
+}
 if (_BROWSER) {
     // The home search changes views, so wait for an explicit submission.
     document.getElementById('storeSearch').addEventListener('submit', e => {
         e.preventDefault();
         clearTimeout(_searchTimer);
-        if (tab === 'home') switchTab('men', { preserveSearch: true });
-        else {
-            render();
-            replaceFilterURL();
-        }
+        trackSearch(e.target.querySelector('input').value);
+        if (tab === 'home') renderHome();
+        else render();
+        pushFilterURL();
         focusHeading();
     });
     document.getElementById('searchInput').addEventListener('input', e => {
         if (tab === 'home') return;
         clearTimeout(_searchTimer);
         _searchTimer = setTimeout(() => {
-            const length = e.target.value.trim().length;
-            if (length) trackEvent('search', { query_length: length, tab });
+            trackSearch(e.target.value);
             render();
             replaceFilterURL();
         }, 150);
@@ -613,13 +837,28 @@ function nameSort(arr) {
 function sortFlatInseamMen(list) {
     const out = list.slice();
     out.sort((a, b) => {
-        const ai = a.inseam == null ? -1 : a.inseam;
-        const bi = b.inseam == null ? -1 : b.inseam;
+        const ai = a.inseamMax == null ? -1 : a.inseamMax;
+        const bi = b.inseamMax == null ? -1 : b.inseamMax;
         const d = bi - ai;
         if (d !== 0) return d;
         return a.name.localeCompare(b.name);
     });
     return out;
+}
+
+// Empty state: name the filters whose removal would bring stores back.
+function emptyStateText(data, q, favs) {
+    if (AF.favorites && !favs.length) return 'You have not saved any stores yet. Use the heart on a store to save it, or clear the Saved filter.';
+    const fixes = [];
+    activeFilters().forEach(c => {
+        let n;
+        // Count what the grid would show: inch matches, plus named-length stores when they are switched on.
+        if (c.id === 'inseam') n = data.filter(s => passesFilters(s, q, favs)).length;
+        else n = data.filter(s => passesFilters(s, q, favs, c.id) && (passesInseam(s) || (includeNamed && isNamedOnly(s)))).length;
+        if (n > 0) fixes.push('“' + c.label + '” (' + n + ' store' + (n !== 1 ? 's' : '') + ')');
+    });
+    if (!fixes.length) return 'No stores match these filters together. Clear all to start again.';
+    return 'No stores match these filters together. Removing one of these would show stores: ' + fixes.join(', ') + '. Remove it from the active filters above, or clear all.';
 }
 
 // ── RENDER ───────────────────────────────────────────────────────────────────
@@ -630,33 +869,39 @@ function render() {
     const data = isMen ? menStores : womenStores;
     const favs = getFavs();
 
-    let list = data.filter(s => {
-        if (AF.favorites && !favs.includes(s.name)) return false;
-        if (AF.tallSpecific && !s.tallSpecific) return false;
-        if (AF.hasTops && !s.hasTops) return false;
-        if (AF.hasBottoms && !s.hasBottoms) return false;
-        if (isMen && minInseam > 0 && (s.inseam === null || s.inseam < minInseam)) return false;
-        if (!matchesSearch(s, q, isMen)) return false;
-        return true;
-    });
+    const base = data.filter(s => passesFilters(s, q, favs));
+    let list = base.filter(passesInseam);
+
+    // Stores that list lengths by name can't be compared in inches. Count them, and add them on request.
+    const named = minInseam > 0 ? base.filter(isNamedOnly) : [];
+    const namedLine = document.getElementById('namedLine');
+    namedLine.style.display = named.length ? '' : 'none';
+    if (named.length) {
+        const n = named.length;
+        namedLine.innerHTML = includeNamed
+            ? 'Including ' + n + ' store' + (n !== 1 ? 's' : '') + ' that list' + (n === 1 ? 's' : '') + ' lengths by name, not inches. <button class="text-link" data-action="toggle-named">Hide them</button>'
+            : n + ' store' + (n !== 1 ? 's' : '') + ' list' + (n === 1 ? 's' : '') + ' lengths by name, not inches. <button class="text-link" data-action="toggle-named">Show them</button>';
+        if (includeNamed) list = list.concat(named);
+    }
 
     document.getElementById('storeCount').textContent = list.length + ' store' + (list.length !== 1 ? 's' : '');
     document.getElementById('storeGrid').style.display = list.length ? '' : 'none';
     document.getElementById('noResults').style.display = list.length ? 'none' : '';
     if (!list.length) {
         document.getElementById('storeGrid').replaceChildren();
+        document.getElementById('noResultsText').textContent = emptyStateText(data, q, favs);
         return;
     }
 
     const tallOnly = list.filter(s => s.tallSpecific);
     const mainstream = list.filter(s => !s.tallSpecific);
 
-    let useFlat = listSort === 'az' || (listSort === 'inseam' && !isMen);
+    let useFlat = false;
     let flatList = null;
-    if (listSort === 'inseam' && isMen) {
+    if (listSort === 'inseam') {
         flatList = sortFlatInseamMen(list);
         useFlat = true;
-    } else if (listSort === 'az' || (listSort === 'inseam' && !isMen)) {
+    } else if (listSort === 'az') {
         flatList = nameSort(list);
         useFlat = true;
     }
@@ -666,43 +911,35 @@ function render() {
     const af = (window.Tallfind && window.Tallfind.affiliates) || null;
     const titleTag = !useFlat && tallOnly.length && mainstream.length ? 'h3' : 'h2';
     const renderCard = (s) => {
-        const finalUrl = af ? af.affiliateUrl(s) : s.url;
+        const dest = shopUrl(s);
+        const finalUrl = af ? af.affiliateUrl({ name: s.name, url: dest }) : dest;
         const safeHref = safeUrl(finalUrl);
         const dataStore = encodeURIComponent(s.name);
         const storeSlug = af ? af.slugFor(s) : '';
         const network = af ? af.networkFor(s) : 'none';
 
-        const desc = generateDesc(s, isMen);
+        // Classification first, then what the store sells. Tall-Only keeps its star
+        // so the badge reads without colour.
+        const badges = ['<li class="badge badge-class' + (s.tallSpecific ? ' badge-tall-only' : '') + '">'
+            + (s.tallSpecific ? '★ ' : '') + escapeHtml(s.classification) + '</li>'];
+        if (s.hasTops) badges.push('<li class="badge">Tops</li>');
+        if (s.hasBottoms) badges.push('<li class="badge">Bottoms</li>');
 
-        const stats = [];
-        if (s.tallSpecific) stats.push({ text: '★ Tall-Only', highlight: true });
-        else stats.push({ text: 'Tall Section', highlight: false });
-
-        if (s.hasTops && s.hasBottoms) stats.push({ text: 'Tops & Bottoms', highlight: false });
-        else if (s.hasTops) stats.push({ text: 'Tops', highlight: false });
-        else if (s.hasBottoms) stats.push({ text: 'Bottoms', highlight: false });
-
-        if (isMen && !_skip(s.inseamD)) {
-            const ins = /^\d/.test(s.inseamD) ? s.inseamD + ' inseam' : s.inseamD;
-            stats.push({ text: ins, highlight: s.inseam >= 38 });
-        }
-        if (!isMen && !_skip(s.bottomSizes) && s.bottomSizes.length < 30) {
-            stats.push({ text: s.bottomSizes, highlight: false });
-        }
+        const rows = sizingRows(s).map(r =>
+            '<div class="sizing-row"><dt>' + escapeHtml(r.label) + '</dt><dd>' + escapeHtml(r.value) + '</dd></div>').join('');
+        const verified = lastVerifiedLabel(s);
 
         const isFaved = favs.includes(s.name);
         const safeName = escapeHtml(s.name);
-        const safeDesc = escapeHtml(desc);
 
         return '<div class="card-wrap">'
-            + '<div class="link-card">'
-            + '<div>'
+            + '<div class="store-card">'
             + '<' + titleTag + ' class="link-title">' + safeName + '</' + titleTag + '>'
-            + '<div class="link-description">' + safeDesc + '</div>'
-            + '</div>'
-            // CSS stretches this link over the card, so its name stays short for screen readers.
-            + (safeHref ? '<a class="link-action" href="' + safeHref + '" data-store="' + dataStore + '" data-store-slug="' + escapeHtml(storeSlug || '') + '" data-store-name="' + safeName + '" data-affiliate-network="' + escapeHtml(network) + '" target="_blank" rel="noopener noreferrer sponsored"><span>Visit ' + safeName + NEW_TAB + '</span>' + arrowSvg + '</a>' : '')
-            + '<div class="stats-row">' + stats.map(st => '<span class="stat' + (st.highlight ? ' stat-highlight' : '') + '">' + escapeHtml(st.text) + '</span>').join('') + '</div>'
+            + '<ul class="badges">' + badges.join('') + '</ul>'
+            + (rows ? '<dl class="sizing">' + rows + '</dl>' : '')
+            + (s.note ? '<p class="card-note">' + escapeHtml(s.note) + '</p>' : '')
+            + (verified ? '<p class="card-verified">' + escapeHtml(verified) + '</p>' : '')
+            + (safeHref ? '<a class="shop-btn" href="' + safeHref + '" data-store="' + dataStore + '" data-store-slug="' + escapeHtml(storeSlug || '') + '" data-store-name="' + safeName + '" data-affiliate-network="' + escapeHtml(network) + '" target="_blank" rel="noopener noreferrer sponsored">Shop ' + safeName + ' ' + ARROW_OUT + NEW_TAB + '</a>' : '')
             + '</div>'
             + '<button class="fav-btn" data-fav-name="' + safeName + '" aria-label="Save ' + safeName + ' to favorites" aria-pressed="' + isFaved + '">'
             + '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21L3 12C-3 5 6 -1 12 6C18 -1 27 5 21 12Z"/></svg></button>'
@@ -743,8 +980,9 @@ async function initApp() {
         switchTab(st.tab, { skipHistory: true, preserveSearch: true });
         applyURLStateToUI(st);
         if (st.tab !== 'home') render();
+        else renderHome();
         _skipUrlSync = false;
-        const path = tab === 'home' ? location.pathname : location.pathname + buildQueryString();
+        const path = location.pathname + buildQueryString();
         if (location.hash === '#searchInput') document.getElementById('searchInput').focus();
         history.replaceState({ tab }, '', path);
         _historyReady = true;
@@ -756,8 +994,8 @@ async function initApp() {
             switchTab(next.tab, { skipHistory: true, preserveSearch: true });
             applyURLStateToUI(next);
             if (next.tab !== 'home') render();
+            else renderHome();
             _skipUrlSync = false;
-            replaceFilterURL();
             focusHeading();
         });
         const sortSel = document.getElementById('sortSelect');
@@ -766,7 +1004,7 @@ async function initApp() {
                 listSort = this.value;
                 trackEvent('sort_changed', { sort: listSort, tab });
                 render();
-                replaceFilterURL();
+                pushFilterURL();
             });
         }
     } catch (error) {
@@ -783,12 +1021,21 @@ if (_BROWSER) {
     module.exports = {
         escapeHtml,
         safeUrl,
-        _skip,
         normalizeTab,
         nameSort,
         sortFlatInseamMen,
         matchesSearch,
-        generateDesc,
+        lastVerifiedLabel,
+        shopUrl,
+        formatInseam,
+        sizingRows,
+        storeView,
         readURLState,
+        searchAllStores,
+        buildDirectories,
+        passesFilters,
+        isNamedOnly,
+        expandMeasurements,
+        AF,
     };
 }

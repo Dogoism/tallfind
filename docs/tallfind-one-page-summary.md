@@ -18,7 +18,7 @@
 
 ## How it works (repo evidence)
 - Front end: `index.html` + `assets/styles.css` + `assets/app.js` rendered in-browser.
-- Data layer: static JSON files (`data/men.json`, `data/women.json`, `data/featured.json`).
+- Data layer: static JSON files (`data/stores.json`, `data/featured.json`).
 - Runtime flow: browser fetches JSON -> JS stores state -> applies search/filter/sort -> renders cards and homepage sections dynamically.
 - Integrations: Google Analytics (gtag with consent banner), Formspree form endpoints.
 - Backend service/API/database: **Not found in repo.**

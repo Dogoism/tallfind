@@ -7,156 +7,199 @@ import copy
 
 import validate_data as vd
 
-MEN_REQUIRED = vd.STORE_FILES["men"]["required"]
-WOMEN_REQUIRED = vd.STORE_FILES["women"]["required"]
 
 
-def valid_man(**overrides):
+def valid_section(**overrides):
+    section = {
+        "classification": "Tall-Only",
+        "categories": ["tops", "bottoms"],
+        "inseamMin": None,
+        "inseamMax": 38,
+        "inseams": [],
+        "waist": "30–40″",
+        "tops": "Tall M–3XL",
+        "bottoms": None,
+        "womensSizes": None,
+        "namedLengths": [],
+        "note": None,
+        "collectionUrl": None,
+        "verification": {"status": "unverified", "sourceUrl": None, "lastVerified": None},
+    }
+    section.update(overrides)
+    return section
+
+
+def valid_store(**overrides):
     store = {
         "name": "Test Tall Co",
         "domain": "testtall.com",
-        "tallSpecific": True,
-        "hasTops": True,
-        "hasBottoms": True,
-        "topSizes": "Tall - M-3XL",
-        "inseam": 38,
-        "inseamD": '38"',
-        "waist": '30"-40"',
-        "notes": None,
+        "directory": "men",
         "url": "https://www.testtall.com",
+        "affiliateUrl": None,
+        "men": valid_section(),
     }
     store.update(overrides)
     return store
 
 
-def valid_woman(**overrides):
-    store = {
-        "name": "Test Tall Co",
-        "domain": "testtall.com",
-        "tallSpecific": True,
-        "hasTops": True,
-        "hasBottoms": True,
-        "topSizes": "Tall - XS-XL",
-        "bottomSizes": "0-18",
-        "notes": None,
-        "url": "https://www.testtall.com",
-    }
-    store.update(overrides)
-    return store
+def check(*stores):
+    return vd.validate_stores(list(stores))
 
 
-def men(*stores):
-    return vd.validate_stores("men", list(stores), MEN_REQUIRED)
-
-
-def women(*stores):
-    return vd.validate_stores("women", list(stores), WOMEN_REQUIRED)
+def men(**section_overrides):
+    return check(valid_store(men=valid_section(**section_overrides)))
 
 
 # ── Happy path ────────────────────────────────────────────────────────────────
 
-def test_valid_man_has_no_errors():
-    assert men(valid_man()) == []
+def test_valid_store_has_no_errors():
+    assert check(valid_store()) == []
 
 
-def test_valid_woman_has_no_errors():
-    assert women(valid_woman()) == []
+def test_store_in_both_directories_has_no_errors():
+    store = valid_store(directory="both", women=valid_section(inseamMax=None, waist=None, womensSizes="0–18"))
+    assert check(store) == []
 
 
 def test_real_data_passes():
-    # The shipped data files must satisfy every rule.
     assert vd.validate_all() == []
 
 
-# ── Structural rules ──────────────────────────────────────────────────────────
+# ── Record shape ──────────────────────────────────────────────────────────────
 
 def test_non_list_is_rejected():
-    errors = vd.validate_stores("men", {"not": "a list"}, MEN_REQUIRED)
-    assert any("must contain a JSON list" in e for e in errors)
+    assert any("must contain a JSON list" in e for e in vd.validate_stores({"not": "a list"}))
 
 
 def test_non_object_entry_is_rejected():
-    errors = vd.validate_stores("men", ["nope"], MEN_REQUIRED)
-    assert any("must be an object" in e for e in errors)
+    assert any("must be an object" in e for e in vd.validate_stores(["nope"]))
 
-
-# ── Existing rules ────────────────────────────────────────────────────────────
 
 def test_duplicate_name_is_rejected():
-    errors = men(valid_man(domain="a.com"), valid_man(domain="b.com"))
+    errors = check(valid_store(domain="a.com"), valid_store(domain="b.com"))
     assert any("duplicate store name" in e for e in errors)
 
 
 def test_duplicate_domain_is_rejected():
-    errors = men(valid_man(name="A"), valid_man(name="B"))
+    errors = check(valid_store(name="A"), valid_store(name="B"))
     assert any("duplicate domain" in e for e in errors)
 
 
 def test_non_https_url_is_rejected():
-    errors = men(valid_man(url="http://insecure.com"))
-    assert any("non-HTTPS URL" in e for e in errors)
+    assert any("non-HTTPS URL" in e for e in check(valid_store(url="http://insecure.com")))
 
 
 def test_missing_required_field_is_rejected():
-    store = valid_man()
-    del store["waist"]
-    errors = men(store)
-    assert any("missing required field: waist" in e for e in errors)
-
-
-def test_non_bool_flag_is_rejected():
-    errors = men(valid_man(tallSpecific="yes"))
-    assert any("tallSpecific must be true or false" in e for e in errors)
+    store = valid_store()
+    del store["domain"]
+    assert any("missing required field: domain" in e for e in check(store))
 
 
 def test_blank_name_is_rejected():
-    errors = men(valid_man(name="   "))
-    assert any("name cannot be blank" in e for e in errors)
+    assert any("name cannot be blank" in e for e in check(valid_store(name="   ")))
 
 
-def test_has_tops_false_requires_na_topsizes():
-    errors = women(valid_woman(hasTops=False, topSizes="Tall - XS-XL"))
-    assert any("topSizes should be N/A or None" in e for e in errors)
+def test_unknown_store_field_is_rejected():
+    assert any("unknown field: inseaam" in e for e in check(valid_store(inseaam=38)))
+
+
+def test_unknown_section_field_is_rejected():
+    assert any("unknown field: inseaam" in e for e in men(inseaam=38))
+
+
+def test_store_without_a_directory_is_rejected():
+    store = valid_store()
+    del store["men"]
+    assert any("must be listed for men, women, or both" in e for e in check(store))
+
+
+def test_directory_must_match_sections():
+    assert any("directory should be men" in e for e in check(valid_store(directory="both")))
+
+
+# ── Directory details ─────────────────────────────────────────────────────────
+
+def test_unknown_classification_is_rejected():
+    assert any("unknown classification" in e for e in men(classification="Tall-ish"))
 
 
 def test_no_tops_and_no_bottoms_is_rejected():
-    errors = women(
-        valid_woman(hasTops=False, hasBottoms=False, topSizes="N/A", bottomSizes="N/A")
-    )
+    errors = men(categories=[], inseamMax=None, waist=None, tops=None)
     assert any("must offer tops, bottoms, or both" in e for e in errors)
 
 
-# ── New rules ─────────────────────────────────────────────────────────────────
-
 def test_non_numeric_inseam_is_rejected():
-    errors = men(valid_man(inseam="38"))
-    assert any("inseam must be a number or null" in e for e in errors)
+    assert any("inseamMax must be a number or null" in e for e in men(inseamMax="38"))
 
 
 def test_null_inseam_is_allowed():
-    errors = men(valid_man(inseam=None, inseamD="N/A"))
-    assert errors == []
+    assert men(inseamMax=None) == []
 
 
 def test_bool_inseam_is_rejected():
-    # bool is a subclass of int; it must not pass the numeric check.
-    errors = men(valid_man(inseam=True))
-    assert any("inseam must be a number or null" in e for e in errors)
+    assert any("inseamMax must be a number or null" in e for e in men(inseamMax=True))
 
 
-def test_has_bottoms_false_requires_na_bottomsizes():
-    errors = women(valid_woman(hasBottoms=False, bottomSizes="0-18"))
-    assert any("bottomSizes should be N/A or None" in e for e in errors)
+def test_tops_only_store_cannot_have_an_inseam():
+    errors = men(categories=["tops"], inseamMax=32, waist=None)
+    assert any("cannot have an inseam" in e for e in errors)
 
 
-def test_has_bottoms_false_with_na_is_allowed():
-    errors = women(valid_woman(hasBottoms=False, bottomSizes="N/A"))
-    assert errors == []
+def test_tops_only_store_cannot_have_named_lengths():
+    errors = men(categories=["tops"], inseamMax=None, waist=None, namedLengths=["Long"])
+    assert any("cannot have an inseam or named lengths" in e for e in errors)
 
 
-def test_unknown_field_is_rejected():
-    errors = men(valid_man(inseaam=38))
-    assert any("unknown field: inseaam" in e for e in errors)
+def test_store_without_tops_cannot_have_tops_sizes():
+    assert any("tops must be empty" in e for e in men(categories=["bottoms"]))
+
+
+def test_inseam_min_needs_a_max():
+    assert any("inseamMin without inseamMax" in e for e in men(inseamMin=34, inseamMax=None))
+
+
+def test_inseam_min_above_max_is_rejected():
+    assert any("greater than inseamMax" in e for e in men(inseamMin=40, inseamMax=38))
+
+
+def test_listed_inseams_must_match_the_max():
+    assert any("longest listed inseam" in e for e in men(inseams=[34, 36], inseamMax=38))
+
+
+def test_blank_text_is_rejected():
+    assert any("waist must be text or null" in e for e in men(waist="  "))
+
+
+# ── Verification ──────────────────────────────────────────────────────────────
+
+def verification(**overrides):
+    value = {"status": "unverified", "sourceUrl": None, "lastVerified": None}
+    value.update(overrides)
+    return value
+
+
+def test_date_without_source_is_rejected():
+    errors = men(verification=verification(lastVerified="2026-12-31"))
+    assert any("without a verification sourceUrl" in e for e in errors)
+
+
+def test_verified_needs_source_and_date():
+    errors = men(verification=verification(status="verified"))
+    assert any("needs a sourceUrl and a lastVerified date" in e for e in errors)
+
+
+def test_verified_with_source_and_date_is_allowed():
+    value = verification(status="verified", sourceUrl="https://www.testtall.com/size-guide", lastVerified="2026-12-31")
+    assert men(verification=value) == []
+
+
+def test_unknown_verification_status_is_rejected():
+    assert any("unknown verification status" in e for e in men(verification=verification(status="checked")))
+
+
+def test_malformed_date_is_rejected():
+    value = verification(sourceUrl="https://www.testtall.com/size-guide", lastVerified="December 2026")
+    assert any("YYYY-MM-DD" in e for e in men(verification=value))
 
 
 # ── featured.json ─────────────────────────────────────────────────────────────
@@ -225,8 +268,8 @@ def test_affiliates_non_object_is_rejected():
 
 # Guard against accidental shared-state mutation between helpers.
 def test_helpers_return_independent_copies():
-    a = valid_man()
-    b = valid_man()
+    a = valid_store()
+    b = valid_store()
     a["name"] = "Changed"
     assert b["name"] == "Test Tall Co"
     assert copy.deepcopy(a) != b

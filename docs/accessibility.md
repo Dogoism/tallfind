@@ -9,7 +9,7 @@
 - Keyboard users can skip to the main content. Navigation uses links, the current page is announced, and view changes move focus to the heading. The homepage waits for Enter or the search button before opening men's results. Search within either directory still updates as the visitor types.
 - The two header actions keep their labels on small screens. Both forms have associated labels, required-field guidance and persistent error text. Native modal dialogs keep the background inert and return focus on close. Failed sends retain the user's input.
 - Filters expose their pressed state and have a visible underline. Result counts are live status messages. Store names are headings. Saving a store preserves focus, removing the last saved store returns focus to Saved, and blocked site storage produces an error.
-- The moving brand list can be paused with a button, and stops on hover or keyboard focus. It keeps moving when reduced motion is requested, at the site owner's request, so the button is the way to stop it. Text over photography has a darker backdrop. The consent prompt now occupies its own space. Short or narrow viewports use a non-sticky header.
+- The moving brand list can be paused with a button, and stops on hover or keyboard focus. When reduced motion is requested it does not move: the brands show as a still, wrapped list and the pause button is hidden. Text over photography has a darker backdrop. The consent prompt now occupies its own space. Short or narrow viewports use a non-sticky header.
 - The Resources page includes links to the other main pages. Search shortcuts on the five information pages now work from the keyboard.
 
 ## Coverage and evidence
@@ -67,7 +67,7 @@ The tables cover all 55 A and AA criteria in the [W3C recommendation](https://ww
 | 2.1.1–2.1.2 | Keyboard paths covered links, search, filters, favorites, both forms, error recovery, Escape, Tab and Shift+Tab. Native dialogs isolate the page and allow dismissal. |
 | 2.1.4 | Absent. No single-character shortcuts. |
 | 2.2.1 | Absent. No time limits on completing tasks. |
-| 2.2.2 | The homepage brand ticker pauses on hover, on keyboard focus and from a visible "Pause moving brands" button. It does not stop for a reduced-motion preference. Its repeated copy is inert and hidden from assistive technology. |
+| 2.2.2 | The homepage brand ticker pauses on hover, on keyboard focus and from a visible "Pause moving brands" button. With a reduced-motion preference it does not move and shows as a still, wrapped list. Its repeated copy is inert and hidden from assistive technology. |
 | 2.3.1 | No flashing content. |
 | 2.4.1–2.4.2 | Skip links lead to main content. Informational pages and directory views have descriptive titles. |
 | 2.4.3 | Checked focus after changes of view, history navigation, clearing filters, saving, removal, validation, retry, success and closing dialogs. |
@@ -78,7 +78,7 @@ The tables cover all 55 A and AA criteria in the [W3C recommendation](https://ww
 | 2.5.1, 2.5.4, 2.5.7 | Absent. No multipoint, path-dependent, motion or dragging requirements. |
 | 2.5.2 | Activation uses native controls and click events on release. Favorites can be toggled back. |
 | 2.5.3 | Names include visible labels. Store-card name overrides were removed. Open for speech-input testing. |
-| 2.5.8 | Checked axe target-size rules, control sizing, inline text links and label activation. Favorite buttons measure 28 × 28 CSS pixels. Open for physical touch checks. |
+| 2.5.8 | Checked axe target-size rules, control sizing, inline text links and label activation. Below 768 CSS pixels wide, filter pills, chips, Shop buttons, favorite buttons, navigation links and form controls measure at least 44 × 44 CSS pixels (measured in Chromium at 320 and 390). Favorite buttons measure 28 × 28 on wider screens. Open for physical touch checks. |
 
 ### Understandable and robust
 

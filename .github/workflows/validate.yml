@@ -22,7 +22,7 @@ jobs:
 
       - name: Validate JSON syntax
         run: |
-          jq empty data/women.json data/men.json data/featured.json data/affiliates.json
+          jq empty data/stores.json data/featured.json data/affiliates.json
 
       - name: Validate store data
         run: |

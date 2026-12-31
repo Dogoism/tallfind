@@ -87,7 +87,7 @@
             '<div class="consent-title" id="consentTitle">Privacy settings</div>'
             + '<div class="consent-text">We use analytics to understand site usage and improve Tallfind. You can accept or reject analytics tracking.</div>'
             + '<div class="consent-actions">'
-            +   '<button id="consentReject" class="pill pill-sm pill-ghost" type="button" aria-label="Reject analytics">Reject</button>'
+            +   '<button id="consentReject" class="pill pill-sm" type="button" aria-label="Reject analytics">Reject</button>'
             +   '<button id="consentAccept" class="pill pill-sm" type="button" aria-label="Accept analytics">Accept</button>'
             + '</div>';
         document.querySelector('header').after(banner);
