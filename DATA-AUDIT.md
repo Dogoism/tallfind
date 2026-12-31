@@ -217,4 +217,3 @@ These stay "Tall Section" because their own notes do not make the answer clear. 
 ### Everything else
 
 All other listings are `unverified`: 90 of 113. Their values were reformatted but not checked against the retailer. Descriptive text that was not a size (for example "Varies", "Waist sizes only", "Longer-cut tees") was removed from the size fields; each case is in the table above with its old value, and the originals are in `data-backup/`.
-
