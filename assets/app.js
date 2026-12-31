@@ -501,7 +501,7 @@ function renderHomepage() {
     +     '<div class="hp-marquee-set" aria-hidden="true" inert>' + brandsHTML + '</div>'
     +   '</div>'
     + '</div>'
-    + '<p class="hp-marquee-controls"><button class="pill pill-sm" type="button" data-action="toggle-marquee" aria-pressed="false">Pause moving brands</button></p>';
+;
 
     // Tabbing through the brands scrolls each one into view; put the strip back when focus leaves.
     var marquee = document.getElementById('brandMarquee');
@@ -510,6 +510,14 @@ function renderHomepage() {
     });
     marquee.addEventListener('focusout', function(e) {
         if (!marquee.contains(e.relatedTarget)) marquee.scrollLeft = 0;
+    });
+    // No pause button: the banner holds still while a pointer rests on it (CSS :hover),
+    // while a brand has keyboard focus, and for as long as a finger is pressed on it.
+    marquee.addEventListener('pointerdown', function(e) {
+        if (e.pointerType !== 'mouse') marquee.classList.add('paused');
+    });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function(type) {
+        marquee.addEventListener(type, function() { marquee.classList.remove('paused'); });
     });
 
     document.getElementById('homeFooter').innerHTML =
@@ -687,12 +695,6 @@ if (_BROWSER) document.addEventListener('click', function (e) {
         case 'close-feedback':
             el.closest('dialog').close();
             break;
-        case 'toggle-marquee': {
-            const paused = document.getElementById('brandMarquee').classList.toggle('paused');
-            el.setAttribute('aria-pressed', String(paused));
-            el.classList.toggle('on', paused);
-            break;
-        }
         case 'reload':
             location.reload();
             break;
