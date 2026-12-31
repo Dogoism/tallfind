@@ -768,35 +768,6 @@
     }
   },
   {
-    "name": "Chelbe Fashions",
-    "domain": "chelbefashions.com",
-    "directory": "women",
-    "url": "https://www.chelbefashions.com",
-    "affiliateUrl": null,
-    "women": {
-      "classification": "Tall-Only",
-      "categories": [
-        "tops",
-        "bottoms"
-      ],
-      "inseamMin": null,
-      "inseamMax": null,
-      "inseams": [],
-      "waist": null,
-      "tops": null,
-      "bottoms": null,
-      "womensSizes": null,
-      "namedLengths": [],
-      "note": "On-trend fashion for women 5'9\" and up. Longer inseams, torsos, and arm lengths.",
-      "collectionUrl": null,
-      "verification": {
-        "status": "unverified",
-        "sourceUrl": null,
-        "lastVerified": null
-      }
-    }
-  },
-  {
     "name": "Columbia",
     "domain": "columbia.com",
     "directory": "men",
@@ -2125,14 +2096,15 @@
   },
   {
     "name": "MediumTall",
-    "domain": "mediumtallclothing.com",
+    "domain": "mediumtall.no",
     "directory": "men",
-    "url": "https://mediumtallclothing.com/",
+    "url": "https://mediumtall.no/",
     "affiliateUrl": null,
     "men": {
       "classification": "Tall-Only",
       "categories": [
-        "tops"
+        "tops",
+        "bottoms"
       ],
       "inseamMin": null,
       "inseamMax": null,
@@ -2142,12 +2114,12 @@
       "bottoms": null,
       "womensSizes": null,
       "namedLengths": [],
-      "note": "European-based; US availability may be limited",
+      "note": "Norwegian store. Sizes are based on height. Prices are in NOK.",
       "collectionUrl": null,
       "verification": {
-        "status": "needs review",
-        "sourceUrl": "https://mediumtallclothing.com/",
-        "lastVerified": null
+        "status": "verified",
+        "sourceUrl": "https://mediumtall.no/",
+        "lastVerified": "2026-12-31"
       }
     }
   },
