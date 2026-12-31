@@ -20,7 +20,7 @@ Source links:
 
 ## Testing
 
-- [ ] `jq empty data/women.json data/men.json data/featured.json data/affiliates.json`
+- [ ] `jq empty data/stores.json data/featured.json data/affiliates.json`
 - [ ] `python tools/validate_data.py`
 - [ ] `git diff --check`
 

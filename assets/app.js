@@ -1,6 +1,9 @@
-// Month the store data last changed. Update with data/men.json or data/women.json.
+// Month the store data last changed. Update with data/stores.json.
 const DATA_UPDATED = 'December 2026';
 
+// data/stores.json holds one record per retailer. A retailer listed in both
+// directories keeps separate sizing, note and classification under "men" and "women".
+let stores = [];
 let menStores = [];
 let womenStores = [];
 
@@ -12,18 +15,47 @@ function resolveDataUrl(fileName) {
     }
 }
 
+// Flatten one retailer's record into the view a single directory shows.
+function storeView(rec, dir) {
+    const d = rec[dir];
+    const categories = d.categories || [];
+    return {
+        name: rec.name,
+        domain: rec.domain,
+        dir,
+        inBoth: !!(rec.men && rec.women),
+        url: d.url || rec.url,
+        collectionUrl: d.collectionUrl || null,
+        affiliateUrl: rec.affiliateUrl || null,
+        classification: d.classification,
+        tallSpecific: d.classification === 'Tall-Only',
+        hasTops: categories.includes('tops'),
+        hasBottoms: categories.includes('bottoms'),
+        inseamMin: d.inseamMin ?? null,
+        inseamMax: d.inseamMax ?? null,
+        inseams: d.inseams || [],
+        waist: d.waist || null,
+        tops: d.tops || null,
+        bottoms: d.bottoms || null,
+        womensSizes: d.womensSizes || null,
+        namedLengths: d.namedLengths || [],
+        note: d.note || null,
+        verification: d.verification || { status: 'unverified', sourceUrl: null, lastVerified: null }
+    };
+}
+
+function buildDirectories(records) {
+    stores = records;
+    menStores = records.filter(r => r.men).map(r => storeView(r, 'men'));
+    womenStores = records.filter(r => r.women).map(r => storeView(r, 'women'));
+}
+
 async function loadData() {
-    const [menRes, womenRes] = await Promise.all([
-        fetch(resolveDataUrl('men.json')),
-        fetch(resolveDataUrl('women.json'))
-    ]);
-    if (!menRes.ok || !womenRes.ok) {
+    const res = await fetch(resolveDataUrl('stores.json'));
+    if (!res.ok) {
         throw new Error('Failed to load directory data.');
     }
-    [menStores, womenStores] = await Promise.all([
-        menRes.json(),
-        womenRes.json()
-    ]);
+    buildDirectories(await res.json());
 }
 
 // Pre-sort (A-Z, once)
@@ -163,7 +195,6 @@ function toggleFav(button) {
 }
 
 // ── HELPERS ──────────────────────────────────────────────────────────────────
-const _skip = v => !v || /^(N\/A|Not listed|Not specified|Varies|Shorts only|None)/i.test(v);
 const escapeHtml = v => String(v ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 function safeUrl(url) {
     try {
@@ -177,29 +208,45 @@ function safeUrl(url) {
 const NEW_TAB = '<span class="sr-only"> (opens in new tab)</span>';
 const arrowSvg = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>';
 
+// Inseams are shown only from the numeric fields: a list of stocked lengths,
+// a range, or the longest length on file.
+function formatInseam(s) {
+    if (s.inseams && s.inseams.length) return s.inseams.join(', ') + '″';
+    if (s.inseamMax == null) return '';
+    if (s.inseamMin != null && s.inseamMin !== s.inseamMax) return s.inseamMin + '–' + s.inseamMax + '″';
+    return 'Up to ' + s.inseamMax + '″';
+}
+
+// Sizing rows for a card, in display order. A row appears only when the store has that value.
+function sizingRows(s) {
+    const rows = [];
+    const add = (label, value) => { if (value) rows.push({ label, value }); };
+    add('Inseam', formatInseam(s));
+    add('Lengths', (s.namedLengths || []).join(', '));
+    add('Waist', s.waist);
+    add('Tops', s.tops);
+    add('Bottoms', s.bottoms);
+    add("Women's sizes", s.womensSizes);
+    return rows;
+}
+
 // Without an editor's note, show the recorded sizes instead of filler copy.
-function generateDesc(s, isMen) {
-    if (s.notes) return s.notes;
-    const parts = [];
-    if (s.hasTops && !_skip(s.topSizes)) parts.push('Tops: ' + s.topSizes);
-    if (s.hasBottoms && isMen && !_skip(s.waist)) parts.push('Waist or size: ' + s.waist);
-    if (s.hasBottoms && !isMen && !_skip(s.bottomSizes)) parts.push('Bottoms: ' + s.bottomSizes);
+function generateDesc(s) {
+    if (s.note) return s.note;
+    const parts = sizingRows(s)
+        .filter(r => r.label !== 'Inseam' && r.label !== 'Lengths')
+        .map(r => r.label + ': ' + r.value);
     return parts.join(' · ') || 'Check the store for current sizes.';
 }
 
-function matchesSearch(s, q, isMen) {
+function matchesSearch(s, q) {
     if (!q) return true;
     const fields = [
-        s.name, s.domain, s.notes || '', s.topSizes || '',
+        s.name, s.domain, s.note || '', s.classification || '',
         s.tallSpecific ? 'tall-specific tall specific dedicated tall-only' : 'mainstream',
         s.hasTops ? 'tops shirts' : '',
         s.hasBottoms ? 'bottoms pants jeans' : ''
-    ];
-    if (isMen) {
-        fields.push(s.inseamD || '', s.waist || '');
-    } else {
-        fields.push(s.bottomSizes || '');
-    }
+    ].concat(sizingRows(s).map(r => r.value));
     const text = fields.join(' ').toLowerCase();
     const terms = q.split(/\s+/).filter(Boolean);
     return terms.every(term => text.includes(term));
@@ -259,15 +306,15 @@ function switchTab(t, opts) {
     if (!opts.preserveSearch) window.scrollTo(0, 0);
 }
 
-// Stores that sell both men's and women's clothes appear in both lists.
+// A retailer in both directories is one record, so it is counted once.
 function countStores() {
-    return new Set(menStores.concat(womenStores).map(s => s.domain)).size;
+    return stores.length;
 }
 
 // ── HOMEPAGE RENDER ──────────────────────────────────────────────────────────
 function renderHomepage() {
     const total = countStores();
-    const maxIns = menStores.reduce(function(m, s) { return s.inseam && s.inseam > m ? s.inseam : m; }, 0);
+    const maxIns = menStores.reduce(function(m, s) { return s.inseamMax && s.inseamMax > m ? s.inseamMax : m; }, 0);
 
     var af = (window.Tallfind && window.Tallfind.affiliates) || null;
 
@@ -613,8 +660,8 @@ function nameSort(arr) {
 function sortFlatInseamMen(list) {
     const out = list.slice();
     out.sort((a, b) => {
-        const ai = a.inseam == null ? -1 : a.inseam;
-        const bi = b.inseam == null ? -1 : b.inseam;
+        const ai = a.inseamMax == null ? -1 : a.inseamMax;
+        const bi = b.inseamMax == null ? -1 : b.inseamMax;
         const d = bi - ai;
         if (d !== 0) return d;
         return a.name.localeCompare(b.name);
@@ -635,8 +682,8 @@ function render() {
         if (AF.tallSpecific && !s.tallSpecific) return false;
         if (AF.hasTops && !s.hasTops) return false;
         if (AF.hasBottoms && !s.hasBottoms) return false;
-        if (isMen && minInseam > 0 && (s.inseam === null || s.inseam < minInseam)) return false;
-        if (!matchesSearch(s, q, isMen)) return false;
+        if (isMen && minInseam > 0 && (s.inseamMax === null || s.inseamMax < minInseam)) return false;
+        if (!matchesSearch(s, q)) return false;
         return true;
     });
 
@@ -672,23 +719,19 @@ function render() {
         const storeSlug = af ? af.slugFor(s) : '';
         const network = af ? af.networkFor(s) : 'none';
 
-        const desc = generateDesc(s, isMen);
+        const desc = generateDesc(s);
 
         const stats = [];
         if (s.tallSpecific) stats.push({ text: '★ Tall-Only', highlight: true });
-        else stats.push({ text: 'Tall Section', highlight: false });
+        else stats.push({ text: s.classification, highlight: false });
 
         if (s.hasTops && s.hasBottoms) stats.push({ text: 'Tops & Bottoms', highlight: false });
         else if (s.hasTops) stats.push({ text: 'Tops', highlight: false });
         else if (s.hasBottoms) stats.push({ text: 'Bottoms', highlight: false });
 
-        if (isMen && !_skip(s.inseamD)) {
-            const ins = /^\d/.test(s.inseamD) ? s.inseamD + ' inseam' : s.inseamD;
-            stats.push({ text: ins, highlight: s.inseam >= 38 });
-        }
-        if (!isMen && !_skip(s.bottomSizes) && s.bottomSizes.length < 30) {
-            stats.push({ text: s.bottomSizes, highlight: false });
-        }
+        const inseamText = formatInseam(s);
+        if (inseamText) stats.push({ text: inseamText + ' inseam', highlight: s.inseamMax >= 38 });
+        else if (s.namedLengths.length) stats.push({ text: s.namedLengths.join(' / '), highlight: false });
 
         const isFaved = favs.includes(s.name);
         const safeName = escapeHtml(s.name);
@@ -783,12 +826,14 @@ if (_BROWSER) {
     module.exports = {
         escapeHtml,
         safeUrl,
-        _skip,
         normalizeTab,
         nameSort,
         sortFlatInseamMen,
         matchesSearch,
         generateDesc,
+        formatInseam,
+        sizingRows,
+        storeView,
         readURLState,
     };
 }

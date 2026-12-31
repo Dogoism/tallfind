@@ -1,0 +1,3177 @@
+[
+  {
+    "name": "2Tall",
+    "domain": "2tall.com",
+    "directory": "men",
+    "url": "https://www.2tall.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall-Only",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": 34,
+      "inseamMax": 40,
+      "inseams": [
+        34,
+        36,
+        38,
+        40
+      ],
+      "waist": "28–42″",
+      "tops": "Tall, Xtra Tall M–3XL",
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": null,
+      "collectionUrl": null,
+      "verification": {
+        "status": "verified",
+        "sourceUrl": "https://us.2tall.com/pages/size-guide",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "name": "Abercrombie & Fitch",
+    "domain": "abercrombie.com",
+    "directory": "both",
+    "url": "https://www.abercrombie.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": 34,
+      "inseams": [],
+      "waist": "28–40″",
+      "tops": "Tall M–2XL",
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": null,
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      },
+      "url": "https://www.abercrombie.com/shop/us"
+    },
+    "women": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": "23–37″",
+      "tops": "Tall M–2XL",
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [
+        "Long",
+        "Extra Long"
+      ],
+      "note": "Tall 'tops' are mostly dresses",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Above The Crowd",
+    "domain": "abovethecrowdclothing.com",
+    "directory": "women",
+    "url": "https://www.abovethecrowdclothing.com",
+    "affiliateUrl": null,
+    "women": {
+      "classification": "Tall-Only",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": null,
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Lifestyle brand for 5'9\"+. Clothing, accessories, and wellness items.",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Adidas",
+    "domain": "adidas.com",
+    "directory": "men",
+    "url": "https://www.adidas.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": 34,
+      "inseamMax": 34.5,
+      "inseams": [],
+      "waist": null,
+      "tops": "Tall S–4XL",
+      "bottoms": "Tall S–4XL",
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Limited tall selection",
+      "collectionUrl": "https://www.adidas.com/us/men-tall",
+      "verification": {
+        "status": "needs review",
+        "sourceUrl": "https://www.adidas.com/us/help/size_charts/men-pants_shorts",
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Alloy",
+    "domain": "alloyapparel.com",
+    "directory": "women",
+    "url": "https://www.alloyapparel.com",
+    "affiliateUrl": null,
+    "women": {
+      "classification": "Tall-Only",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": 35,
+      "inseamMax": 37,
+      "inseams": [
+        35,
+        37
+      ],
+      "waist": null,
+      "tops": "XS–2XL",
+      "bottoms": null,
+      "womensSizes": "2–20",
+      "namedLengths": [],
+      "note": null,
+      "collectionUrl": null,
+      "verification": {
+        "status": "verified",
+        "sourceUrl": "https://www.alloyapparel.com/pages/about",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "name": "Allta Clothing",
+    "domain": "alta.clothing",
+    "directory": "women",
+    "url": "https://alta.clothing",
+    "affiliateUrl": null,
+    "women": {
+      "classification": "Tall-Only",
+      "categories": [
+        "tops"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": null,
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Specializes in jackets for taller women.",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Amalli Talli",
+    "domain": "amallitalli.com",
+    "directory": "women",
+    "url": "https://www.amallitalli.com",
+    "affiliateUrl": null,
+    "women": {
+      "classification": "Tall-Only",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": 32,
+      "inseamMax": 38,
+      "inseams": [],
+      "waist": null,
+      "tops": "S–2XL",
+      "bottoms": null,
+      "womensSizes": "27–36 (brand-specific)",
+      "namedLengths": [],
+      "note": null,
+      "collectionUrl": null,
+      "verification": {
+        "status": "needs review",
+        "sourceUrl": "https://amallitalli.com/pages/size-chart",
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "American Eagle",
+    "domain": "ae.com",
+    "directory": "both",
+    "url": "https://www.ae.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": 36,
+      "inseams": [],
+      "waist": "32–38″",
+      "tops": "Tall M–XL",
+      "bottoms": "Tall S–XL",
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": null,
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    },
+    "women": {
+      "classification": "Tall Section",
+      "categories": [
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": null,
+      "bottoms": null,
+      "womensSizes": "Long 000–20, S–XL / X-Long 0–14",
+      "namedLengths": [
+        "Long",
+        "X-Long"
+      ],
+      "note": "Tall sizing for bottoms only",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "American Tall",
+    "domain": "americantall.com",
+    "directory": "both",
+    "url": "https://www.americantall.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall-Only",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": 34,
+      "inseamMax": 40,
+      "inseams": [],
+      "waist": "28–42″",
+      "tops": "Semi-Tall, Tall, Xtra Tall S–3XL",
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Sizing and quality vary by item; check reviews",
+      "collectionUrl": null,
+      "verification": {
+        "status": "needs review",
+        "sourceUrl": "https://americantall.com/pages/faqs",
+        "lastVerified": null
+      }
+    },
+    "women": {
+      "classification": "Tall-Only",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": "XS–2XL (sizes 2–20)",
+      "bottoms": null,
+      "womensSizes": "XS–2XL (sizes 2–36)",
+      "namedLengths": [],
+      "note": "Sizing and quality vary by item; check reviews",
+      "collectionUrl": null,
+      "verification": {
+        "status": "needs review",
+        "sourceUrl": "https://americantall.com/pages/size-chart-plain-text",
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Ann Taylor",
+    "domain": "anntaylor.com",
+    "directory": "women",
+    "url": "https://www.anntaylor.com",
+    "affiliateUrl": null,
+    "women": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": "XS–XXL",
+      "bottoms": null,
+      "womensSizes": "0–18",
+      "namedLengths": [],
+      "note": null,
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Anthropologie",
+    "domain": "anthropologie.com",
+    "directory": "women",
+    "url": "https://www.anthropologie.com",
+    "affiliateUrl": null,
+    "women": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": "Tall XS–XL",
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": null,
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Ariat",
+    "domain": "ariat.com",
+    "directory": "both",
+    "url": "https://www.ariat.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall Section",
+      "categories": [
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": 38,
+      "inseams": [],
+      "waist": "28–50″",
+      "tops": null,
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Western and work jeans; M4 relaxed fit runs 30\"–38\" inseams",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    },
+    "women": {
+      "classification": "Tall Section",
+      "categories": [
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": null,
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [
+        "Long",
+        "X-Long"
+      ],
+      "note": "Western and work wear; filter bottoms by Long or X-Long length",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Ashley Stewart",
+    "domain": "ashleystewart.com",
+    "directory": "women",
+    "url": "https://www.ashleystewart.com",
+    "affiliateUrl": null,
+    "women": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": 36,
+      "inseams": [],
+      "waist": null,
+      "tops": "10–34/36",
+      "bottoms": null,
+      "womensSizes": "10–34/36",
+      "namedLengths": [],
+      "note": "Plus-size tall collection: dresses, blazers, jumpsuits, and jeans",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Asket",
+    "domain": "asket.com",
+    "directory": "men",
+    "url": "https://www.asket.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": "28–38″",
+      "tops": "Long S–XXL",
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [
+        "Long"
+      ],
+      "note": null,
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "ASOS",
+    "domain": "asos.com",
+    "directory": "women",
+    "url": "https://www.asos.com",
+    "affiliateUrl": null,
+    "women": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": "XS–XL",
+      "bottoms": null,
+      "womensSizes": "0–16",
+      "namedLengths": [],
+      "note": null,
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Athleta",
+    "domain": "athleta.gap.com",
+    "directory": "women",
+    "url": "https://athleta.gap.com",
+    "affiliateUrl": null,
+    "women": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": "S–XL",
+      "bottoms": null,
+      "womensSizes": "0–18",
+      "namedLengths": [],
+      "note": "Dresses also available",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Banana Republic",
+    "domain": "bananarepublic.gap.com",
+    "directory": "both",
+    "url": "https://bananarepublic.gap.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": "Tall M–2XL",
+      "bottoms": "Tall M–XXL",
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": null,
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    },
+    "women": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": "2–18",
+      "bottoms": null,
+      "womensSizes": "2–20",
+      "namedLengths": [],
+      "note": "'Tall' section shows all clothes meeting the Tall criteria",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Baseballism",
+    "domain": "baseballism.com",
+    "directory": "men",
+    "url": "https://www.baseballism.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Runs Long",
+      "categories": [
+        "tops"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": null,
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Shirts run ~4\" longer than standard; no official tall label",
+      "collectionUrl": null,
+      "verification": {
+        "status": "needs review",
+        "sourceUrl": "https://www.baseballism.com/pages/size-guide",
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Bobby Love",
+    "domain": "bobby-love.com",
+    "directory": "men",
+    "url": "https://bobby-love.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall-Only",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": 34,
+      "inseamMax": 38,
+      "inseams": [
+        34,
+        36,
+        38
+      ],
+      "waist": "30–40″",
+      "tops": "S–3XL",
+      "bottoms": "S–4XL",
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": null,
+      "collectionUrl": null,
+      "verification": {
+        "status": "needs review",
+        "sourceUrl": "https://bobby-love.com/pages/size-chart",
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Bonobos",
+    "domain": "bonobos.com",
+    "directory": "men",
+    "url": "https://www.bonobos.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": 36,
+      "inseams": [],
+      "waist": "30–40″",
+      "tops": "Long XS–2XL",
+      "bottoms": "Long M–XXL",
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": null,
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Buckle",
+    "domain": "buckle.com",
+    "directory": "women",
+    "url": "https://www.buckle.com",
+    "affiliateUrl": null,
+    "women": {
+      "classification": "Tall Section",
+      "categories": [
+        "bottoms"
+      ],
+      "inseamMin": 35,
+      "inseamMax": 37,
+      "inseams": [
+        35,
+        37
+      ],
+      "waist": null,
+      "tops": null,
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Long inseams on select styles only; US shipping only",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Carhartt",
+    "domain": "carhartt.com",
+    "directory": "men",
+    "url": "https://www.carhartt.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": "Tall L–5XL",
+      "bottoms": "Tall S–4XL",
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": null,
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Chelbe Fashions",
+    "domain": "chelbefashions.com",
+    "directory": "women",
+    "url": "https://www.chelbefashions.com",
+    "affiliateUrl": null,
+    "women": {
+      "classification": "Tall-Only",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": null,
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "On-trend fashion for women 5'9\" and up. Longer inseams, torsos, and arm lengths.",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Columbia",
+    "domain": "columbia.com",
+    "directory": "men",
+    "url": "https://www.columbia.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": "36–57″",
+      "tops": "Tall LT–5XLT",
+      "bottoms": "Tall LT–5XLT",
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Tall pants run about 2.25\" longer in the inseam than regular",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Cutter & Buck",
+    "domain": "cutterbuck.com",
+    "directory": "men",
+    "url": "https://www.cutterbuck.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": 36,
+      "inseams": [],
+      "waist": "36–46 (Tall) / 42–48 (Big)",
+      "tops": "Tall L–4XL, Big L–4XL",
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": null,
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "DiMiLOC",
+    "domain": "dimiloc.com",
+    "directory": "women",
+    "url": "https://www.dimiloc.com",
+    "affiliateUrl": null,
+    "women": {
+      "classification": "Tall-Only",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": null,
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Classic staple pieces with tall sizing. Made to order.",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Dorothy Perkins",
+    "domain": "dorothyperkins.com",
+    "directory": "women",
+    "url": "https://www.dorothyperkins.com",
+    "affiliateUrl": null,
+    "women": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": null,
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "UK retailer with dedicated tall section.",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Doubs Clothing",
+    "domain": "doubsclothing.com",
+    "directory": "men",
+    "url": "https://www.doubsclothing.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall-Only",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": 40,
+      "inseams": [],
+      "waist": "30–42″",
+      "tops": "M–3XL",
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": null,
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Dri Duck",
+    "domain": "driduck.com",
+    "directory": "both",
+    "url": "https://www.driduck.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": "Tall M–2XL",
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Tops and accessories only - not all items carry all sizes",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    },
+    "women": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": "Tall XL–2XL",
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Tees/fleeces don't have tall sizes",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Duluth Trading Co.",
+    "domain": "duluthtrading.com",
+    "directory": "men",
+    "url": "https://www.duluthtrading.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": 36,
+      "inseams": [],
+      "waist": "32–40″",
+      "tops": "Tall M–3XL",
+      "bottoms": "Tall M–3XL",
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": null,
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "DXL",
+    "domain": "dxl.com",
+    "directory": "men",
+    "url": "https://www.dxl.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": "38–72″",
+      "tops": "Tall XLT–8XLT",
+      "bottoms": "Tall XLT–8XLT",
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Big & tall retailer built for 6'+; fewer options for slimmer builds",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Eddie Bauer",
+    "domain": "eddiebauer.com",
+    "directory": "men",
+    "url": "https://www.eddiebauer.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": 36,
+      "inseams": [],
+      "waist": "34–38″",
+      "tops": "Tall S–3XL",
+      "bottoms": "Tall S–3XL",
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": null,
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "eShakti",
+    "domain": "eshakti.com",
+    "directory": "women",
+    "url": "https://www.eshakti.com",
+    "affiliateUrl": null,
+    "women": {
+      "classification": "Made to Measure",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": "Custom sizing 0–36",
+      "bottoms": null,
+      "womensSizes": "Custom sizing 0–36",
+      "namedLengths": [],
+      "note": "Every garment made to your exact height and measurements. Great for tall women.",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Express",
+    "domain": "express.com",
+    "directory": "men",
+    "url": "https://www.express.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": 36,
+      "inseams": [],
+      "waist": "32–38″",
+      "tops": "Tall M–2XL",
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Other waist sizes available with 34\" inseam pants",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Faherty",
+    "domain": "fahertybrand.com",
+    "directory": "men",
+    "url": "https://fahertybrand.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": "Tall XS–XXL",
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Only tops available in tall sizes; 2\" longer in the body",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Filson",
+    "domain": "filson.com",
+    "directory": "men",
+    "url": "https://www.filson.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": 34,
+      "inseams": [],
+      "waist": "28–33″",
+      "tops": "Long M–XL",
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Limited tall top selection",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Fresh Clean Threads",
+    "domain": "freshcleantees.com",
+    "directory": "men",
+    "url": "https://www.freshcleantees.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": "Tall S–4XL",
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Only tops available in tall sizes",
+      "collectionUrl": null,
+      "verification": {
+        "status": "verified",
+        "sourceUrl": "https://freshcleantees.com/pages/size-chart",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "name": "Gap",
+    "domain": "gap.com",
+    "directory": "both",
+    "url": "https://www.gap.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": 38,
+      "inseams": [],
+      "waist": "28–42″",
+      "tops": "Tall M–3XL",
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": null,
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    },
+    "women": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": "4–20",
+      "bottoms": null,
+      "womensSizes": "00–20",
+      "namedLengths": [
+        "Long"
+      ],
+      "note": "Tall options for dresses, one pieces, outerwear, and blazers",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Girav",
+    "domain": "girav.com",
+    "directory": "men",
+    "url": "https://www.girav.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall-Only",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": "Tall S–2XL / Tall Long S–3XL / Tall Extra Long M–3XL",
+      "bottoms": "Long S–2XL / Extra Long M–2XL / XX-Long M–2XL",
+      "womensSizes": null,
+      "namedLengths": [
+        "Long",
+        "X-Long",
+        "XX-Long"
+      ],
+      "note": "European-based tall-specific store",
+      "collectionUrl": null,
+      "verification": {
+        "status": "needs review",
+        "sourceUrl": "https://www.girav.com/about-girav/size-system",
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Good American",
+    "domain": "goodamerican.com",
+    "directory": "women",
+    "url": "https://goodamerican.com",
+    "affiliateUrl": null,
+    "women": {
+      "classification": "Tall Section",
+      "categories": [
+        "bottoms"
+      ],
+      "inseamMin": 32,
+      "inseamMax": 37,
+      "inseams": [],
+      "waist": null,
+      "tops": null,
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Long inseam denim collection",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "HaveItTall",
+    "domain": "haveittall.com",
+    "directory": "men",
+    "url": "https://www.haveittall.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall-Only",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": 42,
+      "inseams": [],
+      "waist": "32–40″",
+      "tops": "Tall S–6XL / Extra Tall S–3XL",
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": null,
+      "collectionUrl": null,
+      "verification": {
+        "status": "needs review",
+        "sourceUrl": "https://haveittall.com/pages/mens-tall-t-shirt-fit-guide",
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Hollister",
+    "domain": "hollisterco.com",
+    "directory": "both",
+    "url": "https://www.hollisterco.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": 36,
+      "inseams": [],
+      "waist": "30–38″",
+      "tops": "Tall XS–2XL",
+      "bottoms": "Tall XS–XXL",
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": null,
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    },
+    "women": {
+      "classification": "Runs Long",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": null,
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "No specific Tall sizing - clothes run longer overall",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Huckberry",
+    "domain": "huckberry.com",
+    "directory": "men",
+    "url": "https://www.huckberry.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall Section",
+      "categories": [
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": 36,
+      "inseams": [],
+      "waist": "33–40″",
+      "tops": null,
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Bottoms only; tall tops not currently available",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "J. Crew",
+    "domain": "jcrew.com",
+    "directory": "both",
+    "url": "https://www.jcrew.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": 36,
+      "inseams": [],
+      "waist": "34″ (limited waist options)",
+      "tops": "Tall M–2XL",
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Good formal wear selection; limited waist sizes at 36\" inseam",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    },
+    "women": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": null,
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Longer sleeves, torso, and inseam; recommended for 5'9\"–6'0\"",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "J.Hilburn",
+    "domain": "jhilburn.com",
+    "directory": "men",
+    "url": "https://www.jhilburn.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Made to Measure",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": null,
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Custom menswear including made-to-measure outerwear; requires a stylist and availability varies by location",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "JCPenney",
+    "domain": "jcpenney.com",
+    "directory": "both",
+    "url": "https://www.jcpenney.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": 38,
+      "inseams": [],
+      "waist": "32–42″",
+      "tops": "Big & Tall XL–4XL",
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": null,
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    },
+    "women": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": "Tall up to XXL",
+      "bottoms": null,
+      "womensSizes": "Tall, up to 20T",
+      "namedLengths": [],
+      "note": null,
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Johnnie-O",
+    "domain": "johnnie-o.com",
+    "directory": "men",
+    "url": "https://www.johnnie-o.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": 34,
+      "inseams": [],
+      "waist": "30–40″",
+      "tops": "Tall L–4XL, Big L–4XL",
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": null,
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Johnny Bigg",
+    "domain": "johnnybigg.com",
+    "directory": "men",
+    "url": "https://www.johnnybigg.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": 36,
+      "inseams": [],
+      "waist": "36–48",
+      "tops": "Tall L–4XL",
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Primarily for Big AND Tall - fewer options for slimmer builds",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Just Tall",
+    "domain": "justtall.com",
+    "directory": "men",
+    "url": "https://justtall.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall-Only",
+      "categories": [
+        "tops"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": "Tall S–2XL",
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "UK-based; tops only, 3\" longer than regular, for slim and athletic men 6'2\"–7'2\"",
+      "collectionUrl": null,
+      "verification": {
+        "status": "verified",
+        "sourceUrl": "https://justtall.com/en-us/products/plain-tall-mens-t-shirt-black",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "name": "Kingsize",
+    "domain": "kingsizedirect.com",
+    "directory": "men",
+    "url": "https://www.kingsizedirect.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": 36,
+      "inseams": [],
+      "waist": "34″+ (up to 50″+)",
+      "tops": "Tall L–2XL",
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "More options for big & tall; fewer for tall & lean",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Kohl's",
+    "domain": "kohls.com",
+    "directory": "men",
+    "url": "https://www.kohls.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": null,
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Big & Tall selection varies by store",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "L.L.Bean",
+    "domain": "llbean.com",
+    "directory": "both",
+    "url": "https://www.llbean.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": 36,
+      "inseams": [],
+      "waist": "30–44″",
+      "tops": "Tall S–3XL",
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": null,
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    },
+    "women": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": "XXS–3XL",
+      "bottoms": null,
+      "womensSizes": "2–20",
+      "namedLengths": [],
+      "note": null,
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Lands' End",
+    "domain": "landsend.com",
+    "directory": "men",
+    "url": "https://www.landsend.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": 34,
+      "inseamMax": 42,
+      "inseams": [],
+      "waist": "B&T 44–54″",
+      "tops": "Tall M–2XL, B&T 2XL–4XL",
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": null,
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Leggzz",
+    "domain": "leggzz.com",
+    "directory": "women",
+    "url": "https://www.leggzz.com",
+    "affiliateUrl": null,
+    "women": {
+      "classification": "Tall-Only",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": null,
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Fashion brand for extended legs. Launched 2022.",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Levi's",
+    "domain": "levi.com",
+    "directory": "both",
+    "url": "https://www.levi.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": 40,
+      "inseams": [],
+      "waist": "32–66″ (limited waist at 36–40″)",
+      "tops": "Tall L–4XL",
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Limited waist options at longer inseams",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    },
+    "women": {
+      "classification": "Tall Section",
+      "categories": [
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": 38,
+      "inseams": [],
+      "waist": "23–34″",
+      "tops": null,
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Tall sizing for bottoms only (501 jeans)",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Loft",
+    "domain": "loft.com",
+    "directory": "women",
+    "url": "https://www.loft.com",
+    "affiliateUrl": null,
+    "women": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": "0–18",
+      "bottoms": null,
+      "womensSizes": "0–18",
+      "namedLengths": [],
+      "note": "Good dresses/skirts selection; tops are mostly blazers",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Long Legs London",
+    "domain": "longlegslondon.com",
+    "directory": "women",
+    "url": "https://longlegslondon.com",
+    "affiliateUrl": null,
+    "women": {
+      "classification": "Tall-Only",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": 34,
+      "inseamMax": 38,
+      "inseams": [
+        34,
+        36,
+        38
+      ],
+      "waist": null,
+      "tops": null,
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "UK-based; designed for women 5'8\" and taller.",
+      "collectionUrl": null,
+      "verification": {
+        "status": "needs review",
+        "sourceUrl": "https://www.longlegslondon.com/en-us/pages/about-us",
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Long Tall Sally",
+    "domain": "longtallsally.com",
+    "directory": "women",
+    "url": "https://www.longtallsally.com/us",
+    "affiliateUrl": null,
+    "women": {
+      "classification": "Tall-Only",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": 38,
+      "inseams": [],
+      "waist": null,
+      "tops": "4–20, One Size",
+      "bottoms": null,
+      "womensSizes": "4–28",
+      "namedLengths": [],
+      "note": null,
+      "collectionUrl": null,
+      "verification": {
+        "status": "needs review",
+        "sourceUrl": "https://www.longtallsally.com/",
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Lululemon",
+    "domain": "lululemon.com",
+    "directory": "both",
+    "url": "https://www.lululemon.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall Section",
+      "categories": [
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": 37,
+      "inseams": [],
+      "waist": "28–46″",
+      "tops": null,
+      "bottoms": "XS–2XL",
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Tall sizes available for bottoms only",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    },
+    "women": {
+      "classification": "Tall Section",
+      "categories": [
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": 34,
+      "inseams": [],
+      "waist": null,
+      "tops": null,
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Tall versions of select pants and leggings (e.g. Align)",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Madewell",
+    "domain": "madewell.com",
+    "directory": "women",
+    "url": "https://www.madewell.com",
+    "affiliateUrl": null,
+    "women": {
+      "classification": "Tall Section",
+      "categories": [
+        "bottoms"
+      ],
+      "inseamMin": 32,
+      "inseamMax": 35,
+      "inseams": [],
+      "waist": null,
+      "tops": null,
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Tall is the standard fit with a 3\" longer inseam; some Curvy Tall fits",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Marcella NYC",
+    "domain": "marcellanyc.com",
+    "directory": "women",
+    "url": "https://www.marcellanyc.com",
+    "affiliateUrl": null,
+    "women": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": "XXS–3XL",
+      "bottoms": "XXS–3XL",
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": null,
+      "collectionUrl": "https://www.marcellanyc.com/collections/tall-friendly",
+      "verification": {
+        "status": "needs review",
+        "sourceUrl": "https://www.marcellanyc.com/collections/tall-friendly",
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Marine Layer",
+    "domain": "marinelayer.com",
+    "directory": "both",
+    "url": "https://www.marinelayer.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": "M/L or L/XL (longer cut)",
+      "bottoms": "Tall M–2XL",
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Shirts cut one length size up; small selection of tall pants",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    },
+    "women": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": "\"Marge\" or \"Larger\"",
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Tees/tanks only. Marge = M with L length; Larger = L with XL length",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "MediumTall",
+    "domain": "mediumtallclothing.com",
+    "directory": "men",
+    "url": "https://mediumtallclothing.com/",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall-Only",
+      "categories": [
+        "tops"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": null,
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "European-based; US availability may be limited",
+      "collectionUrl": null,
+      "verification": {
+        "status": "needs review",
+        "sourceUrl": "https://mediumtallclothing.com/",
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Miss G & Me",
+    "domain": "missgandme.com.au",
+    "directory": "women",
+    "url": "https://www.missgandme.com.au",
+    "affiliateUrl": null,
+    "women": {
+      "classification": "Tall-Only",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": 34,
+      "inseamMax": 37,
+      "inseams": [],
+      "waist": null,
+      "tops": null,
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Australian brand. 100% female-led; garments made in Australia and overseas.",
+      "collectionUrl": null,
+      "verification": {
+        "status": "needs review",
+        "sourceUrl": "https://www.missgandme.com.au/post/miss-g-and-me-frequently-asked-questions",
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Mizzen+Main",
+    "domain": "mizzenandmain.com",
+    "directory": "men",
+    "url": "https://www.mizzenandmain.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": "Tall (Trim fit only)",
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Tall tops are 2\" longer in body and sleeve; aimed at 6'3\"+",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Navas",
+    "domain": "navaslab.com",
+    "directory": "men",
+    "url": "https://www.navaslab.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall-Only",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": 36,
+      "inseams": [],
+      "waist": "32–38″",
+      "tops": "Tall M–2XL, Extra Tall M–2XL",
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": null,
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "New York & Company",
+    "domain": "nyandcompany.com",
+    "directory": "women",
+    "url": "https://www.nyandcompany.com",
+    "affiliateUrl": null,
+    "women": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": "2–18",
+      "bottoms": "XS–2XL",
+      "womensSizes": "0–20",
+      "namedLengths": [],
+      "note": "Tops are mostly blazers",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Next",
+    "domain": "next.co.uk",
+    "directory": "women",
+    "url": "https://www.next.co.uk",
+    "affiliateUrl": null,
+    "women": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": null,
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Major UK retailer with dedicated tall collection. Next day delivery available.",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Nike",
+    "domain": "nike.com",
+    "directory": "men",
+    "url": "https://www.nike.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": "Tall S–4XL",
+      "bottoms": "Tall S–4XL",
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Longer pants may exist per waist size; no inseam listed",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "NYDJ",
+    "domain": "nydj.com",
+    "directory": "women",
+    "url": "https://www.nydj.com",
+    "affiliateUrl": null,
+    "women": {
+      "classification": "Tall Section",
+      "categories": [
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": 36,
+      "inseams": [],
+      "waist": null,
+      "tops": null,
+      "bottoms": null,
+      "womensSizes": "00–18",
+      "namedLengths": [],
+      "note": "Dedicated 36\" inseam jeans section",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Old Navy",
+    "domain": "oldnavy.com",
+    "directory": "both",
+    "url": "https://www.oldnavy.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": 38,
+      "inseams": [],
+      "waist": "26–54″",
+      "tops": "Tall M–4XL",
+      "bottoms": "M–4XL",
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": null,
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    },
+    "women": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": "XS–XXL",
+      "bottoms": null,
+      "womensSizes": "00–20",
+      "namedLengths": [],
+      "note": "Tall options for dresses, outerwear, and swimwear",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Perry Ellis",
+    "domain": "perryellis.com",
+    "directory": "men",
+    "url": "https://www.perryellis.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": 36,
+      "inseams": [],
+      "waist": "34–42″",
+      "tops": "Big & Tall L–3XL + 4XLB",
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Waist options vary by pant; suits available in B&T section",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Pretty Little Thing",
+    "domain": "prettylittlething.com",
+    "directory": "women",
+    "url": "https://www.prettylittlething.com",
+    "affiliateUrl": null,
+    "women": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": "Tall 00–14",
+      "bottoms": null,
+      "womensSizes": "Tall 00–14",
+      "namedLengths": [],
+      "note": null,
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Puma",
+    "domain": "puma.com",
+    "directory": "men",
+    "url": "https://www.puma.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": "Tall L–3XL",
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Limited overall selection",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Ralph Lauren",
+    "domain": "ralphlauren.com",
+    "directory": "men",
+    "url": "https://www.ralphlauren.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": "36–44″ (shorts)",
+      "tops": "Tall M–4XL",
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Bottoms are shorts only; Big sizes also available",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "REI",
+    "domain": "rei.com",
+    "directory": "both",
+    "url": "https://www.rei.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": 36,
+      "inseams": [],
+      "waist": "28–50″",
+      "tops": "Tall S–5XL",
+      "bottoms": "Tall S–3XL",
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": null,
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    },
+    "women": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": "M–3XL",
+      "bottoms": "XL–3XL",
+      "womensSizes": "0–20 W",
+      "namedLengths": [],
+      "note": "Very limited options for tops",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Simply Tall",
+    "domain": "simplytall.com",
+    "directory": "women",
+    "url": "https://www.simplytall.com",
+    "affiliateUrl": null,
+    "women": {
+      "classification": "Tall-Only",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": null,
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Founded by a 6'1\" woman. Focus on quality and service.",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Stature",
+    "domain": "staturestyle.com",
+    "directory": "women",
+    "url": "https://www.staturestyle.com",
+    "affiliateUrl": null,
+    "women": {
+      "classification": "Tall-Only",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": null,
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Business wear for tall women. Founded by a 6'2\" woman.",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "TA3",
+    "domain": "ta3swim.com",
+    "directory": "women",
+    "url": "https://www.ta3swim.com",
+    "affiliateUrl": null,
+    "women": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": "Long/Extra Long XXS–4XL",
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Mostly swimsuits",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Tall Moi",
+    "domain": "tallmoi.com",
+    "directory": "women",
+    "url": "https://www.tallmoi.com",
+    "affiliateUrl": null,
+    "women": {
+      "classification": "Tall-Only",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": null,
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Exclusive tall womenswear brand. Elegant, empowering pieces.",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Tall Size",
+    "domain": "tallsize.com",
+    "directory": "women",
+    "url": "https://www.tallsize.com",
+    "affiliateUrl": null,
+    "women": {
+      "classification": "Tall-Only",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": 32,
+      "inseamMax": 40,
+      "inseams": [],
+      "waist": null,
+      "tops": null,
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Marketplace of 35+ brands for women 5'8\"+; shoes up to US 15. Ships to US and Canada.",
+      "collectionUrl": null,
+      "verification": {
+        "status": "verified",
+        "sourceUrl": "https://www.tallsize.com/pages/news",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "name": "Tallora Denim",
+    "domain": "talloradenim.com",
+    "directory": "women",
+    "url": "https://talloradenim.com",
+    "affiliateUrl": null,
+    "women": {
+      "classification": "Tall-Only",
+      "categories": [
+        "bottoms"
+      ],
+      "inseamMin": 34,
+      "inseamMax": 38,
+      "inseams": [],
+      "waist": null,
+      "tops": null,
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Small denim-focused brand for tall women; limited public information, so verify sizing, stock, and return terms before ordering.",
+      "collectionUrl": null,
+      "verification": {
+        "status": "needs review",
+        "sourceUrl": "https://talloradenim.com/pages/about",
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "TallSlim Tees",
+    "domain": "tallslimtees.com",
+    "directory": "men",
+    "url": "https://tallslimtees.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall-Only",
+      "categories": [
+        "tops"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": "S–L, sized by height (6'0\"–6'6\")",
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Tees built for tall, slim men; use the height and weight size calculator",
+      "collectionUrl": null,
+      "verification": {
+        "status": "needs review",
+        "sourceUrl": "https://tallslimtees.com/pages/size-guide",
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Target",
+    "domain": "target.com",
+    "directory": "men",
+    "url": "https://www.target.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": "Up to 50″",
+      "tops": "Tall MT–5XLT",
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Tall sizes are in the Goodfellow & Co and Original Use house brands",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Taylor Tall",
+    "domain": "taylortall.com",
+    "directory": "women",
+    "url": "https://www.taylortall.com",
+    "affiliateUrl": null,
+    "women": {
+      "classification": "Tall-Only",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": null,
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Timeless basics customized for a true tall fit.",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "The Sixes",
+    "domain": "thesixes.com",
+    "directory": "women",
+    "url": "https://www.thesixes.com",
+    "affiliateUrl": null,
+    "women": {
+      "classification": "Tall-Only",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": null,
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "For women 5'7\" and up. Fashion freedom for tall women.",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Todd Shelton",
+    "domain": "toddshelton.com",
+    "directory": "men",
+    "url": "https://toddshelton.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall Section",
+      "categories": [
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": 38,
+      "inseams": [],
+      "waist": null,
+      "tops": null,
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Premium jeans ($320) in 1\" inseam steps; longer than 38\" on request",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Tommy Bahama",
+    "domain": "tommybahama.com",
+    "directory": "men",
+    "url": "https://www.tommybahama.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": "Tall 36–46″",
+      "tops": "Big & Tall M–2XL + 2XLB",
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "More options available for big builds as well",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Torrid",
+    "domain": "torrid.com",
+    "directory": "women",
+    "url": "https://www.torrid.com",
+    "affiliateUrl": null,
+    "women": {
+      "classification": "Tall Section",
+      "categories": [
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": null,
+      "bottoms": null,
+      "womensSizes": "10–30",
+      "namedLengths": [
+        "Tall",
+        "Extra Tall"
+      ],
+      "note": "Plus-size retailer; pick the Tall or Extra Tall inseam on jeans and pants",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "True Classic",
+    "domain": "trueclassictees.com",
+    "directory": "men",
+    "url": "https://www.trueclassictees.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": 34,
+      "inseams": [],
+      "waist": "30–42″",
+      "tops": "Tall S–4XL",
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": null,
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "TTYA London",
+    "domain": "ttyalondon.com",
+    "directory": "women",
+    "url": "https://www.ttyalondon.com",
+    "affiliateUrl": null,
+    "women": {
+      "classification": "Tall-Only",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": null,
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "London-based, cut specifically for women 5'9\" and taller.",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Under Armour",
+    "domain": "underarmour.com",
+    "directory": "men",
+    "url": "https://www.underarmour.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": "Big & Tall LT–4XLT",
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Big & Tall tops are 2\" longer than regular",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "UNTUCKit",
+    "domain": "untuckit.com",
+    "directory": "men",
+    "url": "https://www.untuckit.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": "Tall Regular M–3XL, Tall Slim M–2XL",
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Tall shirts are 2\" longer in sleeve and body; pants stop at a 34\" inseam",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Wrangler",
+    "domain": "wrangler.com",
+    "directory": "men",
+    "url": "https://www.wrangler.com",
+    "affiliateUrl": null,
+    "men": {
+      "classification": "Tall Section",
+      "categories": [
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": 38,
+      "inseams": [],
+      "waist": "28–58″",
+      "tops": null,
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Inseam and waist range varies by style",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "YEMZI",
+    "domain": "yemzi.com",
+    "directory": "women",
+    "url": "https://yemzi.com/",
+    "affiliateUrl": null,
+    "women": {
+      "classification": "Tall-Only",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": 34,
+      "inseamMax": 40,
+      "inseams": [],
+      "waist": null,
+      "tops": "S-2XL",
+      "bottoms": null,
+      "womensSizes": "0–20",
+      "namedLengths": [],
+      "note": "Premium-quality, ethically made clothing designed for tall women (5'8\"+), with sustainable materials, bold prints, and international shipping.",
+      "collectionUrl": null,
+      "verification": {
+        "status": "needs review",
+        "sourceUrl": "https://yemzi.com/en-us/pages/faq",
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Yours Clothing",
+    "domain": "yoursclothing.com",
+    "directory": "women",
+    "url": "https://www.yoursclothing.com",
+    "affiliateUrl": null,
+    "women": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": "14–40",
+      "bottoms": null,
+      "womensSizes": "14–40",
+      "namedLengths": [],
+      "note": "UK plus-size retailer with tall options across clothing, footwear, and accessories.",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  },
+  {
+    "name": "Zalando",
+    "domain": "zalando.co.uk",
+    "directory": "women",
+    "url": "https://www.zalando.co.uk",
+    "affiliateUrl": null,
+    "women": {
+      "classification": "Tall Section",
+      "categories": [
+        "tops",
+        "bottoms"
+      ],
+      "inseamMin": null,
+      "inseamMax": null,
+      "inseams": [],
+      "waist": null,
+      "tops": null,
+      "bottoms": null,
+      "womensSizes": null,
+      "namedLengths": [],
+      "note": "Major European retailer with dedicated tall women's collection.",
+      "collectionUrl": null,
+      "verification": {
+        "status": "unverified",
+        "sourceUrl": null,
+        "lastVerified": null
+      }
+    }
+  }
+]

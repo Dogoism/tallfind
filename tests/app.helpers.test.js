@@ -5,12 +5,14 @@ const app = appNs.default || appNs;
 const {
     escapeHtml,
     safeUrl,
-    _skip,
     normalizeTab,
     nameSort,
     sortFlatInseamMen,
     matchesSearch,
     generateDesc,
+    formatInseam,
+    sizingRows,
+    storeView,
 } = app;
 
 describe('escapeHtml', () => {
@@ -46,19 +48,6 @@ describe('safeUrl', () => {
     });
 });
 
-describe('_skip', () => {
-    it('treats sentinel and falsy values as skippable', () => {
-        for (const v of ['', null, undefined, 'N/A', 'None', 'Varies', 'Shorts only', 'Not listed', 'Not specified']) {
-            expect(_skip(v)).toBeTruthy();
-        }
-    });
-
-    it('treats real values as non-skippable', () => {
-        expect(_skip('40"')).toBeFalsy();
-        expect(_skip('Tall - M-3XL')).toBeFalsy();
-    });
-});
-
 describe('normalizeTab', () => {
     it('passes through known tabs', () => {
         expect(normalizeTab('men')).toBe('men');
@@ -83,76 +72,143 @@ describe('nameSort', () => {
 });
 
 describe('sortFlatInseamMen', () => {
-    it('sorts by inseam descending with null last', () => {
+    it('sorts by longest inseam descending with null last', () => {
         const input = [
-            { name: 'A', inseam: 34 },
-            { name: 'B', inseam: 40 },
-            { name: 'C', inseam: null },
+            { name: 'A', inseamMax: 34 },
+            { name: 'B', inseamMax: 40 },
+            { name: 'C', inseamMax: null },
         ];
         expect(sortFlatInseamMen(input).map(s => s.name)).toEqual(['B', 'A', 'C']);
     });
 
     it('breaks inseam ties by name', () => {
         const input = [
-            { name: 'Zed', inseam: 40 },
-            { name: 'Abe', inseam: 40 },
+            { name: 'Zed', inseamMax: 40 },
+            { name: 'Abe', inseamMax: 40 },
         ];
         expect(sortFlatInseamMen(input).map(s => s.name)).toEqual(['Abe', 'Zed']);
     });
 });
 
-describe('matchesSearch', () => {
-    const man = {
-        name: 'Amalli Talli',
-        domain: 'amalli.com',
-        notes: '',
-        topSizes: 'Tall',
-        tallSpecific: true,
-        hasTops: true,
-        hasBottoms: true,
-        inseamD: '40"',
-        waist: '30"',
-    };
+const record = {
+    name: 'Test Tall Co',
+    domain: 'testtall.com',
+    directory: 'both',
+    url: 'https://www.testtall.com',
+    affiliateUrl: null,
+    men: {
+        classification: 'Tall-Only', categories: ['tops', 'bottoms'],
+        inseamMin: null, inseamMax: 40, inseams: [],
+        waist: '30–40″', tops: 'Tall M–3XL', bottoms: null, womensSizes: null,
+        namedLengths: [], note: null, collectionUrl: null,
+        url: 'https://www.testtall.com/men',
+        verification: { status: 'unverified', sourceUrl: null, lastVerified: null },
+    },
+    women: {
+        classification: 'Runs Long', categories: ['bottoms'],
+        inseamMin: null, inseamMax: null, inseams: [],
+        waist: null, tops: null, bottoms: null, womensSizes: '0–20',
+        namedLengths: ['Long', 'X-Long'], note: 'Bottoms only', collectionUrl: null,
+        verification: { status: 'unverified', sourceUrl: null, lastVerified: null },
+    },
+};
 
-    it('matches everything for an empty query', () => {
-        expect(matchesSearch(man, '', true)).toBe(true);
+describe('storeView', () => {
+    it('flattens the directory section onto the shared record', () => {
+        const man = storeView(record, 'men');
+        expect(man.name).toBe('Test Tall Co');
+        expect(man.dir).toBe('men');
+        expect(man.inBoth).toBe(true);
+        expect(man.tallSpecific).toBe(true);
+        expect(man.hasTops).toBe(true);
+        expect(man.inseamMax).toBe(40);
     });
 
-    it('matches across name and men-specific fields', () => {
-        expect(matchesSearch(man, 'amalli', true)).toBe(true);
-        expect(matchesSearch(man, '40', true)).toBe(true);
-        expect(matchesSearch(man, 'zzz', true)).toBe(false);
+    it('keeps each directory\'s own classification, categories and note', () => {
+        const woman = storeView(record, 'women');
+        expect(woman.classification).toBe('Runs Long');
+        expect(woman.tallSpecific).toBe(false);
+        expect(woman.hasTops).toBe(false);
+        expect(woman.note).toBe('Bottoms only');
+    });
+
+    it('uses a directory link when one is set, otherwise the shared one', () => {
+        expect(storeView(record, 'men').url).toBe('https://www.testtall.com/men');
+        expect(storeView(record, 'women').url).toBe('https://www.testtall.com');
+    });
+});
+
+describe('formatInseam', () => {
+    it('shows a single longest inseam as an upper limit', () => {
+        expect(formatInseam({ inseamMin: null, inseamMax: 40, inseams: [] })).toBe('Up to 40″');
+    });
+
+    it('shows a range when both ends are on file', () => {
+        expect(formatInseam({ inseamMin: 34, inseamMax: 42, inseams: [] })).toBe('34–42″');
+    });
+
+    it('lists specific inseams when they are known', () => {
+        expect(formatInseam({ inseamMin: 34, inseamMax: 38, inseams: [34, 36, 38] })).toBe('34, 36, 38″');
+    });
+
+    it('is empty when no inseam is on file', () => {
+        expect(formatInseam({ inseamMin: null, inseamMax: null, inseams: [] })).toBe('');
+    });
+});
+
+describe('sizingRows', () => {
+    it('returns only the rows a store has, in display order', () => {
+        expect(sizingRows(storeView(record, 'men'))).toEqual([
+            { label: 'Inseam', value: 'Up to 40″' },
+            { label: 'Waist', value: '30–40″' },
+            { label: 'Tops', value: 'Tall M–3XL' },
+        ]);
+    });
+
+    it('shows named lengths instead of an inch inseam', () => {
+        expect(sizingRows(storeView(record, 'women'))).toEqual([
+            { label: 'Lengths', value: 'Long, X-Long' },
+            { label: "Women's sizes", value: '0–20' },
+        ]);
+    });
+});
+
+describe('matchesSearch', () => {
+    const man = storeView(record, 'men');
+
+    it('matches everything for an empty query', () => {
+        expect(matchesSearch(man, '')).toBe(true);
+    });
+
+    it('matches across name and sizing fields', () => {
+        expect(matchesSearch(man, 'test')).toBe(true);
+        expect(matchesSearch(man, '40')).toBe(true);
+        expect(matchesSearch(man, 'zzz')).toBe(false);
     });
 
     it('requires every term to match (AND semantics)', () => {
-        expect(matchesSearch(man, 'amalli tall', true)).toBe(true);
-        expect(matchesSearch(man, 'amalli mainstream', true)).toBe(false);
+        expect(matchesSearch(man, 'test tall')).toBe(true);
+        expect(matchesSearch(man, 'test mainstream')).toBe(false);
     });
 
-    it('searches women bottomSizes when not in men mode', () => {
-        const woman = { name: 'X', domain: 'x.com', topSizes: '', bottomSizes: 'Long 16', tallSpecific: false, hasTops: false, hasBottoms: true };
-        expect(matchesSearch(woman, 'long', false)).toBe(true);
+    it('searches named lengths and women\'s sizes', () => {
+        const woman = storeView(record, 'women');
+        expect(matchesSearch(woman, 'x-long')).toBe(true);
+        expect(matchesSearch(woman, 'runs long')).toBe(true);
     });
 });
 
 describe('generateDesc', () => {
-    it('uses notes verbatim when present', () => {
-        expect(generateDesc({ notes: 'Custom blurb' }, true)).toBe('Custom blurb');
+    it('uses the note verbatim when present', () => {
+        expect(generateDesc({ note: 'Custom blurb' })).toBe('Custom blurb');
     });
 
-    it('lists recorded sizes for men', () => {
-        const s = { hasTops: true, hasBottoms: true, topSizes: 'Tall M-2XL', waist: '28"-40"' };
-        expect(generateDesc(s, true)).toBe('Tops: Tall M-2XL · Waist or size: 28"-40"');
+    it('lists recorded sizes when there is no note', () => {
+        expect(generateDesc(storeView(record, 'men'))).toBe('Waist: 30–40″ · Tops: Tall M–3XL');
     });
 
-    it('lists recorded sizes for women', () => {
-        const s = { hasTops: true, hasBottoms: true, topSizes: 'XS-2XL', bottomSizes: '2-20' };
-        expect(generateDesc(s, false)).toBe('Tops: XS-2XL · Bottoms: 2-20');
-    });
-
-    it('omits unknown sizes', () => {
-        const s = { hasTops: true, hasBottoms: true, topSizes: 'Tall M-2XL', bottomSizes: 'Varies' };
-        expect(generateDesc(s, false)).toBe('Tops: Tall M-2XL');
-        expect(generateDesc({ ...s, topSizes: 'Varies' }, false)).toBe('Check the store for current sizes.');
+    it('falls back when nothing is on file', () => {
+        const s = { note: null, inseamMax: null, inseams: [], namedLengths: [] };
+        expect(generateDesc(s)).toBe('Check the store for current sizes.');
     });
 });

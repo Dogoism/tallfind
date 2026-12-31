@@ -221,7 +221,7 @@ def run(args):
                 page.set_viewport_size({'width': 320, 'height': 256})
             check_form(page, scan, 'submit', '#storeName', '#storeUrl', 'https://example.com/')
             check_form(page, scan, 'feedback', '#feedbackMessage', '#feedbackEmail', 'test@example.com')
-            page.route('**/data/men.json', lambda route: route.fulfill(status=503), times=1)
+            page.route('**/data/stores.json', lambda route: route.fulfill(status=503), times=1)
             page.goto(ORIGIN)
             retry = page.get_by_role('button', name='Try again')
             expect(retry).to_be_visible()
