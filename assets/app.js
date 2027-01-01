@@ -1,5 +1,5 @@
 // Month the store data last changed. Update with data/stores.json.
-const DATA_UPDATED = 'December 2026';
+const DATA_UPDATED = 'January 2027';
 
 // data/stores.json holds one record per retailer. A retailer listed in both
 // directories keeps separate sizing, note and classification under "men" and "women".
