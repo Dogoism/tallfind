@@ -123,6 +123,16 @@ def test_unknown_classification_is_rejected():
     assert any("unknown classification" in e for e in men(classification="Tall-ish"))
 
 
+def test_every_classification_in_use_is_accepted():
+    for name in ("Tall-Only", "Tall Section", "Big & Tall", "Runs Long", "Made to Measure"):
+        assert men(classification=name) == [], name
+
+
+def test_big_and_tall_must_be_spelled_exactly():
+    for name in ("Big and Tall", "Big & tall", "Big&Tall"):
+        assert any("unknown classification" in e for e in men(classification=name)), name
+
+
 def test_no_tops_and_no_bottoms_is_rejected():
     errors = men(categories=[], inseamMax=None, waist=None, tops=None)
     assert any("must offer tops, bottoms, or both" in e for e in errors)

@@ -379,6 +379,7 @@
         }
         .badge-class { border-color: var(--border-strong); background: var(--surface); }
         .badge-tall-only { background: var(--sage); border-color: var(--bronze); font-weight: 600; }
+        .badge-big-tall { background: var(--beige); font-weight: 600; }
         .sizing { display: grid; gap: 4px; margin-bottom: 14px; font-size: 14px; line-height: 1.45; }
         .sizing-row { display: grid; grid-template-columns: 108px minmax(0, 1fr); column-gap: 10px; }
         .sizing dt { color: var(--muted); }

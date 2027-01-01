@@ -15,7 +15,8 @@ DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 STORES_FILE = DATA_DIR / "stores.json"
 
 DIRECTORIES = ("men", "women")
-CLASSIFICATIONS = {"Tall-Only", "Tall Section", "Runs Long", "Made to Measure"}
+# "Big & Tall": ranges designed for larger and taller bodies, not exclusively tall.
+CLASSIFICATIONS = {"Tall-Only", "Tall Section", "Big & Tall", "Runs Long", "Made to Measure"}
 CATEGORIES = {"tops", "bottoms"}
 VERIFICATION_STATUSES = {"verified", "unverified", "needs review"}
 

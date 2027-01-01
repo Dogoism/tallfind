@@ -484,7 +484,7 @@
     "url": "https://www.asket.com",
     "affiliateUrl": null,
     "men": {
-      "classification": "Tall Section",
+      "classification": "Runs Long",
       "categories": [
         "tops",
         "bottoms"
@@ -774,7 +774,7 @@
     "url": "https://www.columbia.com",
     "affiliateUrl": null,
     "men": {
-      "classification": "Tall Section",
+      "classification": "Big & Tall",
       "categories": [
         "tops",
         "bottoms"
@@ -803,7 +803,7 @@
     "url": "https://www.cutterbuck.com",
     "affiliateUrl": null,
     "men": {
-      "classification": "Tall Section",
+      "classification": "Big & Tall",
       "categories": [
         "tops",
         "bottoms"
@@ -915,11 +915,11 @@
   {
     "name": "Dri Duck",
     "domain": "driduck.com",
-    "directory": "both",
+    "directory": "men",
     "url": "https://www.driduck.com",
     "affiliateUrl": null,
     "men": {
-      "classification": "Tall Section",
+      "classification": "Runs Long",
       "categories": [
         "tops"
       ],
@@ -938,27 +938,6 @@
         "sourceUrl": null,
         "lastVerified": null
       }
-    },
-    "women": {
-      "classification": "Tall Section",
-      "categories": [
-        "tops"
-      ],
-      "inseamMin": null,
-      "inseamMax": null,
-      "inseams": [],
-      "waist": null,
-      "tops": "Tall XL–2XL",
-      "bottoms": null,
-      "womensSizes": null,
-      "namedLengths": [],
-      "note": "Tees/fleeces don't have tall sizes",
-      "collectionUrl": null,
-      "verification": {
-        "status": "unverified",
-        "sourceUrl": null,
-        "lastVerified": null
-      }
     }
   },
   {
@@ -968,7 +947,7 @@
     "url": "https://www.duluthtrading.com",
     "affiliateUrl": null,
     "men": {
-      "classification": "Tall Section",
+      "classification": "Big & Tall",
       "categories": [
         "tops",
         "bottoms"
@@ -997,7 +976,7 @@
     "url": "https://www.dxl.com",
     "affiliateUrl": null,
     "men": {
-      "classification": "Tall Section",
+      "classification": "Big & Tall",
       "categories": [
         "tops",
         "bottoms"
@@ -1084,7 +1063,7 @@
     "url": "https://www.express.com",
     "affiliateUrl": null,
     "men": {
-      "classification": "Tall Section",
+      "classification": "Runs Long",
       "categories": [
         "tops",
         "bottoms"
@@ -1141,7 +1120,7 @@
     "url": "https://www.filson.com",
     "affiliateUrl": null,
     "men": {
-      "classification": "Tall Section",
+      "classification": "Runs Long",
       "categories": [
         "tops",
         "bottoms"
@@ -1392,7 +1371,7 @@
     "url": "https://www.huckberry.com",
     "affiliateUrl": null,
     "men": {
-      "classification": "Tall Section",
+      "classification": "Runs Long",
       "categories": [
         "bottoms"
       ],
@@ -1416,31 +1395,9 @@
   {
     "name": "J. Crew",
     "domain": "jcrew.com",
-    "directory": "both",
+    "directory": "women",
     "url": "https://www.jcrew.com",
     "affiliateUrl": null,
-    "men": {
-      "classification": "Tall Section",
-      "categories": [
-        "tops",
-        "bottoms"
-      ],
-      "inseamMin": null,
-      "inseamMax": 36,
-      "inseams": [],
-      "waist": "34″ (limited waist options)",
-      "tops": "Tall M–2XL",
-      "bottoms": null,
-      "womensSizes": null,
-      "namedLengths": [],
-      "note": "Good formal wear selection; limited waist sizes at 36\" inseam",
-      "collectionUrl": null,
-      "verification": {
-        "status": "unverified",
-        "sourceUrl": null,
-        "lastVerified": null
-      }
-    },
     "women": {
       "classification": "Tall Section",
       "categories": [
@@ -1500,7 +1457,7 @@
     "url": "https://www.jcpenney.com",
     "affiliateUrl": null,
     "men": {
-      "classification": "Tall Section",
+      "classification": "Big & Tall",
       "categories": [
         "tops",
         "bottoms"
@@ -1551,7 +1508,7 @@
     "url": "https://www.johnnie-o.com",
     "affiliateUrl": null,
     "men": {
-      "classification": "Tall Section",
+      "classification": "Big & Tall",
       "categories": [
         "tops",
         "bottoms"
@@ -1608,7 +1565,7 @@
     "url": "https://www.kingsize.com/",
     "affiliateUrl": null,
     "men": {
-      "classification": "Tall Section",
+      "classification": "Big & Tall",
       "categories": [
         "tops",
         "bottoms"
@@ -1637,7 +1594,7 @@
     "url": "https://www.kohls.com",
     "affiliateUrl": null,
     "men": {
-      "classification": "Tall Section",
+      "classification": "Big & Tall",
       "categories": [
         "tops",
         "bottoms"
@@ -1775,7 +1732,7 @@
     "url": "https://www.levi.com",
     "affiliateUrl": null,
     "men": {
-      "classification": "Tall Section",
+      "classification": "Big & Tall",
       "categories": [
         "tops",
         "bottoms"
@@ -2018,11 +1975,11 @@
   {
     "name": "Marine Layer",
     "domain": "marinelayer.com",
-    "directory": "both",
+    "directory": "men",
     "url": "https://www.marinelayer.com",
     "affiliateUrl": null,
     "men": {
-      "classification": "Tall Section",
+      "classification": "Runs Long",
       "categories": [
         "tops",
         "bottoms"
@@ -2036,27 +1993,6 @@
       "womensSizes": null,
       "namedLengths": [],
       "note": "Shirts cut one length size up; small selection of tall pants",
-      "collectionUrl": null,
-      "verification": {
-        "status": "unverified",
-        "sourceUrl": null,
-        "lastVerified": null
-      }
-    },
-    "women": {
-      "classification": "Tall Section",
-      "categories": [
-        "tops"
-      ],
-      "inseamMin": null,
-      "inseamMax": null,
-      "inseams": [],
-      "waist": null,
-      "tops": "\"Marge\" or \"Larger\"",
-      "bottoms": null,
-      "womensSizes": null,
-      "namedLengths": [],
-      "note": "Tees/tanks only. Marge = M with L length; Larger = L with XL length",
       "collectionUrl": null,
       "verification": {
         "status": "unverified",
@@ -2181,35 +2117,6 @@
     }
   },
   {
-    "name": "New York & Company",
-    "domain": "nyandcompany.com",
-    "directory": "women",
-    "url": "https://www.nyandcompany.com",
-    "affiliateUrl": null,
-    "women": {
-      "classification": "Tall Section",
-      "categories": [
-        "tops",
-        "bottoms"
-      ],
-      "inseamMin": null,
-      "inseamMax": null,
-      "inseams": [],
-      "waist": null,
-      "tops": "2–18",
-      "bottoms": "XS–2XL",
-      "womensSizes": "0–20",
-      "namedLengths": [],
-      "note": "Tops are mostly blazers",
-      "collectionUrl": null,
-      "verification": {
-        "status": "unverified",
-        "sourceUrl": null,
-        "lastVerified": null
-      }
-    }
-  },
-  {
     "name": "Next",
     "domain": "next.co.uk",
     "directory": "women",
@@ -2245,7 +2152,7 @@
     "url": "https://www.nike.com",
     "affiliateUrl": null,
     "men": {
-      "classification": "Tall Section",
+      "classification": "Big & Tall",
       "categories": [
         "tops",
         "bottoms"
@@ -2440,7 +2347,7 @@
     "url": "https://www.ralphlauren.com",
     "affiliateUrl": null,
     "men": {
-      "classification": "Tall Section",
+      "classification": "Big & Tall",
       "categories": [
         "tops"
       ],
@@ -2482,7 +2389,7 @@
       "womensSizes": null,
       "namedLengths": [],
       "note": null,
-      "collectionUrl": null,
+      "collectionUrl": "https://www.rei.com/s/mens-tall-size-clothing",
       "verification": {
         "status": "unverified",
         "sourceUrl": null,
@@ -2719,7 +2626,7 @@
     "url": "https://www.target.com",
     "affiliateUrl": null,
     "men": {
-      "classification": "Tall Section",
+      "classification": "Big & Tall",
       "categories": [
         "tops",
         "bottoms"
@@ -2819,7 +2726,7 @@
       "womensSizes": null,
       "namedLengths": [],
       "note": "Premium jeans ($320) in 1\" inseam steps; longer than 38\" on request",
-      "collectionUrl": null,
+      "collectionUrl": "https://toddshelton.com/jeans/tall-men",
       "verification": {
         "status": "unverified",
         "sourceUrl": null,
@@ -2834,7 +2741,7 @@
     "url": "https://www.tommybahama.com",
     "affiliateUrl": null,
     "men": {
-      "classification": "Tall Section",
+      "classification": "Big & Tall",
       "categories": [
         "tops",
         "bottoms"
@@ -2952,7 +2859,7 @@
     "url": "https://www.underarmour.com",
     "affiliateUrl": null,
     "men": {
-      "classification": "Tall Section",
+      "classification": "Big & Tall",
       "categories": [
         "tops",
         "bottoms"
@@ -3009,7 +2916,7 @@
     "url": "https://www.wrangler.com",
     "affiliateUrl": null,
     "men": {
-      "classification": "Tall Section",
+      "classification": "Big & Tall",
       "categories": [
         "bottoms"
       ],
