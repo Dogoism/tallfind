@@ -249,7 +249,7 @@ Observed, not configured evidence: the live `assets/styles.css` showed a `Last-M
 
 ### Existing affiliate links
 
-None. `data/affiliates.json` is `{}`. `assets/affiliate.js` can append tracking parameters per store, keyed by a slug derived from the store name, but no store has an entry. Every outbound store link currently carries `rel="noopener noreferrer sponsored"`, whether or not it is an affiliate link.
+None. `data/affiliates.json` is `{}`. `assets/affiliate.js` can append tracking parameters per store, keyed by a slug derived from the store name, but no store has an entry. Outbound store links carry `rel="noopener noreferrer"`. `sponsored` is added only when a link really is an affiliate link: the affiliate config changed its URL, or it goes to a store's own `affiliateUrl`. With no config entries and no `affiliateUrl` values, no link is marked `sponsored` today. (Updated January 2027. Before that, every outbound store link carried `sponsored` whether or not it was an affiliate link.)
 
 ### Where the prompt does not match the repository
 
