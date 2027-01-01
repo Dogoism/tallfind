@@ -29,6 +29,7 @@ function storeView(rec, dir) {
         affiliateUrl: rec.affiliateUrl || null,
         classification: d.classification,
         tallSpecific: d.classification === 'Tall-Only',
+        bigTall: d.classification === BIG_TALL,
         hasTops: categories.includes('tops'),
         hasBottoms: categories.includes('bottoms'),
         inseamMin: d.inseamMin ?? null,
@@ -65,14 +66,19 @@ function sortStoreArrays() {
     womenStores.sort(_cmp);
 }
 
+// Ranges designed for larger and taller bodies, not exclusively tall. Never the same as Tall-Only.
+const BIG_TALL = 'Big & Tall';
+
 // ── STATE ────────────────────────────────────────────────────────────────────
 let tab = 'home';
 let minInseam = 0;
 let listSort = 'tall';
-const AF = { favorites: false, tallSpecific: false, runsLong: false, madeToMeasure: false, hasTops: false, hasBottoms: false };
+const AF = { favorites: false, tallSpecific: false, bigTall: false, runsLong: false, madeToMeasure: false, hideBigTall: false, hasTops: false, hasBottoms: false };
 // Classification filters widen each other (Tall-Only or Runs Long); every other filter narrows.
-const CLASS_FILTERS = { tallSpecific: 'Tall-Only', runsLong: 'Runs Long', madeToMeasure: 'Made to Measure' };
-const FILTER_LABELS = { favorites: 'Saved', tallSpecific: 'Tall-Only', runsLong: 'Runs Long', madeToMeasure: 'Made to Measure', hasTops: 'Tops', hasBottoms: 'Bottoms' };
+const CLASS_FILTERS = { tallSpecific: 'Tall-Only', bigTall: BIG_TALL, runsLong: 'Runs Long', madeToMeasure: 'Made to Measure' };
+const FILTER_LABELS = { favorites: 'Saved', tallSpecific: 'Tall-Only', bigTall: 'Big & Tall', runsLong: 'Runs Long', madeToMeasure: 'Made to Measure', hideBigTall: 'Hide Big & Tall', hasTops: 'Tops', hasBottoms: 'Bottoms' };
+// "Big & Tall" and "Hide Big & Tall" contradict each other, so only one can be on.
+const BIG_TALL_OPPOSITE = { bigTall: 'hideBigTall', hideBigTall: 'bigTall' };
 // With an inseam filter on, also show stores that name their lengths (Long, X-Long) instead of giving inches.
 let includeNamed = false;
 // Set by a link from the homepage search: show exactly this retailer, by name.
@@ -114,7 +120,7 @@ function buildQueryString() {
     if (q) p.set('q', q);
     p.set('sort', listSort);
     p.set('ins', String(minInseam));
-    const ftParts = ['tallSpecific', 'runsLong', 'madeToMeasure', 'hasTops', 'hasBottoms', 'favorites'].filter(k => AF[k]);
+    const ftParts = ['tallSpecific', 'bigTall', 'runsLong', 'madeToMeasure', 'hideBigTall', 'hasTops', 'hasBottoms', 'favorites'].filter(k => AF[k]);
     if (ftParts.length) p.set('ft', ftParts.join(','));
     if (includeNamed && minInseam > 0) p.set('named', '1');
     if (onlyStore) p.set('store', onlyStore);
@@ -147,6 +153,8 @@ function applyURLStateToUI(st) {
     includeNamed = st.named && st.ins > 0;
     onlyStore = st.store;
     Object.keys(AF).forEach(k => { AF[k] = st.ft.includes(k); });
+    // A link asking to both show only and hide Big & Tall: showing wins.
+    if (AF.bigTall) AF.hideBigTall = false;
     const sel = document.getElementById('sortSelect');
     if (sel) {
         syncSortSelectOptions();
@@ -310,7 +318,8 @@ function matchesSearch(s, q) {
     if (!q) return true;
     const fields = [
         s.name, s.domain, s.note || '', s.classification || '',
-        s.tallSpecific ? 'tall-specific tall specific dedicated tall-only' : 'mainstream',
+        s.tallSpecific ? 'tall-specific tall specific dedicated tall-only'
+            : s.bigTall ? 'big and tall big-and-tall big tall' : 'mainstream',
         s.hasTops ? 'tops shirts' : '',
         s.hasBottoms ? 'bottoms pants jeans' : ''
     ].concat(sizingRows(s).map(r => r.label + ' ' + r.value));
@@ -363,6 +372,7 @@ function switchTab(t, opts) {
     Object.keys(CLASS_FILTERS).forEach(k => {
         document.getElementById('f-' + k).hidden = !list.some(s => s.classification === CLASS_FILTERS[k]);
     });
+    document.getElementById('f-hideBigTall').hidden = !list.some(s => s.bigTall);
     document.getElementById('favNotice').textContent = '';
 
     clearFilters(true, !!opts.preserveSearch);
@@ -736,6 +746,7 @@ if (_BROWSER) document.addEventListener('click', function (e) {
 function toggleFilter(key) {
     if (key === 'all') { clearFilters(); return; }
     AF[key] = !AF[key];
+    if (AF[key] && BIG_TALL_OPPOSITE[key]) AF[BIG_TALL_OPPOSITE[key]] = false;
     trackEvent('filter_used', { filter_key: key, tab });
     render();
     pushFilterURL();
@@ -788,6 +799,7 @@ function passesFilters(s, q, favs, skip) {
     if (skip !== 'favorites' && AF.favorites && !favs.includes(s.name)) return false;
     const classes = Object.keys(CLASS_FILTERS).filter(k => AF[k] && k !== skip).map(k => CLASS_FILTERS[k]);
     if (classes.length && !classes.includes(s.classification)) return false;
+    if (skip !== 'hideBigTall' && AF.hideBigTall && s.bigTall) return false;
     if (skip !== 'hasTops' && AF.hasTops && !s.hasTops) return false;
     if (skip !== 'hasBottoms' && AF.hasBottoms && !s.hasBottoms) return false;
     if (skip !== 'search' && !matchesSearch(s, q)) return false;
@@ -952,7 +964,7 @@ function render() {
 
         // Classification first, then what the store sells. Tall-Only keeps its star
         // so the badge reads without colour.
-        const badges = ['<li class="badge badge-class' + (s.tallSpecific ? ' badge-tall-only' : '') + '">'
+        const badges = ['<li class="badge badge-class' + (s.tallSpecific ? ' badge-tall-only' : s.bigTall ? ' badge-big-tall' : '') + '">'
             + (s.tallSpecific ? '★ ' : '') + escapeHtml(s.classification) + '</li>'];
         if (s.hasTops) badges.push('<li class="badge">Tops</li>');
         if (s.hasBottoms) badges.push('<li class="badge">Bottoms</li>');
@@ -1069,6 +1081,9 @@ if (_BROWSER) {
         buildDirectories,
         passesFilters,
         isNamedOnly,
+        BIG_TALL,
+        CLASS_FILTERS,
+        FILTER_LABELS,
         expandMeasurements,
         AF,
     };
