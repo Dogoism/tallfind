@@ -1574,35 +1574,6 @@
     }
   },
   {
-    "name": "Johnny Bigg",
-    "domain": "johnnybigg.com",
-    "directory": "men",
-    "url": "https://www.johnnybigg.com",
-    "affiliateUrl": null,
-    "men": {
-      "classification": "Tall Section",
-      "categories": [
-        "tops",
-        "bottoms"
-      ],
-      "inseamMin": null,
-      "inseamMax": 36,
-      "inseams": [],
-      "waist": "36–48",
-      "tops": "Tall L–4XL",
-      "bottoms": null,
-      "womensSizes": null,
-      "namedLengths": [],
-      "note": "Primarily for Big AND Tall - fewer options for slimmer builds",
-      "collectionUrl": null,
-      "verification": {
-        "status": "unverified",
-        "sourceUrl": null,
-        "lastVerified": null
-      }
-    }
-  },
-  {
     "name": "Just Tall",
     "domain": "justtall.com",
     "directory": "men",
@@ -1632,9 +1603,9 @@
   },
   {
     "name": "Kingsize",
-    "domain": "kingsizedirect.com",
+    "domain": "kingsize.com",
     "directory": "men",
-    "url": "https://www.kingsizedirect.com",
+    "url": "https://www.kingsize.com/",
     "affiliateUrl": null,
     "men": {
       "classification": "Tall Section",
