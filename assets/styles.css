@@ -184,6 +184,11 @@
             content: ''; flex: 1; height: 1px; background: var(--border);
         }
 
+        .hp-browse-note {
+            max-width: 1280px; margin: 0 auto; padding: 0 48px 20px;
+            font-size: 14px; color: var(--muted); line-height: 1.6;
+        }
+
         /* Browse cards */
         .hp-browse-grid {
             max-width: 1280px; margin: 0 auto; padding: 0 48px 80px;
@@ -577,6 +582,7 @@
             .hp-hero-content { margin-top: max(128px, 34vw); }
             .hp-browse-grid { grid-template-columns: 1fr; padding: 0 16px 48px; }
             .hp-section-label { padding: 0 16px 16px; }
+            .hp-browse-note { padding: 0 16px 16px; }
             .hp-marquee { padding: 20px 0 48px; }
             .hp-marquee-track { animation-duration: 45s; }
             .hp-footer-grid { grid-template-columns: 1fr; gap: 28px; }
