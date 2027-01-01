@@ -14,8 +14,21 @@
 (function (global) {
     'use strict';
 
+    // The config lives at <site root>/data/affiliates.json. Resolve it from this
+    // script's own address (<site root>/assets/affiliate.js) so it is found from
+    // subpages such as /terms/ as well as from the homepage.
+    function configUrlFor(scriptSrc) {
+        if (!scriptSrc) return 'data/affiliates.json';
+        try {
+            return new URL('../data/affiliates.json', scriptSrc).toString();
+        } catch (e) {
+            return 'data/affiliates.json';
+        }
+    }
+
+    var script = global.document && global.document.currentScript;
     var config = {};
-    var ready = fetch('data/affiliates.json')
+    var ready = fetch(configUrlFor(script && script.src))
         .then(function (r) { return r.ok ? r.json() : {}; })
         .catch(function () { return {}; })
         .then(function (c) { config = c || {}; return config; });
@@ -54,6 +67,7 @@
     global.Tallfind.affiliates = {
         ready: ready,
         getConfig: function () { return config; },
+        configUrlFor: configUrlFor,
         slugFor: slugFor,
         affiliateUrl: function (store) {
             if (!store || !store.url) return null;
