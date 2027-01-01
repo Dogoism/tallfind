@@ -70,7 +70,7 @@
             +     '</div>'
             +   '</div>'
             +   '<div class="hp-footer-bottom">'
-            +     '<span>© ' + new Date().getFullYear() + ' Tallfind · Some outbound links may be affiliate links. <a href="' + pageUrl('how-we-review') + '#disclosure">How this works</a>.</span>'
+            +     '<span>© ' + new Date().getFullYear() + ' Tallfind · No active affiliate links as of December 2026. Brands can’t pay to be listed. <a href="' + pageUrl('how-we-review') + '#disclosure">Affiliate disclosure</a>.</span>'
             +   '</div>'
             + '</div>'
             + '</footer>';
@@ -156,7 +156,14 @@
         });
     }
 
+    // Parsing a URL can add a trailing slash; that alone is not an affiliate change.
+    function sameUrl(a, b) {
+        if (a === b) return true;
+        try { return new URL(a).toString() === new URL(b).toString(); } catch (e) { return false; }
+    }
+
     // ── Rewrite outbound <a> tags using affiliate config ────────────────────
+    // rel="sponsored" is added only to a link whose URL the config actually changed.
     function applyAffiliates() {
         if (!window.Tallfind || !window.Tallfind.affiliates) return;
         window.Tallfind.affiliates.ready.then(function () {
@@ -175,6 +182,7 @@
                 if (transformed) {
                     a.href = transformed;
                     a.dataset.affiliateNetwork = cfg[slug].network || 'none';
+                    if (!sameUrl(transformed, rawUrl)) a.relList.add('noopener', 'noreferrer', 'sponsored');
                 }
             }
         });

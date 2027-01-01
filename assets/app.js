@@ -262,6 +262,36 @@ function shopUrl(s) {
     return s.collectionUrl || s.url;
 }
 
+// Parsing a URL can add a trailing slash or re-encode it. Compare parsed forms so
+// that alone never counts as an affiliate change.
+function sameUrl(a, b) {
+    if (a === b) return true;
+    try { return new URL(a).toString() === new URL(b).toString(); } catch (e) { return false; }
+}
+
+// Everything a Shop link needs. `sponsored` is true only when the link really is an
+// affiliate link: the affiliate config changed the URL, or the link goes to the
+// store's own affiliateUrl. Plain outbound links carry no rel="sponsored".
+function shopLink(s, af) {
+    const dest = shopUrl(s);
+    const url = af ? af.affiliateUrl({ name: s.name, url: dest }) : dest;
+    const sponsored = !!url && (!sameUrl(url, dest) || (!!s.affiliateUrl && sameUrl(url, s.affiliateUrl)));
+    return {
+        url,
+        sponsored,
+        rel: 'noopener noreferrer' + (sponsored ? ' sponsored' : ''),
+        slug: af ? af.slugFor(s) : '',
+        network: af ? af.networkFor(s) : 'none',
+    };
+}
+
+// The men's and women's counts add up to more than the total when a store is in
+// both directories. Say so only while that is true of the data.
+function homeCountNote(total, men, women) {
+    if (men + women <= total) return '';
+    return total + ' stores in total. Some serve both men and women, so category counts add up to more.';
+}
+
 // Sizes are stored with a typographic inch mark (″) but people type a plain quote.
 // Treat every double-quote style as the same character so 40" finds 40″.
 function normalizeMarks(text) {
@@ -436,6 +466,7 @@ function renderHome() {
 // ── HOMEPAGE RENDER ──────────────────────────────────────────────────────────
 function renderHomepage() {
     const total = countStores();
+    const countNote = homeCountNote(total, menStores.length, womenStores.length);
     const maxIns = menStores.reduce(function(m, s) { return s.inseamMax && s.inseamMax > m ? s.inseamMax : m; }, 0);
 
     var af = (window.Tallfind && window.Tallfind.affiliates) || null;
@@ -449,14 +480,14 @@ function renderHomepage() {
     });
     brands = brands.slice(0, 16);
     var brandsHTML = brands.map(function(s) {
-        var url = af ? af.affiliateUrl({ name: s.name, url: shopUrl(s) }) : shopUrl(s);
-        var href = safeUrl(url);
+        var link = shopLink(s, af);
+        var href = safeUrl(link.url);
         var safeName = escapeHtml(s.name);
         if (href) {
-            return '<a class="hp-brand" href="' + href + '" target="_blank" rel="noopener noreferrer sponsored"'
+            return '<a class="hp-brand" href="' + href + '" target="_blank" rel="' + link.rel + '"'
                 + ' data-store-name="' + safeName + '"'
-                + ' data-store-slug="' + escapeHtml(af ? af.slugFor(s) : '') + '"'
-                + ' data-affiliate-network="' + escapeHtml(af ? af.networkFor(s) : 'none') + '"'
+                + ' data-store-slug="' + escapeHtml(link.slug || '') + '"'
+                + ' data-affiliate-network="' + escapeHtml(link.network) + '"'
                 + '>' + safeName + NEW_TAB + '</a>';
         }
         return '<span class="hp-brand">' + safeName + '</span>';
@@ -488,6 +519,7 @@ function renderHomepage() {
 
     // ── BROWSE CARDS ──
     + '<h2 class="hp-section-label">Browse by category</h2>'
+    + (countNote ? '<p class="hp-browse-note">' + countNote + '</p>' : '')
     + '<section class="hp-browse-grid">'
     +   browseCard('men', 'Men’s Tall', menStores.length + ' stores with inseams up to ' + maxIns + '″')
     +   browseCard('women', 'Women’s Tall', womenStores.length + ' stores with tall or longer sizing')
@@ -555,7 +587,7 @@ function renderHomepage() {
     +       '</div>'
     +     '</div>'
     +     '<div class="hp-footer-bottom">'
-    +       '<span>© ' + new Date().getFullYear() + ' Tallfind · Some outbound links may be affiliate links. <a href="/how-we-review/#disclosure">How this works</a>.</span>'
+    +       '<span>© ' + new Date().getFullYear() + ' Tallfind · No active affiliate links as of December 2026. Brands can’t pay to be listed. <a href="/how-we-review/#disclosure">Affiliate disclosure</a>.</span>'
     +     '</div>'
     +   '</div>';
 }
@@ -912,12 +944,11 @@ function render() {
     const af = (window.Tallfind && window.Tallfind.affiliates) || null;
     const titleTag = !useFlat && tallOnly.length && mainstream.length ? 'h3' : 'h2';
     const renderCard = (s) => {
-        const dest = shopUrl(s);
-        const finalUrl = af ? af.affiliateUrl({ name: s.name, url: dest }) : dest;
-        const safeHref = safeUrl(finalUrl);
+        const link = shopLink(s, af);
+        const safeHref = safeUrl(link.url);
         const dataStore = encodeURIComponent(s.name);
-        const storeSlug = af ? af.slugFor(s) : '';
-        const network = af ? af.networkFor(s) : 'none';
+        const storeSlug = link.slug;
+        const network = link.network;
 
         // Classification first, then what the store sells. Tall-Only keeps its star
         // so the badge reads without colour.
@@ -940,7 +971,7 @@ function render() {
             + (rows ? '<dl class="sizing">' + rows + '</dl>' : '')
             + (s.note ? '<p class="card-note">' + escapeHtml(s.note) + '</p>' : '')
             + (verified ? '<p class="card-verified">' + escapeHtml(verified) + '</p>' : '')
-            + (safeHref ? '<a class="shop-btn" href="' + safeHref + '" data-store="' + dataStore + '" data-store-slug="' + escapeHtml(storeSlug || '') + '" data-store-name="' + safeName + '" data-affiliate-network="' + escapeHtml(network) + '" target="_blank" rel="noopener noreferrer sponsored">Shop ' + safeName + ' ' + ARROW_OUT + NEW_TAB + '</a>' : '')
+            + (safeHref ? '<a class="shop-btn" href="' + safeHref + '" data-store="' + dataStore + '" data-store-slug="' + escapeHtml(storeSlug || '') + '" data-store-name="' + safeName + '" data-affiliate-network="' + escapeHtml(network) + '" target="_blank" rel="' + link.rel + '">Shop ' + safeName + ' ' + ARROW_OUT + NEW_TAB + '</a>' : '')
             + '</div>'
             + '<button class="fav-btn" data-fav-name="' + safeName + '" aria-label="Save ' + safeName + ' to favorites" aria-pressed="' + isFaved + '">'
             + '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21L3 12C-3 5 6 -1 12 6C18 -1 27 5 21 12Z"/></svg></button>'
@@ -1028,6 +1059,8 @@ if (_BROWSER) {
         matchesSearch,
         lastVerifiedLabel,
         shopUrl,
+        shopLink,
+        homeCountNote,
         formatInseam,
         sizingRows,
         storeView,
