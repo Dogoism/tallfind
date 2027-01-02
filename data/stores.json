@@ -907,7 +907,7 @@
       "inseams": [],
       "waist": null,
       "tops": "Tall M–2XL",
-      "bottoms": "Tall M–XXL",
+      "bottoms": "Numerical waist by inseam",
       "womensSizes": null,
       "namedLengths": [],
       "note": null,
@@ -917,12 +917,19 @@
         "sourceUrl": null,
         "lastVerified": null
       },
-      "secondaryLinks": [
-        {
-          "label": "Tall casual shirts",
-          "url": "https://bananarepublic.gap.com/browse/mens-tall/casual-shirts?cid=1126983"
-        }
-      ]
+      "categoriesDetailed": [
+        "tops",
+        "knitwear",
+        "jackets-coats"
+      ],
+      "region": "US",
+      "priceBand": "premium",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "Eligible online purchases within 30 days of delivery. In-store returns are free. Mail returns cost $6 for nonmembers. Membership exceptions apply.",
+      "heightRange": null,
+      "shoeSizeRange": null
     },
     "women": {
       "classification": "Tall Section",
@@ -2051,6 +2058,7 @@
     "men": {
       "classification": "Runs Long",
       "categories": [
+        "tops",
         "bottoms"
       ],
       "inseamMin": null,
@@ -2061,7 +2069,7 @@
       "bottoms": null,
       "womensSizes": null,
       "namedLengths": [],
-      "note": "Bottoms only; tall tops not currently available",
+      "note": "Selected work pants are available with a 36-inch inseam. Selected jackets are available in Tall fits.",
       "collectionUrl": null,
       "verification": {
         "status": "unverified",
@@ -2079,7 +2087,12 @@
       ],
       "returnsNote": "Eligible items within 30 days unless final sale. Holiday extension applies to specified purchases.",
       "heightRange": null,
-      "shoeSizeRange": null
+      "shoeSizeRange": null,
+      "categoriesDetailed": [
+        "trousers",
+        "jackets-coats",
+        "suits-workwear"
+      ]
     }
   },
   {

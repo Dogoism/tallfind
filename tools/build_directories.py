@@ -192,3 +192,6 @@ if __name__ == "__main__":
     # Guides are static pages too, and share the sitemap.
     import build_guides
     build_guides.build_all()
+    # Resources and Partnerships quote the same counts.
+    import build_info_pages
+    build_info_pages.build_all(records)

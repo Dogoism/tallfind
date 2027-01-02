@@ -230,7 +230,7 @@ describe('filter controls stay hidden until the data is there', () => {
     it('has coverage after Batch 4 over the 50% that shows a filter, in both directories', () => {
         const count = (dir, k) => Math.round(app.filterCoverage(dirs[dir], k) * dirs[dir].length);
         expect({ men: ['category', 'priceBand', 'shipsTo'].map(k => count('men', k)), women: ['category', 'priceBand', 'shipsTo'].map(k => count('women', k)) })
-            .toEqual({ men: [48, 46, 44], women: [42, 41, 39] });
+            .toEqual({ men: [50, 47, 45], women: [42, 41, 39] });
         expect(dirs.men.length).toBe(53);
         expect(dirs.women.length).toBe(46);
         ['men', 'women'].forEach(d => ['category', 'priceBand', 'shipsTo'].forEach(k => {
@@ -292,7 +292,9 @@ describe('entered data', () => {
         "Girav men": ["EU", "mid", ["EU", "US", "CA", "AU"], "1.85m (6 ft) / 1.90m (6.2 ft) or taller (Long Fit), 2.00m (6.6 ft) and over (Extra Long Fit)", null, null, "active", ["jeans", "trousers", "tops", "jackets-coats", "knitwear", "underwear"]],
         "HaveItTall men": ["US", "budget", ["US"], null, null, null, "active", ["tops", "activewear"]],
         "Hollister women": ["US", "mid", ["Unknown"], null, null, null, "active", ["jeans"]],
-        "Huckberry men": ["US", "Unknown", ["US", "CA", "UK", "EU", "AU"], null, null, null, "active", null],
+        "Huckberry men": ["US", "Unknown", ["US", "CA", "UK", "EU", "AU"], null, null, null, "active", ["trousers", "jackets-coats", "suits-workwear"]],
+        // Entered from the production audit, not Batch 4 research.
+        "Banana Republic men": ["US", "premium", ["US"], null, null, null, "active", ["tops", "knitwear", "jackets-coats"]],
         "J.Hilburn men": ["US", "premium", ["US"], null, null, null, "active", ["tops", "trousers", "jackets-coats", "suits-workwear"]],
         "Just Tall men": ["UK", "budget", ["UK", "US", "CA"], "6'2\"+", null, null, "active", ["tops"]],
         "Leggzz women": ["US", "mid", ["Unknown"], null, null, null, "active", ["trousers", "tops"]],
@@ -326,8 +328,8 @@ describe('entered data', () => {
         expect(BATCH_2.length).toBe(23);
         expect(BATCH_3.length).toBe(21);
         expect(PRE4.size).toBe(65);
-        expect(Object.keys(BATCH_4).length).toBe(39);
-        expect(new Set(RESEARCHED).size).toBe(104);
+        expect(Object.keys(BATCH_4).length).toBe(40);
+        expect(new Set(RESEARCHED).size).toBe(105);
     });
 
     it('records price, shipping, returns, height and shoe size for the researched entries only', () => {
@@ -336,7 +338,7 @@ describe('entered data', () => {
         });
         expect(having('dressSizeRange')).toEqual(RESEARCHED.filter(k => k.endsWith(' women')));
         expect(having('categoriesDetailed')).toEqual(RESEARCHED.filter(k => !BLOCKED.includes(k) && (PRE4.has(k) || BATCH_4[k][7])));
-        expect(entries.map(x => x.key).filter(k => !RESEARCHED.includes(k))).toEqual(['Banana Republic men']);
+        expect(entries.map(x => x.key).filter(k => !RESEARCHED.includes(k))).toEqual([]);
     });
 
     it('holds the Batch 4 values as entered', () => {
@@ -369,7 +371,7 @@ describe('entered data', () => {
             .toEqual(['2Tall men', 'American Tall men', 'American Tall women', 'Long Tall Sally women', 'TTYA LAB women', 'Tall Size women']);
         expect(Object.keys(BATCH_4).filter(k => BATCH_4[k][3]).length).toBe(13);
         const band = (b) => Object.keys(BATCH_4).filter(k => BATCH_4[k][1] === b).length;
-        expect([band('budget'), band('mid'), band('premium'), band('luxury'), band('Unknown')]).toEqual([3, 19, 9, 0, 8]);
+        expect([band('budget'), band('mid'), band('premium'), band('luxury'), band('Unknown')]).toEqual([3, 19, 10, 0, 8]); // premium includes Banana Republic men, from the audit
     });
 
     it('keeps Unknown explicit where research found nothing', () => {
@@ -494,10 +496,9 @@ describe('entered data', () => {
         BATCH_2.concat(BATCH_3, Object.keys(BATCH_4)).forEach(k => expect(JSON.stringify(entry(k)).includes('\u2014') || JSON.stringify(entry(k)).includes('—'), k).toBe(false));
     });
 
-    it('keeps the five approved secondary links', () => {
+    it('keeps the four approved secondary links', () => {
         expect(entries.flatMap(x => (x.e.secondaryLinks || []).map(l => x.key + ' ' + l.url))).toEqual([
             'Abercrombie & Fitch men https://www.abercrombie.com/shop/us/mens-tall-tops-tops',
-            'Banana Republic men https://bananarepublic.gap.com/browse/mens-tall/casual-shirts?cid=1126983',
             'Todd Shelton men https://toddshelton.com/shirts/tall-men',
             'Todd Shelton men https://toddshelton.com/t-shirts/tall-men',
             'UNTUCKit men https://www.untuckit.com/collections/tall-slim-fit',

@@ -435,6 +435,6 @@ describe('SEO', () => {
         ['/', '/about/', '/how-we-review/', '/privacy/', '/terms/', '/resources/', '/men/', '/women/'].forEach(path => {
             expect(locs, path).toContain('https://tallfind.com' + path);
         });
-        expect(locs.length).toBe(86 + 8 + 4);
+        expect(locs.length).toBe(86 + 8 + 4 + 1);
     });
 });
