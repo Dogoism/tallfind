@@ -61,6 +61,19 @@
         "lastVerified": null
       },
       "url": "https://www.abercrombie.com/shop/us",
+      "categoriesDetailed": [
+        "tops",
+        "knitwear"
+      ],
+      "region": "US",
+      "priceBand": "mid",
+      "shipsTo": [
+        "US",
+        "CA"
+      ],
+      "returnsNote": "Standard 30 days from the later of estimated or actual delivery of the last shipment. VIP members receive 60 days.",
+      "heightRange": "over 6’1” or with a longer torso (Tall tops)",
+      "shoeSizeRange": null,
       "secondaryLinks": [
         {
           "label": "Tall tops",
@@ -91,7 +104,20 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "jeans"
+      ],
+      "region": "US",
+      "priceBand": "mid",
+      "shipsTo": [
+        "US",
+        "CA"
+      ],
+      "returnsNote": "Standard 30 days from the later of estimated or actual delivery of the last shipment. VIP members receive 60 days.",
+      "heightRange": null,
+      "dressSizeRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -267,7 +293,18 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "jeans"
+      ],
+      "region": "US",
+      "priceBand": "mid",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "Full refund within 30 days of purchase. Merchandise credit within 60 days. Online purchases receive seven additional days.",
+      "heightRange": null,
+      "shoeSizeRange": null
     },
     "women": {
       "classification": "Tall Section",
@@ -291,7 +328,19 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "jeans"
+      ],
+      "region": "US",
+      "priceBand": "mid",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "Full refund within 30 days of purchase. Merchandise credit within 60 days. Online purchases receive seven additional days.",
+      "heightRange": null,
+      "dressSizeRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -371,7 +420,16 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "region": "US",
+      "priceBand": "Unknown",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": null,
+      "heightRange": null,
+      "dressSizeRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -399,7 +457,16 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "region": "Unknown",
+      "priceBand": "Unknown",
+      "shipsTo": [
+        "Unknown"
+      ],
+      "returnsNote": null,
+      "heightRange": null,
+      "dressSizeRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -427,7 +494,18 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "jeans"
+      ],
+      "region": "US",
+      "priceBand": "mid",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "90 days from purchase. Products should be unworn with tags and original packaging.",
+      "heightRange": null,
+      "shoeSizeRange": null
     },
     "women": {
       "classification": "Tall Section",
@@ -451,7 +529,19 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "jeans"
+      ],
+      "region": "US",
+      "priceBand": "mid",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "90 days from purchase. Unworn condition, tags and original packaging expected.",
+      "heightRange": null,
+      "dressSizeRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -480,7 +570,22 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "jeans",
+        "trousers",
+        "dresses"
+      ],
+      "region": "US",
+      "priceBand": "mid",
+      "shipsTo": [
+        "US",
+        "CA"
+      ],
+      "returnsNote": "Eligible items within 30 days of in-store purchase or online shipment. Items must be new, unused and tagged.",
+      "heightRange": null,
+      "dressSizeRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -768,7 +873,22 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "jeans",
+        "trousers",
+        "suits-workwear"
+      ],
+      "region": "US",
+      "priceBand": "premium",
+      "shipsTo": [
+        "US",
+        "CA",
+        "AU"
+      ],
+      "returnsNote": "Eligible items within 45 days of purchase for an original-payment refund or within 90 days for store credit.",
+      "heightRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -799,7 +919,19 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "jeans"
+      ],
+      "region": "US",
+      "priceBand": "mid",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "Online merchandise can be returned to Buckle stores within 60 days of purchase. Mail returns carry a published $6.99 shipping fee.",
+      "heightRange": null,
+      "dressSizeRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -828,7 +960,15 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "region": "Unknown",
+      "priceBand": "Unknown",
+      "shipsTo": [
+        "Unknown"
+      ],
+      "returnsNote": null,
+      "heightRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -857,7 +997,22 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "trousers",
+        "tops",
+        "jackets-coats",
+        "activewear",
+        "shorts"
+      ],
+      "region": "US",
+      "priceBand": "mid",
+      "shipsTo": [
+        "Unknown"
+      ],
+      "returnsNote": "Standard 60-day return policy. Items must be unworn with original tags attached.",
+      "heightRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -886,7 +1041,24 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "trousers",
+        "tops",
+        "jackets-coats",
+        "activewear",
+        "suits-workwear",
+        "shorts",
+        "knitwear"
+      ],
+      "region": "US",
+      "priceBand": "mid",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "Eligible unused merchandise within 60 days of purchase, with tags and original saleable condition.",
+      "heightRange": "6'4\" and taller (Tall bottoms)",
+      "shoeSizeRange": null
     }
   },
   {
@@ -1052,7 +1224,23 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "jeans",
+        "trousers",
+        "tops",
+        "jackets-coats",
+        "suits-workwear",
+        "underwear"
+      ],
+      "region": "US",
+      "priceBand": "mid",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "Within one year for refund, replacement or store credit. Additional consideration after one year is subject to the guarantee conditions.",
+      "heightRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -1081,7 +1269,29 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "jeans",
+        "trousers",
+        "tops",
+        "jackets-coats",
+        "activewear",
+        "swimwear",
+        "loungewear",
+        "shoes",
+        "suits-workwear",
+        "shorts",
+        "knitwear",
+        "underwear"
+      ],
+      "region": "US",
+      "priceBand": "Unknown",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "Within 90 days of purchase with valid receipt or packing slip. Merchandise must be unworn and unlaundered. Custom clothing has exceptions.",
+      "heightRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -1110,7 +1320,25 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "trousers",
+        "tops",
+        "jackets-coats",
+        "activewear",
+        "loungewear",
+        "suits-workwear",
+        "shorts",
+        "knitwear"
+      ],
+      "region": "US",
+      "priceBand": "mid",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "Standard 30-day return period for phone and online orders. Final sale excluded.",
+      "heightRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -1168,7 +1396,18 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "jeans"
+      ],
+      "region": "US",
+      "priceBand": "mid",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "US online purchases within 30 days of delivery, by mail or at an Express US retail store.",
+      "heightRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -1196,7 +1435,24 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "tops",
+        "jackets-coats",
+        "suits-workwear",
+        "knitwear"
+      ],
+      "region": "US",
+      "priceBand": "premium",
+      "shipsTo": [
+        "US",
+        "CA",
+        "UK",
+        "EU"
+      ],
+      "returnsNote": "Eligible domestic purchases within 60 days for an exchange or refund. International rules differ.",
+      "heightRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -1253,7 +1509,19 @@
         "status": "verified",
         "sourceUrl": "https://freshcleantees.com/pages/size-chart",
         "lastVerified": "2026-12-31"
-      }
+      },
+      "categoriesDetailed": [
+        "tops",
+        "activewear"
+      ],
+      "region": "US",
+      "priceBand": "budget",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "Free returns and exchanges within 100 days of the order date, subject to guarantee exclusions.",
+      "heightRange": "6'1\" to 6'5\" (design range)",
+      "shoeSizeRange": null
     }
   },
   {
@@ -1404,7 +1672,19 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "jeans"
+      ],
+      "region": "US",
+      "priceBand": "premium",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "Request within 14 days of shipment. Exchanges and store-credit returns are free. Original-payment refunds incur a restocking fee. Final sale and certain discounted items are excluded.",
+      "heightRange": null,
+      "dressSizeRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -1462,7 +1742,20 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "trousers",
+        "loungewear"
+      ],
+      "region": "US",
+      "priceBand": "mid",
+      "shipsTo": [
+        "US",
+        "CA"
+      ],
+      "returnsNote": "Standard 30 days from the later of estimated or actual delivery of the final shipment. Gold Status members receive 60 days.",
+      "heightRange": null,
+      "shoeSizeRange": null
     },
     "women": {
       "classification": "Runs Long",
@@ -1691,7 +1984,20 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "tops",
+        "jackets-coats",
+        "activewear"
+      ],
+      "region": "US",
+      "priceBand": "premium",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "Eligible merchandise within 60 days of purchase for refund or exchange. Final sale excluded.",
+      "heightRange": null,
+      "shoeSizeRange": null
     }
   },
   {
