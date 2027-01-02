@@ -224,21 +224,23 @@ describe('filter controls stay hidden until the data is there', () => {
         expect(xfOptions(list, 'priceBand')).toEqual([]);
     });
 
-    it('is below the threshold for all three in today\'s data, so nothing shows', () => {
-        ['men', 'women'].forEach(dir => ['category', 'priceBand', 'shipsTo'].forEach(k => {
-            expect(filterCoverage(dirs[dir], k), dir + ' ' + k).toBeLessThan(FILTER_COVERAGE_MIN);
-        }));
-    });
-
-    it('has coverage after Batch 2 below the 50% that shows a filter', () => {
+    it('has coverage after Batch 3: men\'s over the 50% that shows a filter, women\'s under it', () => {
         const count = (dir, k) => Math.round(app.filterCoverage(dirs[dir], k) * dirs[dir].length);
         expect({ men: ['category', 'priceBand', 'shipsTo'].map(k => count('men', k)), women: ['category', 'priceBand', 'shipsTo'].map(k => count('women', k)) })
-            .toEqual({ men: [21, 20, 20], women: [20, 20, 21] });
+            .toEqual({ men: [35, 33, 33], women: [23, 23, 24] });
         expect(dirs.men.length).toBe(56);
         expect(dirs.women.length).toBe(51);
-        ['men', 'women'].forEach(d => ['category', 'priceBand', 'shipsTo'].forEach(k => {
-            expect(app.filterCoverage(dirs[d], k), d + ' ' + k).toBeLessThan(app.FILTER_COVERAGE_MIN);
-        }));
+        ['category', 'priceBand', 'shipsTo'].forEach(k => {
+            expect(app.filterCoverage(dirs.men, k), 'men ' + k).toBeGreaterThanOrEqual(app.FILTER_COVERAGE_MIN);
+            expect(app.filterCoverage(dirs.women, k), 'women ' + k).toBeLessThan(app.FILTER_COVERAGE_MIN);
+        });
+    });
+
+    it('offers the men\'s directory only values some store has', () => {
+        expect(xfOptions(dirs.men, 'priceBand')).toEqual(['budget', 'mid', 'premium', 'luxury']);
+        expect(xfOptions(dirs.men, 'shipsTo')).toEqual(['US', 'UK', 'EU', 'CA', 'AU']);
+        expect(xfOptions(dirs.men, 'category')).not.toContain('dresses');
+        expect(xfOptions(dirs.men, 'category')).not.toContain('skirts');
     });
 });
 
@@ -259,8 +261,14 @@ describe('entered data', () => {
         'Hollister men', 'Johnnie-O men',
     ];
     // Retailers that blocked research. Nothing is entered for them beyond what was confirmed.
-    const BLOCKED = ['Ann Taylor women', 'Anthropologie women', 'Carhartt men'];
-    const RESEARCHED = BATCH_1.concat(BATCH_2).sort();
+    const BATCH_3 = [
+        'J. Crew women', 'Kingsize men', 'Kohl\'s men', 'Lands\' End men', 'Loft women', 'Lululemon men', 'Lululemon women',
+        'Madewell women', 'Marine Layer men', 'Mizzen+Main men', 'Perry Ellis men', 'Puma men', 'Ralph Lauren men', 'Target men',
+        'Todd Shelton men', 'Tommy Bahama men', 'Torrid women', 'True Classic men', 'Under Armour men', 'UNTUCKit men', 'Wrangler men',
+    ];
+    const BLOCKED_3 = ['Lands\' End men', 'Loft women', 'Puma men', 'Torrid women'];
+    const BLOCKED = ['Ann Taylor women', 'Anthropologie women', 'Carhartt men'].concat(BLOCKED_3);
+    const RESEARCHED = BATCH_1.concat(BATCH_2, BATCH_3).sort();
     const having = (field) => entries.filter(x => field in x.e).map(x => x.key).sort();
     const valueOf = (field) => Object.fromEntries(entries.filter(x => x.e[field] != null && field in x.e).map(x => [x.key, x.e[field]]));
     const entry = (key) => entries.find(x => x.key === key).e;
@@ -268,7 +276,8 @@ describe('entered data', () => {
     it('covers 21 Batch 1 and 23 Batch 2 entries', () => {
         expect(BATCH_1.length).toBe(21);
         expect(BATCH_2.length).toBe(23);
-        expect(new Set(RESEARCHED).size).toBe(44);
+        expect(BATCH_3.length).toBe(21);
+        expect(new Set(RESEARCHED).size).toBe(65);
     });
 
     it('records price, shipping, returns, height and shoe size for the researched entries only', () => {
@@ -277,10 +286,11 @@ describe('entered data', () => {
         });
         expect(having('dressSizeRange')).toEqual(RESEARCHED.filter(k => k.endsWith(' women')));
         expect(having('categoriesDetailed')).toEqual(RESEARCHED.filter(k => !BLOCKED.includes(k)));
+        expect(entries.length - RESEARCHED.length).toBe(42);
     });
 
     it('keeps Unknown explicit where research found nothing', () => {
-        ['Anthropologie women', 'Carhartt men'].forEach(k => {
+        ['Anthropologie women', 'Carhartt men'].concat(BLOCKED_3).forEach(k => {
             const e = entry(k);
             expect([e.region, e.priceBand, e.shipsTo, e.returnsNote, e.heightRange, e.shoeSizeRange], k)
                 .toEqual(['Unknown', 'Unknown', ['Unknown'], null, null, null]);
@@ -291,11 +301,13 @@ describe('entered data', () => {
         const dxl = entry('DXL men');
         expect([dxl.priceBand, dxl.shoeSizeRange, dxl.shipsTo]).toEqual(['Unknown', null, ['US']]);
         expect(entry('Columbia men').shipsTo).toEqual(['Unknown']);
+        expect(entry('Kohl\'s men').shipsTo).toEqual(['Unknown']);
+        expect(entry('Target men').priceBand).toBe('Unknown');
         expect(entry('Ashley Stewart women').dressSizeRange).toBeNull();
     });
 
     it('shows nothing on the card for an Unknown value', () => {
-        ['Anthropologie women', 'Carhartt men', 'Ann Taylor women', 'DXL men', 'Columbia men'].forEach(k => {
+        ['Anthropologie women', 'Carhartt men', 'Ann Taylor women', 'DXL men', 'Columbia men', 'Target men', 'Kohl\'s men'].concat(BLOCKED_3).forEach(k => {
             const [name, dir] = [k.slice(0, k.lastIndexOf(' ')), k.slice(k.lastIndexOf(' ') + 1)];
             const view = app.storeView(data.find(s => s.name === name), dir);
             app.cardRows(view).forEach(r => expect(r.value, k + ' ' + r.label).not.toMatch(/Unknown|null/));
@@ -308,22 +320,28 @@ describe('entered data', () => {
         const of = (code) => Object.keys(region).filter(k => region[k] === code).sort();
         expect(of('UK')).toEqual(['Dorothy Perkins women', 'Next women', 'Zalando women']);
         expect(of('Global')).toEqual(['Just Tall men', 'Long Legs London women']);
-        expect(of('Unknown')).toEqual(['Anthropologie women', 'Carhartt men']);
-        expect(of('US').length).toBe(18 + 21);
+        expect(of('Unknown')).toEqual(['Anthropologie women', 'Carhartt men'].concat(BLOCKED_3).sort());
+        expect(of('US').length).toBe(18 + 21 + 17);
+        BATCH_3.filter(k => !BLOCKED_3.includes(k)).forEach(k => expect(region[k], k).toBe('US'));
         BATCH_2.filter(k => !['Anthropologie women', 'Carhartt men'].includes(k)).forEach(k => expect(region[k], k).toBe('US'));
     });
 
     it('uses the approved price bands', () => {
         const price = valueOf('priceBand');
         const of = (band) => Object.keys(price).filter(k => price[k] === band).sort();
-        expect(of('budget')).toEqual(['Dorothy Perkins women', 'Fresh Clean Threads men', 'JCPenney men', 'JCPenney women', 'Old Navy men', 'Old Navy women']);
-        expect(of('premium')).toEqual(['Athleta women', 'Banana Republic women', 'Bonobos men', 'Faherty men', 'Good American women', 'Johnnie-O men']);
-        expect(of('luxury')).toEqual([]);
-        expect(of('Unknown')).toEqual(['Ann Taylor women', 'Anthropologie women', 'Carhartt men', 'DXL men']);
+        expect(of('budget')).toEqual(['Dorothy Perkins women', 'Fresh Clean Threads men', 'JCPenney men', 'JCPenney women', 'Old Navy men', 'Old Navy women', 'True Classic men']);
+        expect(of('premium')).toEqual([
+            'Athleta women', 'Banana Republic women', 'Bonobos men', 'Faherty men', 'Good American women', 'Johnnie-O men',
+            'J. Crew women', 'Lululemon men', 'Lululemon women', 'Madewell women', 'Marine Layer men', 'Mizzen+Main men',
+            'Ralph Lauren men', 'Tommy Bahama men', 'UNTUCKit men',
+        ].sort());
+        expect(of('luxury')).toEqual(['Todd Shelton men']);
+        expect(of('Unknown')).toEqual(['Ann Taylor women', 'Anthropologie women', 'Carhartt men', 'DXL men', 'Target men'].concat(BLOCKED_3).sort());
         expect(price['Pretty Little Thing women']).toBe('mid');
         expect(price['REI women']).toBe('mid');
         expect(price['REI men']).toBe('mid');
-        expect(of('mid').length).toBe(14 + 14);
+        expect(of('mid').length).toBe(14 + 14 + 5);
+        ['Kingsize men', 'Kohl\'s men', 'Perry Ellis men', 'Under Armour men', 'Wrangler men'].forEach(k => expect(price[k], k).toBe('mid'));
     });
 
     it('lists only confirmed shipping destinations', () => {
@@ -336,8 +354,9 @@ describe('entered data', () => {
         expect(ships['Faherty men']).toEqual(['US', 'CA', 'UK', 'EU']);
         ['Fresh Clean Threads men', 'Johnnie-O men', 'Ann Taylor women', 'DXL men', 'Good American women'].forEach(k => expect(ships[k], k).toEqual(['US']));
         const unknown = Object.keys(ships).filter(k => JSON.stringify(ships[k]) === '["Unknown"]').sort();
-        expect(unknown).toEqual(['Anthropologie women', 'Carhartt men', 'Columbia men']);
-        expect(Object.keys(ships).filter(k => JSON.stringify(ships[k]) === '["US"]').length).toBe(16 + 14);
+        expect(unknown).toEqual(['Anthropologie women', 'Carhartt men', 'Columbia men', 'Kohl\'s men'].concat(BLOCKED_3).sort());
+        expect(ships['Tommy Bahama men']).toEqual(['US', 'CA']);
+        expect(Object.keys(ships).filter(k => JSON.stringify(ships[k]) === '["US"]').length).toBe(16 + 14 + 15);
     });
 
     it('gives a height range only where the retailer publishes one, in its wording and with its scope', () => {
@@ -351,6 +370,9 @@ describe('entered data', () => {
             'Abercrombie & Fitch men': 'over 6’1” or with a longer torso (Tall tops)',
             'Cutter & Buck men': '6\'4" and taller (Tall bottoms)',
             'Fresh Clean Threads men': '6\'1" to 6\'5" (design range)',
+            'J. Crew women': '5\'9" and taller (Tall jeans)',
+            'Mizzen+Main men': 'over 6’2” (Tall shirts)',
+            'Todd Shelton men': '6’4” and above (Tall jeans and T-shirts), over 6\'4" (Tall shirts)',
         });
     });
 
@@ -365,8 +387,27 @@ describe('entered data', () => {
         ['American Eagle men', 'American Eagle women', 'Express men'].forEach(k => expect(entry(k).collectionUrl, k).toBeNull());
     });
 
-    it('enters no em dash in any Batch 2 text', () => {
-        BATCH_2.forEach(k => expect(JSON.stringify(entry(k)).includes('\u2014') || JSON.stringify(entry(k)).includes('—'), k).toBe(false));
+    it('records the Kingsize finished and unfinished inseams, and the Tommy Bahama Quebec exclusion', () => {
+        const king = entry('Kingsize men');
+        expect(king.inseamMax).toBe(38);
+        expect(king.note).toContain('38″ finished inseam');
+        expect(king.note).toContain('40″ unfinished inseam');
+        expect(entry('Tommy Bahama men').note).toContain('Ships to Canada except Quebec');
+    });
+
+    it('leaves held collection links alone', () => {
+        expect(entry('Perry Ellis men').collectionUrl).toBeNull();
+        expect(entry('J. Crew women').collectionUrl).toBeNull();
+    });
+
+    it('holds Ralph Lauren to tops until its bottoms are decided, and lists Wrangler for tops and bottoms', () => {
+        expect(entry('Ralph Lauren men').categories).toEqual(['tops']);
+        expect(entry('Ralph Lauren men').categoriesDetailed).toEqual(['tops', 'jackets-coats', 'knitwear', 'suits-workwear']);
+        expect(entry('Wrangler men').categories).toEqual(['tops', 'bottoms']);
+    });
+
+    it('enters no em dash in any Batch 2 or Batch 3 text', () => {
+        BATCH_2.concat(BATCH_3).forEach(k => expect(JSON.stringify(entry(k)).includes('\u2014') || JSON.stringify(entry(k)).includes('—'), k).toBe(false));
     });
 
     it('keeps the five approved secondary links', () => {

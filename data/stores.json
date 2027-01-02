@@ -1834,7 +1834,19 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "jeans"
+      ],
+      "region": "US",
+      "priceBand": "premium",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "Eligible US returns requested within 30 days of original purchase with proof of purchase.",
+      "heightRange": "5'9\" and taller (Tall jeans)",
+      "dressSizeRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -2042,20 +2054,42 @@
         "bottoms"
       ],
       "inseamMin": null,
-      "inseamMax": 36,
+      "inseamMax": 38,
       "inseams": [],
       "waist": "34″+ (up to 50″+)",
       "tops": "Tall L–2XL",
       "bottoms": null,
       "womensSizes": null,
       "namedLengths": [],
-      "note": "More options for big & tall; fewer for tall & lean",
+      "note": "More options for big & tall; fewer for tall & lean. Jeans hem to a 38″ finished inseam; unhemmed pairs arrive with a 40″ unfinished inseam",
       "collectionUrl": null,
       "verification": {
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "jeans",
+        "trousers",
+        "tops",
+        "jackets-coats",
+        "activewear",
+        "swimwear",
+        "loungewear",
+        "shoes",
+        "suits-workwear",
+        "shorts",
+        "knitwear",
+        "underwear"
+      ],
+      "region": "US",
+      "priceBand": "mid",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "US customers may return unused, unworn, unwashed or defective merchandise within 60 days of shipment.",
+      "heightRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -2084,7 +2118,24 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "jeans",
+        "trousers",
+        "tops",
+        "jackets-coats",
+        "activewear",
+        "loungewear",
+        "knitwear"
+      ],
+      "region": "US",
+      "priceBand": "mid",
+      "shipsTo": [
+        "Unknown"
+      ],
+      "returnsNote": "90 days for non-Kohl's Card transactions and 120 days for Kohl's Card transactions.",
+      "heightRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -2196,7 +2247,15 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "region": "Unknown",
+      "priceBand": "Unknown",
+      "shipsTo": [
+        "Unknown"
+      ],
+      "returnsNote": null,
+      "heightRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -2332,7 +2391,16 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "region": "Unknown",
+      "priceBand": "Unknown",
+      "shipsTo": [
+        "Unknown"
+      ],
+      "returnsNote": null,
+      "heightRange": null,
+      "dressSizeRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -2423,7 +2491,18 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "trousers"
+      ],
+      "region": "US",
+      "priceBand": "premium",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "Eligible online purchases may be returned within 30 days of delivery.",
+      "heightRange": null,
+      "shoeSizeRange": null
     },
     "women": {
       "classification": "Tall Section",
@@ -2444,7 +2523,20 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "activewear",
+        "trousers"
+      ],
+      "region": "US",
+      "priceBand": "premium",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "Eligible online returns within 30 days of delivery.",
+      "heightRange": null,
+      "dressSizeRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -2472,7 +2564,20 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "jeans",
+        "trousers"
+      ],
+      "region": "US",
+      "priceBand": "premium",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "Eligible unworn, unwashed, undamaged or defective merchandise within 30 days of original purchase.",
+      "heightRange": null,
+      "dressSizeRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -2530,7 +2635,19 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "trousers",
+        "loungewear"
+      ],
+      "region": "US",
+      "priceBand": "premium",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "Returns or exchanges generally available within 365 days, subject to exclusions including customized items.",
+      "heightRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -2616,7 +2733,18 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "tops"
+      ],
+      "region": "US",
+      "priceBand": "premium",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "Refund within 30 days of delivery with a $5 restocking fee. Exchange or store credit within 45 days.",
+      "heightRange": "over 6’2” (Tall shirts)",
+      "shoeSizeRange": null
     }
   },
   {
@@ -2889,7 +3017,19 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "tops",
+        "suits-workwear"
+      ],
+      "region": "US",
+      "priceBand": "mid",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "Online orders may be exchanged or returned within 30 days of purchase, subject to original-condition requirements.",
+      "heightRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -2969,7 +3109,15 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "region": "Unknown",
+      "priceBand": "Unknown",
+      "shipsTo": [
+        "Unknown"
+      ],
+      "returnsNote": null,
+      "heightRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -2997,7 +3145,21 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "tops",
+        "jackets-coats",
+        "knitwear",
+        "suits-workwear"
+      ],
+      "region": "US",
+      "priceBand": "premium",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "Free returns within 30 days of the order ship date, subject to applicable conditions.",
+      "heightRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -3309,7 +3471,26 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "jeans",
+        "trousers",
+        "tops",
+        "jackets-coats",
+        "activewear",
+        "loungewear",
+        "suits-workwear",
+        "knitwear",
+        "underwear"
+      ],
+      "region": "US",
+      "priceBand": "Unknown",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "90 days for most Target-sold items. Target brand items have an extended return period with receipt.",
+      "heightRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -3397,6 +3578,18 @@
         "sourceUrl": null,
         "lastVerified": null
       },
+      "categoriesDetailed": [
+        "jeans",
+        "tops"
+      ],
+      "region": "US",
+      "priceBand": "luxury",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "Standard orders have free exchanges within 30 days of each delivery. Refunds within 30 days of last delivery, less return shipping.",
+      "heightRange": "6’4” and above (Tall jeans and T-shirts), over 6'4\" (Tall shirts)",
+      "shoeSizeRange": null,
       "secondaryLinks": [
         {
           "label": "Tall shirts",
@@ -3429,13 +3622,29 @@
       "bottoms": null,
       "womensSizes": null,
       "namedLengths": [],
-      "note": "More options available for big builds as well",
+      "note": "More options available for big builds as well. Ships to Canada except Quebec",
       "collectionUrl": "https://www.tommybahama.com/en/c/men-big_tall_new_arrivals?q=:",
       "verification": {
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "jeans",
+        "trousers",
+        "tops",
+        "shorts",
+        "swimwear"
+      ],
+      "region": "US",
+      "priceBand": "premium",
+      "shipsTo": [
+        "US",
+        "CA"
+      ],
+      "returnsNote": "Unworn, unwashed or defective merchandise generally eligible within 45 days of purchase, with original packaging and tags.",
+      "heightRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -3466,7 +3675,16 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "region": "Unknown",
+      "priceBand": "Unknown",
+      "shipsTo": [
+        "Unknown"
+      ],
+      "returnsNote": null,
+      "heightRange": null,
+      "dressSizeRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -3495,7 +3713,19 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "tops",
+        "activewear"
+      ],
+      "region": "US",
+      "priceBand": "budget",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "Eligible unworn, unwashed merchandise within 100 days of delivery. Final sale excluded.",
+      "heightRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -3553,7 +3783,21 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "tops",
+        "trousers",
+        "activewear",
+        "shorts"
+      ],
+      "region": "US",
+      "priceBand": "mid",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "Free returns within 90 days with proof of purchase for eligible UnderArmour.com, app and named retail-store purchases.",
+      "heightRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -3582,6 +3826,17 @@
         "sourceUrl": null,
         "lastVerified": null
       },
+      "categoriesDetailed": [
+        "tops"
+      ],
+      "region": "US",
+      "priceBand": "premium",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "Eligible unworn, unaltered and unwashed items within 30 days of purchase. Final sale excluded.",
+      "heightRange": null,
+      "shoeSizeRange": null,
       "secondaryLinks": [
         {
           "label": "Tall slim fit",
@@ -3599,6 +3854,7 @@
     "men": {
       "classification": "Big & Tall",
       "categories": [
+        "tops",
         "bottoms"
       ],
       "inseamMin": null,
@@ -3615,7 +3871,22 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "jeans",
+        "trousers",
+        "tops",
+        "jackets-coats",
+        "shorts"
+      ],
+      "region": "US",
+      "priceBand": "mid",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "Eligible US Wrangler.com purchases may be returned or exchanged within 30 days of purchase in original unused condition.",
+      "heightRange": null,
+      "shoeSizeRange": null
     }
   },
   {
