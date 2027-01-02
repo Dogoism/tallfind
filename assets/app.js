@@ -23,7 +23,9 @@ const DETAILED_CATEGORIES = {
     'suits-workwear': 'Suits and workwear', shorts: 'Shorts', skirts: 'Skirts', knitwear: 'Knitwear', underwear: 'Underwear'
 };
 // The storefront a link leads to, not where the brand comes from. Unknown is stored as ''.
-const REGIONS = ['US', 'UK', 'EU', 'CA', 'AU', 'Global'];
+const REGIONS = ['US', 'UK', 'EU', 'CA', 'AU', 'NO', 'Global'];
+// A region badge shows its code, except where the code reads as a word.
+const REGION_BADGE = { NO: 'Norway' };
 const PRICE_BANDS = { budget: 'Budget', mid: 'Mid-range', premium: 'Premium', luxury: 'Luxury' };
 
 // The address of a store's page: /stores/<slug>/. Mirrors page_slug() in tools/validate_data.py.
@@ -44,6 +46,8 @@ function storeView(rec, dir) {
         domain: rec.domain,
         dir,
         inBoth: !!(rec.men && rec.women),
+        // A suspended entry stays in the data but is left out of the directories, search and counts.
+        suspended: d.status === 'suspended',
         url: d.url || rec.url,
         collectionUrl: d.collectionUrl || null,
         affiliateUrl: rec.affiliateUrl || null,
@@ -74,10 +78,16 @@ function storeView(rec, dir) {
     };
 }
 
+// True when a retailer has an entry in this directory and it is not suspended.
+function isListed(rec, dir) {
+    return !!rec[dir] && rec[dir].status !== 'suspended';
+}
+
 function buildDirectories(records) {
-    stores = records;
-    menStores = records.filter(r => r.men).map(r => storeView(r, 'men'));
-    womenStores = records.filter(r => r.women).map(r => storeView(r, 'women'));
+    // Suspended entries are dropped here, so every list, search and count is of stores people can use.
+    menStores = records.filter(r => isListed(r, 'men')).map(r => storeView(r, 'men'));
+    womenStores = records.filter(r => isListed(r, 'women')).map(r => storeView(r, 'women'));
+    stores = records.filter(r => isListed(r, 'men') || isListed(r, 'women'));
 }
 
 async function loadData() {
@@ -115,7 +125,7 @@ const XF = { category: '', priceBand: '', shipsTo: '' };
 const XF_PARAM = { category: 'cat', priceBand: 'price', shipsTo: 'ship' };
 const XF_LABEL = { category: 'Category', priceBand: 'Price', shipsTo: 'Ships to' };
 function xfValueLabel(key, value) {
-    return key === 'category' ? DETAILED_CATEGORIES[value] : key === 'priceBand' ? PRICE_BANDS[value] : value;
+    return key === 'category' ? DETAILED_CATEGORIES[value] : key === 'priceBand' ? PRICE_BANDS[value] : (REGION_BADGE[value] || value);
 }
 function xfValid(key, value) {
     return key === 'category' ? DETAILED_CATEGORIES.hasOwnProperty(value)
@@ -401,7 +411,7 @@ function storeCardHTML(s, opts) {
 
     // Tall-Only keeps its star so the badge reads without colour.
     const badges = classBadgeHTML(s)
-        + (s.region ? '<li class="badge badge-region"><span class="sr-only">Region: </span>' + escapeHtml(s.region) + '</li>' : '');
+        + (s.region ? '<li class="badge badge-region"><span class="sr-only">Region: </span>' + escapeHtml(REGION_BADGE[s.region] || s.region) + '</li>' : '');
 
     const m = cardMeasure(s);
     const measure = !m ? ''
@@ -628,7 +638,7 @@ function searchAllStores(q) {
     q = String(q || '').toLowerCase().trim();
     if (!q) return [];
     return stores.map(rec => {
-        const views = ['men', 'women'].filter(d => rec[d]).map(d => storeView(rec, d));
+        const views = ['men', 'women'].filter(d => isListed(rec, d)).map(d => storeView(rec, d));
         const hits = views.filter(v => matchesSearch(v, q));
         return hits.length ? { name: rec.name, url: rec.url, dirs: views.map(v => v.dir), views, hits } : null;
     }).filter(Boolean).sort(_cmp);
@@ -1268,6 +1278,10 @@ if (_BROWSER) {
         storeSlug,
         DETAILED_CATEGORIES,
         REGIONS,
+        REGION_BADGE,
+        xfValueLabel,
+        isListed,
+        countStores,
         PRICE_BANDS,
         XF,
         passesXF,

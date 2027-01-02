@@ -11,7 +11,7 @@ from pathlib import Path
 from urllib.parse import quote, urlparse
 
 import build_directories as cards
-from validate_data import _slug_for, store_slug
+from validate_data import _slug_for, is_suspended, store_slug
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://tallfind.com"
@@ -19,6 +19,8 @@ STORES_DIR = "stores"
 DIRECTORIES = ("men", "women")
 DIR_LABEL = {"men": "Men’s", "women": "Women’s"}
 SIMILAR_MAX = 6
+UNAVAILABLE_TEXT = ("We could not confirm that this store is open for orders when we last checked, "
+                    "so it is out of the directory for now. The details below are what we had on file.")
 
 # What each label means. Wording follows /how-we-review/.
 DEFINITIONS = {
@@ -74,7 +76,7 @@ def similar_stores(stores, store, key):
     Nothing here can be paid for, and no field outside the data is read.
     """
     data = store[key]
-    others = [s for s in stores if s.get(key) and s is not store]
+    others = [s for s in stores if s.get(key) and s is not store and not is_suspended(s[key])]
 
     def rank(other):
         d = other[key]
@@ -95,7 +97,8 @@ def badges_html(data):
     html = f'<li class="badge badge-class{BADGE_CLASS.get(classification, "")}">{star}{escape(classification)}</li>'
     region = cards.region_of(data)
     if region:
-        html += f'<li class="badge badge-region"><span class="sr-only">Region: </span>{escape(region)}</li>'
+        html += (f'<li class="badge badge-region"><span class="sr-only">Region: </span>'
+                 f'{escape(cards.REGION_BADGE.get(region, region))}</li>')
     return f'<ul class="badges">{html}</ul>'
 
 
@@ -141,6 +144,11 @@ def entry_html(stores, store, key):
 
     more = [link for link in data.get("secondaryLinks") or [] if link.get("label") and link.get("url")]
     links = ""
+    # A suspended entry keeps its details on file but offers nothing to click through to.
+    unavailable = ""
+    if is_suspended(data):
+        shop, more = "", []
+        unavailable = f'<p class="store-unavailable"><strong>Temporarily unavailable.</strong> {UNAVAILABLE_TEXT}</p>'
     if more:
         items = "".join(f'<li>{outbound(link["url"], escape(link["label"]))}</li>' for link in more)
         links = f'<ul class="card-links" aria-label="More at {name}">{items}</ul>'
@@ -158,7 +166,7 @@ def entry_html(stores, store, key):
     heading = f"{DIR_LABEL[key]} listing"
     return (f'<section class="store-entry" id="{key}" aria-labelledby="{key}-title">'
             f'<h2 class="store-entry-title" id="{key}-title">{heading}</h2>'
-            f'{badges_html(data)}'
+            f'{unavailable}{badges_html(data)}'
             f'<p class="store-def"><strong>{escape(classification)}.</strong> {escape(DEFINITIONS[classification])}</p>'
             f'{measure_html(data)}{note}'
             + (f'<dl class="sizing">{rows}</dl>' if rows else "")
@@ -169,9 +177,17 @@ def entry_html(stores, store, key):
             '</section>')
 
 
+def all_suspended(store):
+    """True when the store has no active entry, so it appears in no directory."""
+    return all(is_suspended(store[k]) for k in DIRECTORIES if store.get(k))
+
+
 def listed_as(store, keys):
     """One plain sentence on how the store is listed."""
     kinds = [store[k]["classification"] for k in keys]
+    if all_suspended(store):
+        parts = [f"{kind} for {'men' if k == 'men' else 'women'}" for k, kind in zip(keys, kinds)]
+        return f"{store['name']} is temporarily unavailable. It was listed on Tallfind as {' and '.join(parts)}."
     if len(keys) == 2 and kinds[0] == kinds[1]:
         return f"{store['name']} is listed on Tallfind as {kinds[0]} for men and women."
     parts = [f"{kind} for {'men' if k == 'men' else 'women'}" for k, kind in zip(keys, kinds)]
@@ -245,6 +261,8 @@ def page_html(stores, store):
     entries = "".join(entry_html(stores, store, k) for k in keys)
     report = f'/?modal=feedback&amp;report={quote(store["name"], safe="")}'
     t, d = escape(title), escape(desc)
+    # A page for a store nobody can order from is kept for visitors but not offered to search engines.
+    robots = '\n    <meta name="robots" content="noindex">' if all_suspended(store) else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -252,7 +270,7 @@ def page_html(stores, store):
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta http-equiv="Content-Security-Policy" content="{CSP}">
-    <meta name="description" content="{d}">
+    <meta name="description" content="{d}">{robots}
     <meta name="theme-color" content="#F7F8FA">
     <link rel="canonical" href="{url}">
     <meta property="og:title" content="{t}">
@@ -327,7 +345,7 @@ def build_sitemap(stores, root=ROOT):
     text = path.read_text(encoding="utf-8")
     text = re.sub(rf"[ \t]*<url><loc>{re.escape(SITE)}/{STORES_DIR}/[^<]*</loc></url>\n", "", text)
     entries = "".join(f"  <url><loc>{SITE}/{STORES_DIR}/{slug}/</loc></url>\n"
-                      for slug in sorted(store_slug(s) for s in stores))
+                      for slug in sorted(store_slug(s) for s in stores if not all_suspended(s)))
     assert text.count("</urlset>") == 1
     path.write_text(text.replace("</urlset>", entries + "</urlset>"), encoding="utf-8")
 

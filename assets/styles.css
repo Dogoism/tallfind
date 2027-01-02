@@ -538,6 +538,11 @@
             font-family: var(--font-display); font-weight: 400; font-size: var(--text-2xl);
             line-height: var(--leading-tight); letter-spacing: -0.02em; margin-bottom: var(--space-3);
         }
+        .store-unavailable {
+            border-left: 3px solid var(--color-ink); background: var(--color-sunken); padding: var(--space-3) var(--space-4);
+            font-size: var(--text-sm); line-height: var(--leading-body); color: var(--color-ink-muted); margin-bottom: var(--space-4);
+        }
+        .store-unavailable strong { color: var(--color-ink); font-weight: 600; }
         .store-def { font-size: var(--text-sm); line-height: var(--leading-body); color: var(--color-ink-muted); margin-bottom: var(--space-5); }
         .store-def strong { color: var(--color-ink); font-weight: 600; }
         .store-entry .card-measure-value { font-size: var(--text-3xl); }

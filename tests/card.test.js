@@ -263,7 +263,7 @@ describe('filters', () => {
 
 // The static pages are built by tools/build_directories.py, which mirrors the template.
 describe.each(['men', 'women'])('%s static directory uses the same card', dir => {
-    const stores = JSON.parse(readFileSync('data/stores.json', 'utf8')).filter(s => s[dir]);
+    const stores = JSON.parse(readFileSync('data/stores.json', 'utf8')).filter(s => s[dir] && s[dir].status !== 'suspended');
     const page = new DOMParser().parseFromString(readFileSync(dir + '/index.html', 'utf8'), 'text/html');
     const built = [...page.querySelectorAll('.grid > li > .card-wrap')];
     const read = (el) => ({

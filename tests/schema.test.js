@@ -199,7 +199,8 @@ describe('category, price and shipping filters', () => {
 describe('filter controls stay hidden until the data is there', () => {
     const page = new DOMParser().parseFromString(readFileSync('index.html', 'utf8'), 'text/html');
     const data = JSON.parse(readFileSync('data/stores.json', 'utf8'));
-    const dirs = { men: data.filter(s => s.men).map(s => storeView(s, 'men')), women: data.filter(s => s.women).map(s => storeView(s, 'women')) };
+    // The directories hold active entries only, so coverage is measured over those.
+    const dirs = { men: data.filter(s => app.isListed(s, 'men')).map(s => storeView(s, 'men')), women: data.filter(s => app.isListed(s, 'women')).map(s => storeView(s, 'women')) };
 
     it('ships each control hidden, with a label', () => {
         ['category', 'priceBand', 'shipsTo'].forEach(k => {
@@ -220,20 +221,21 @@ describe('filter controls stay hidden until the data is there', () => {
     it('offers only values that some store has', () => {
         const list = [view({ categoriesDetailed: ['skirts', 'jeans'] }), view({ shipsTo: ['Global'] })];
         expect(xfOptions(list, 'category')).toEqual(['jeans', 'skirts']);
-        expect(xfOptions(list, 'shipsTo')).toEqual(['US', 'UK', 'EU', 'CA', 'AU']);
+        expect(xfOptions(list, 'shipsTo')).toEqual(['US', 'UK', 'EU', 'CA', 'AU', 'NO']);
+        expect(app.xfValueLabel('shipsTo', 'NO')).toBe('Norway');
+        expect(app.xfValueLabel('shipsTo', 'UK')).toBe('UK');
         expect(xfOptions(list, 'priceBand')).toEqual([]);
     });
 
-    it('has coverage after Batch 3: men\'s over the 50% that shows a filter, women\'s under it', () => {
+    it('has coverage after Batch 4 over the 50% that shows a filter, in both directories', () => {
         const count = (dir, k) => Math.round(app.filterCoverage(dirs[dir], k) * dirs[dir].length);
         expect({ men: ['category', 'priceBand', 'shipsTo'].map(k => count('men', k)), women: ['category', 'priceBand', 'shipsTo'].map(k => count('women', k)) })
-            .toEqual({ men: [35, 33, 33], women: [23, 23, 24] });
-        expect(dirs.men.length).toBe(56);
-        expect(dirs.women.length).toBe(51);
-        ['category', 'priceBand', 'shipsTo'].forEach(k => {
-            expect(app.filterCoverage(dirs.men, k), 'men ' + k).toBeGreaterThanOrEqual(app.FILTER_COVERAGE_MIN);
-            expect(app.filterCoverage(dirs.women, k), 'women ' + k).toBeLessThan(app.FILTER_COVERAGE_MIN);
-        });
+            .toEqual({ men: [48, 46, 44], women: [42, 41, 39] });
+        expect(dirs.men.length).toBe(53);
+        expect(dirs.women.length).toBe(46);
+        ['men', 'women'].forEach(d => ['category', 'priceBand', 'shipsTo'].forEach(k => {
+            expect(app.filterCoverage(dirs[d], k), d + ' ' + k).toBeGreaterThanOrEqual(app.FILTER_COVERAGE_MIN);
+        }));
     });
 
     it('offers the men\'s directory only values some store has', () => {
@@ -241,6 +243,8 @@ describe('filter controls stay hidden until the data is there', () => {
         expect(xfOptions(dirs.men, 'shipsTo')).toEqual(['US', 'UK', 'EU', 'CA', 'AU']);
         expect(xfOptions(dirs.men, 'category')).not.toContain('dresses');
         expect(xfOptions(dirs.men, 'category')).not.toContain('skirts');
+        expect(xfOptions(dirs.women, 'priceBand')).toEqual(['budget', 'mid', 'premium']);
+        expect(xfOptions(dirs.women, 'shipsTo')).toEqual(['US', 'UK', 'EU', 'CA', 'AU']);
     });
 });
 
@@ -268,16 +272,62 @@ describe('entered data', () => {
     ];
     const BLOCKED_3 = ['Lands\' End men', 'Loft women', 'Puma men', 'Torrid women'];
     const BLOCKED = ['Ann Taylor women', 'Anthropologie women', 'Carhartt men'].concat(BLOCKED_3);
-    const RESEARCHED = BATCH_1.concat(BATCH_2, BATCH_3).sort();
+    // Batch 4: [region, priceBand, shipsTo, heightRange, dressSizeRange, shoeSizeRange, status, categoriesDetailed].
+    const BATCH_4 = {
+        "2Tall men": ["UK", "mid", ["UK"], "6'4\" - 7'4\"", null, "UK 12, 12.5, 13, 13.5, 14, 14.5, 15, 16", "active", ["jeans", "trousers", "tops", "jackets-coats", "activewear", "swimwear", "loungewear", "shoes", "suits-workwear", "shorts", "knitwear"]],
+        "Above The Crowd women": ["Unknown", "Unknown", ["Unknown"], null, null, null, "suspended", null],
+        "Adidas men": ["US", "mid", ["Unknown"], "6'0\" and taller (Tall apparel)", null, null, "active", ["tops", "trousers", "jackets-coats", "activewear"]],
+        "Alloy women": ["US", "mid", ["US", "CA", "UK", "EU", "AU"], null, "US 2, 4, 6, 8, 10, 12, 14, 16, 18, 20 (dresses size chart)", null, "active", ["jeans", "trousers", "dresses", "tops", "jackets-coats", "activewear", "loungewear", "shorts", "suits-workwear"]],
+        "ALTA women": ["US", "mid", ["Unknown"], null, null, null, "active", ["jeans", "trousers", "dresses", "tops", "jackets-coats", "activewear", "loungewear"]],
+        "Amalli Talli women": ["US", "mid", ["US"], null, null, null, "active", ["jeans", "trousers", "dresses", "tops", "jackets-coats", "loungewear", "shorts", "skirts", "knitwear", "suits-workwear"]],
+        "American Tall men": ["US", "mid", ["US", "CA", "UK", "EU", "AU"], "6' - 7'1\"", null, "13, 14, 15, 16", "active", ["jeans", "trousers", "tops", "jackets-coats", "activewear", "swimwear", "loungewear", "shoes", "suits-workwear", "shorts", "knitwear", "underwear"]],
+        "American Tall women": ["US", "mid", ["US", "CA", "UK", "EU", "AU"], "5'9\" - 6'6\"", null, "10, 11, 12, 13", "active", ["jeans", "trousers", "dresses", "tops", "jackets-coats", "activewear", "swimwear", "loungewear", "shoes", "suits-workwear", "shorts", "skirts", "knitwear"]],
+        "Asket men": ["US", "mid", ["Unknown"], null, null, null, "active", ["tops"]],
+        "Bobby Love men": ["US", "budget", ["US", "CA"], "6'4\" & over", null, null, "active", ["tops", "trousers", "activewear", "shorts"]],
+        "DiMiLOC women": ["Unknown", "Unknown", ["Unknown"], null, null, null, "suspended", null],
+        "Doubs Clothing men": ["Unknown", "Unknown", ["Unknown"], null, null, null, "suspended", null],
+        "Dri Duck men": ["US", "premium", ["US"], null, null, null, "active", ["tops", "jackets-coats", "suits-workwear"]],
+        "eShakti women": ["Unknown", "Unknown", ["Unknown"], null, null, null, "suspended", null],
+        "Filson men": ["US", "premium", ["US", "CA"], null, null, null, "active", ["tops", "jackets-coats"]],
+        "Girav men": ["EU", "mid", ["EU", "US", "CA", "AU"], "1.85m (6 ft) / 1.90m (6.2 ft) or taller (Long Fit), 2.00m (6.6 ft) and over (Extra Long Fit)", null, null, "active", ["jeans", "trousers", "tops", "jackets-coats", "knitwear", "underwear"]],
+        "HaveItTall men": ["US", "budget", ["US"], null, null, null, "active", ["tops", "activewear"]],
+        "Hollister women": ["US", "mid", ["Unknown"], null, null, null, "active", ["jeans"]],
+        "Huckberry men": ["US", "Unknown", ["US", "CA", "UK", "EU", "AU"], null, null, null, "active", null],
+        "J.Hilburn men": ["US", "premium", ["US"], null, null, null, "active", ["tops", "trousers", "jackets-coats", "suits-workwear"]],
+        "Just Tall men": ["UK", "budget", ["UK", "US", "CA"], "6'2\"+", null, null, "active", ["tops"]],
+        "Leggzz women": ["US", "mid", ["Unknown"], null, null, null, "active", ["trousers", "tops"]],
+        "Long Legs London women": ["UK", "mid", ["UK"], "5’8 and above", null, null, "active", ["trousers", "tops", "activewear", "skirts"]],
+        "Long Tall Sally women": ["UK", "mid", ["UK", "US", "CA", "EU", "AU"], "5'8\" and over", "UK 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28 (general clothing size chart)", "UK 4E, 4EEE, 5E, 5EEE, 6E, 6EEE, 7, 7E, 7EEE, 8, 8E, 8EEE, 9, 9E, 9EEE, 10, 10E, 10EEE, 11, 12, 13", "active", ["jeans", "trousers", "dresses", "tops", "jackets-coats", "activewear", "swimwear", "loungewear", "shoes", "suits-workwear", "shorts", "skirts", "knitwear"]],
+        "Marcella NYC women": ["US", "premium", ["US", "CA", "AU"], null, null, null, "active", ["jeans", "trousers", "dresses", "tops", "jackets-coats", "skirts", "knitwear"]],
+        "MediumTall men": ["NO", "mid", ["Unknown"], null, null, null, "active", ["trousers", "tops", "jackets-coats", "activewear", "knitwear", "underwear"]],
+        "Miss G & Me women": ["AU", "mid", ["AU", "US", "CA", "UK", "EU"], "5’9 - 6’4", null, null, "active", ["trousers", "tops", "jackets-coats", "activewear"]],
+        "Navas men": ["Unknown", "Unknown", ["Unknown"], null, null, null, "suspended", null],
+        "NYDJ women": ["US", "premium", ["US"], null, null, null, "active", ["jeans"]],
+        "Simply Tall women": ["US", "premium", ["US", "UK"], null, null, null, "active", ["jeans", "trousers", "dresses", "tops", "jackets-coats", "activewear", "skirts", "knitwear"]],
+        "TA3 women": ["US", "premium", ["US", "CA", "UK", "AU"], "5'9\" or taller (Extra Long swimwear recommendation)", null, null, "active", ["swimwear"]],
+        "Tall Moi women": ["US", "Unknown", ["US"], null, null, null, "active", ["jeans", "trousers", "dresses", "tops", "skirts", "knitwear"]],
+        "Tall Size women": ["US", "premium", ["US", "CA"], null, null, "US 10, 11, 11.5, 12, 12.5, 13, 13.5, 14, 15", "active", ["jeans", "trousers", "dresses", "tops", "swimwear", "loungewear", "shoes"]],
+        "Tallora Denim women": ["CA", "mid", ["CA"], null, null, null, "active", ["jeans", "tops"]],
+        "TallSlim Tees men": ["US", "mid", ["US", "CA"], "6'2\"+ (general), 6’0″ to 7'0\" (short-sleeve size chart)", null, null, "active", ["jeans", "trousers", "tops", "jackets-coats", "activewear", "shorts", "knitwear"]],
+        "Taylor Tall women": ["US", "Unknown", ["Unknown"], null, null, null, "suspended", null],
+        "The Sixes women": ["US", "premium", ["US"], null, null, null, "active", ["trousers"]],
+        "TTYA LAB women": ["UK", "mid", ["Unknown"], null, null, "UK 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13", "active", ["dresses", "tops", "trousers", "jackets-coats", "skirts", "shoes"]],
+        "YEMZI women": ["UK", "mid", ["UK"], "5'9+", null, null, "active", ["trousers", "dresses", "tops", "jackets-coats", "activewear", "swimwear", "shorts", "skirts"]]
+    };
+    const PRE4 = new Set(BATCH_1.concat(BATCH_2, BATCH_3));
+    const RESEARCHED = [...PRE4].concat(Object.keys(BATCH_4)).sort();
     const having = (field) => entries.filter(x => field in x.e).map(x => x.key).sort();
-    const valueOf = (field) => Object.fromEntries(entries.filter(x => x.e[field] != null && field in x.e).map(x => [x.key, x.e[field]]));
+    // The pinned values below are for Batches 1 to 3. Batch 4 is pinned as one table.
+    const valueOf = (field) => Object.fromEntries(entries.filter(x => PRE4.has(x.key) && x.e[field] != null && field in x.e).map(x => [x.key, x.e[field]]));
     const entry = (key) => entries.find(x => x.key === key).e;
 
     it('covers 21 Batch 1 and 23 Batch 2 entries', () => {
         expect(BATCH_1.length).toBe(21);
         expect(BATCH_2.length).toBe(23);
         expect(BATCH_3.length).toBe(21);
-        expect(new Set(RESEARCHED).size).toBe(65);
+        expect(PRE4.size).toBe(65);
+        expect(Object.keys(BATCH_4).length).toBe(39);
+        expect(new Set(RESEARCHED).size).toBe(104);
     });
 
     it('records price, shipping, returns, height and shoe size for the researched entries only', () => {
@@ -285,8 +335,41 @@ describe('entered data', () => {
             expect(having(f), f).toEqual(RESEARCHED);
         });
         expect(having('dressSizeRange')).toEqual(RESEARCHED.filter(k => k.endsWith(' women')));
-        expect(having('categoriesDetailed')).toEqual(RESEARCHED.filter(k => !BLOCKED.includes(k)));
-        expect(entries.length - RESEARCHED.length).toBe(42);
+        expect(having('categoriesDetailed')).toEqual(RESEARCHED.filter(k => !BLOCKED.includes(k) && (PRE4.has(k) || BATCH_4[k][7])));
+        expect(entries.map(x => x.key).filter(k => !RESEARCHED.includes(k))).toEqual(['Banana Republic men']);
+    });
+
+    it('holds the Batch 4 values as entered', () => {
+        Object.keys(BATCH_4).forEach(k => {
+            const e = entry(k);
+            expect([e.region, e.priceBand, e.shipsTo, e.heightRange, k.endsWith(' women') ? e.dressSizeRange : null, e.shoeSizeRange, e.status || 'active', e.categoriesDetailed || null], k)
+                .toEqual(BATCH_4[k]);
+        });
+    });
+
+    it('suspends six entries and keeps every field on them Unknown', () => {
+        const suspended = entries.filter(x => x.e.status === 'suspended').map(x => x.key).sort();
+        expect(suspended).toEqual(['Above The Crowd women', 'DiMiLOC women', 'Doubs Clothing men', 'Navas men', 'Taylor Tall women', 'eShakti women']);
+        suspended.forEach(k => {
+            const e = entry(k);
+            expect([e.priceBand, e.shipsTo, e.returnsNote, e.heightRange, e.shoeSizeRange, e.categoriesDetailed], k).toEqual(['Unknown', ['Unknown'], null, null, null, undefined]);
+        });
+        expect(entries.filter(x => 'status' in x.e && x.e.status !== 'suspended')).toEqual([]);
+    });
+
+    it('applies the Batch 4 decisions', () => {
+        ['Long Tall Sally women', 'Just Tall men', 'Long Legs London women'].forEach(k => expect(entry(k).region, k).toBe('UK'));
+        expect(entry('MediumTall men').region).toBe('NO');
+        expect(entries.filter(x => x.e.region === 'Global')).toEqual([]);
+        expect(entry('Tall Moi women').note).toContain('Closeout in progress: all sales are final.');
+        expect(entry('Tall Moi women').status).toBeUndefined();
+        expect(entry('Alloy women').dressSizeRange).toBe('US 2, 4, 6, 8, 10, 12, 14, 16, 18, 20 (dresses size chart)');
+        expect(entry('Long Tall Sally women').dressSizeRange).toBe('UK 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28 (general clothing size chart)');
+        expect(Object.keys(BATCH_4).filter(k => BATCH_4[k][5]).sort())
+            .toEqual(['2Tall men', 'American Tall men', 'American Tall women', 'Long Tall Sally women', 'TTYA LAB women', 'Tall Size women']);
+        expect(Object.keys(BATCH_4).filter(k => BATCH_4[k][3]).length).toBe(13);
+        const band = (b) => Object.keys(BATCH_4).filter(k => BATCH_4[k][1] === b).length;
+        expect([band('budget'), band('mid'), band('premium'), band('luxury'), band('Unknown')]).toEqual([3, 19, 9, 0, 8]);
     });
 
     it('keeps Unknown explicit where research found nothing', () => {
@@ -315,11 +398,12 @@ describe('entered data', () => {
     });
 
     it('sets a region on the researched entries and the two Global storefronts', () => {
-        const region = Object.fromEntries(entries.filter(x => 'region' in x.e).map(x => [x.key, x.e.region]));
-        expect(Object.keys(region).sort()).toEqual(RESEARCHED.concat(['Just Tall men', 'Long Legs London women']).sort());
+        const region = Object.fromEntries(entries.filter(x => PRE4.has(x.key) && 'region' in x.e).map(x => [x.key, x.e.region]));
+        expect(Object.keys(region).sort()).toEqual([...PRE4].sort());
+        expect(having('region')).toEqual(RESEARCHED);
         const of = (code) => Object.keys(region).filter(k => region[k] === code).sort();
         expect(of('UK')).toEqual(['Dorothy Perkins women', 'Next women', 'Zalando women']);
-        expect(of('Global')).toEqual(['Just Tall men', 'Long Legs London women']);
+        expect(of('Global')).toEqual([]);
         expect(of('Unknown')).toEqual(['Anthropologie women', 'Carhartt men'].concat(BLOCKED_3).sort());
         expect(of('US').length).toBe(18 + 21 + 17);
         BATCH_3.filter(k => !BLOCKED_3.includes(k)).forEach(k => expect(region[k], k).toBe('US'));
@@ -406,8 +490,8 @@ describe('entered data', () => {
         expect(entry('Wrangler men').categories).toEqual(['tops', 'bottoms']);
     });
 
-    it('enters no em dash in any Batch 2 or Batch 3 text', () => {
-        BATCH_2.concat(BATCH_3).forEach(k => expect(JSON.stringify(entry(k)).includes('\u2014') || JSON.stringify(entry(k)).includes('—'), k).toBe(false));
+    it('enters no em dash in any Batch 2, 3 or 4 text', () => {
+        BATCH_2.concat(BATCH_3, Object.keys(BATCH_4)).forEach(k => expect(JSON.stringify(entry(k)).includes('\u2014') || JSON.stringify(entry(k)).includes('—'), k).toBe(false));
     });
 
     it('keeps the five approved secondary links', () => {

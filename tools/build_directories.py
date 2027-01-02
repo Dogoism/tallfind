@@ -4,7 +4,7 @@ import re
 from html import escape
 from pathlib import Path
 
-from validate_data import store_slug
+from validate_data import is_suspended, store_slug
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -35,7 +35,9 @@ DETAILED_CATEGORIES = {
     "loungewear": "Loungewear", "shoes": "Shoes", "suits-workwear": "Suits and workwear",
     "shorts": "Shorts", "skirts": "Skirts", "knitwear": "Knitwear", "underwear": "Underwear",
 }
-REGIONS = ("US", "UK", "EU", "CA", "AU", "Global")
+REGIONS = ("US", "UK", "EU", "CA", "AU", "NO", "Global")
+# A region badge shows its code, except where the code reads as a word.
+REGION_BADGE = {"NO": "Norway"}
 PRICE_BANDS = {"budget": "Budget", "mid": "Mid-range", "premium": "Premium", "luxury": "Luxury"}
 NEEDS_REVIEW = "Needs review"
 
@@ -101,7 +103,7 @@ def listing(store, key):
     badges = f'<li class="badge badge-class{badge_class}">{star}{escape(classification)}</li>'
     region = region_of(data)
     if region:
-        badges += f'<li class="badge badge-region"><span class="sr-only">Region: </span>{escape(region)}</li>'
+        badges += f'<li class="badge badge-region"><span class="sr-only">Region: </span>{escape(REGION_BADGE.get(region, region))}</li>'
 
     measure = card_measure(data)
     if not measure:
@@ -134,7 +136,8 @@ def listing(store, key):
 
 def build(stores, key, other):
     title = f"{key.title()}’s Tall Clothing Directory"
-    rows = [listing(store, key) for store in stores if store.get(key)]
+    # Suspended entries are left out of the directory and its count.
+    rows = [listing(store, key) for store in stores if store.get(key) and not is_suspended(store[key])]
     cards = "\n".join(rows)
     folder = ROOT / key
     folder.mkdir(exist_ok=True)

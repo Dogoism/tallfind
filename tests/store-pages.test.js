@@ -16,6 +16,10 @@ const docs = new Map();
 const doc = (slug) => { if (!docs.has(slug)) docs.set(slug, parse(slug)); return docs.get(slug); };
 const bySlug = Object.fromEntries(stores.map(s => [slugOf(s), s]));
 const find = (name) => stores.find(s => s.name === name);
+// A suspended entry stays in the data and keeps its page, but is out of the directories.
+const suspended = (s, k) => !!s[k] && s[k].status === 'suspended';
+const allSuspended = (s) => ['men', 'women'].filter(k => s[k]).every(k => suspended(s, k));
+const SUSPENDED = ['above-the-crowd', 'dimiloc', 'doubs-clothing', 'eshakti', 'navas', 'taylor-tall'];
 
 describe('slugs', () => {
     it.each([
@@ -52,15 +56,20 @@ describe('slugs', () => {
 });
 
 describe('page set', () => {
-    it('has one page per store: 94', () => {
-        expect(stores.length).toBe(94);
-        expect(readdirSync('stores').length).toBe(94);
+    it('has one page per store: 92', () => {
+        expect(stores.length).toBe(92);
+        expect(readdirSync('stores').length).toBe(92);
         pages.forEach(p => expect(existsSync('stores/' + p.slug + '/index.html'), p.slug).toBe(true));
     });
 
-    it('keeps the directory counts at 56 men\'s and 51 women\'s entries', () => {
-        expect(stores.filter(s => s.men).length).toBe(56);
-        expect(stores.filter(s => s.women).length).toBe(51);
+    it('has 55 men\'s and 50 women\'s entries, of which 53 and 46 are active', () => {
+        expect(stores.filter(s => s.men).length).toBe(55);
+        expect(stores.filter(s => s.women).length).toBe(50);
+        expect(stores.filter(s => s.men && !suspended(s, 'men')).length).toBe(53);
+        expect(stores.filter(s => s.women && !suspended(s, 'women')).length).toBe(46);
+        expect(stores.filter(s => !allSuspended(s)).length).toBe(86);
+        expect(stores.filter(allSuspended).map(slugOf).sort()).toEqual(SUSPENDED);
+        ['Stature', 'Baseballism', 'Allta Clothing', 'TTYA London'].forEach(n => expect(find(n), n).toBeUndefined());
     });
 
     it('has no em dashes anywhere', () => {
@@ -115,7 +124,7 @@ describe('page content', () => {
             const sec = doc(p.slug).getElementById(k);
             const badge = sec.querySelector('.badge-class').textContent.replace('★ ', '');
             expect(badge, p.slug).toBe(s.classification);
-            expect((sec.querySelector('.badge-region') || { textContent: 'Region: ' }).textContent).toBe('Region: ' + s.region);
+            expect((sec.querySelector('.badge-region') || { textContent: 'Region: ' }).textContent).toBe('Region: ' + (app.REGION_BADGE[s.region] || s.region));
             const m = app.cardMeasure(s);
             const shown = sec.querySelector('.card-measure');
             if (!m) expect(shown, p.slug).toBeNull();
@@ -172,7 +181,6 @@ describe('shop button', () => {
         ['DXL', 'men', 'Visit store'],
         ['Asket', 'men', 'Visit store'],
         ['The Sixes', 'women', 'Visit store'],
-        ['eShakti', 'women', 'Explore made to measure'],
         ['J.Hilburn', 'men', 'Explore made to measure'],
     ])('%s %s says %s', (name, k, expected) => {
         expect(label(name, k)).toBe(expected);
@@ -187,6 +195,7 @@ describe('shop button', () => {
     it('says Visit store exactly when no collection link is on file, unless made to measure', () => {
         pages.forEach(p => ['men', 'women'].filter(k => p.store[k]).forEach(k => {
             const e = p.store[k];
+            if (suspended(p.store, k)) return;
             const text = doc(p.slug).querySelector('#' + k + ' .shop-btn').childNodes[0].textContent;
             if (e.classification === 'Made to Measure') expect(text).toBe('Explore made to measure');
             else expect(text === 'Visit store', p.slug + ' ' + k).toBe(!e.collectionUrl);
@@ -199,6 +208,7 @@ describe('shop button', () => {
         pages.forEach(p => ['men', 'women'].filter(k => p.store[k]).forEach(k => {
             const s = storeView(p.store, k);
             const a = doc(p.slug).querySelector('#' + k + ' .shop-btn');
+            if (suspended(p.store, k)) { expect(a, p.slug).toBeNull(); return; }
             const link = app.shopLink(s, null);
             expect(a.getAttribute('href'), p.slug).toBe(app.shopUrl(s));
             expect(a.getAttribute('rel')).toBe(link.rel);
@@ -207,6 +217,72 @@ describe('shop button', () => {
             expect(a.dataset.storeUrl).toBe(app.shopUrl(s));
             expect(a.dataset.affiliateNetwork).toBe('none');
         }));
+    });
+});
+
+describe('suspended stores', () => {
+    const robots = (slug) => doc(slug).querySelector('meta[name="robots"]');
+
+    it('keep a page that says temporarily unavailable and offers no shop link', () => {
+        SUSPENDED.forEach(slug => {
+            const d = doc(slug);
+            expect(d.querySelector('.store-unavailable strong').textContent, slug).toBe('Temporarily unavailable.');
+            expect(d.querySelector('.store-lede').textContent).toContain('is temporarily unavailable');
+            expect(d.querySelector('.shop-btn'), slug).toBeNull();
+            expect(d.querySelectorAll('main a[target="_blank"]').length, slug).toBe(0);
+            expect(d.querySelector('h1').textContent).toBe(bySlug[slug].name);
+        });
+    });
+
+    it('are not offered to search engines, and active stores are', () => {
+        SUSPENDED.forEach(slug => expect(robots(slug).getAttribute('content'), slug).toBe('noindex'));
+        pages.filter(p => !allSuspended(p.store)).forEach(p => {
+            expect(robots(p.slug), p.slug).toBeNull();
+            expect(doc(p.slug).querySelector('.store-unavailable'), p.slug).toBeNull();
+        });
+    });
+
+    it('appear in no similar-store list', () => {
+        pages.forEach(p => doc(p.slug).querySelectorAll('.store-similar a').forEach(a => {
+            expect(SUSPENDED, p.slug).not.toContain(a.getAttribute('href').split('/')[2]);
+        }));
+    });
+
+    it('are left out of the interactive directories, search and counts', () => {
+        app.buildDirectories(stores);
+        expect(app.countStores()).toBe(86);
+        expect(app.searchAllStores('navas')).toEqual([]);
+        expect(app.searchAllStores('eshakti')).toEqual([]);
+        expect(app.searchAllStores('2tall').map(r => r.name)).toEqual(['2Tall']);
+        expect(stores.filter(s => app.isListed(s, 'men')).length).toBe(53);
+        expect(stores.filter(s => app.isListed(s, 'women')).length).toBe(46);
+        expect(storeView(find('Navas'), 'men').suspended).toBe(true);
+        expect(storeView(find('2Tall'), 'men').suspended).toBe(false);
+    });
+
+    it('are left out of the static directories, whose text counts active stores', () => {
+        [['men', 53], ['women', 46]].forEach(([k, n]) => {
+            const html = readFileSync(k + '/index.html', 'utf8');
+            const page = new DOMParser().parseFromString(html, 'text/html');
+            expect(page.querySelectorAll('.store-card').length).toBe(n);
+            expect(html).toContain('Compare ' + n + ' stores');
+            SUSPENDED.forEach(slug => expect(html.includes('/stores/' + slug + '/'), slug).toBe(false));
+        });
+    });
+});
+
+describe('renamed stores', () => {
+    it('use their current names, addresses and links', () => {
+        expect(slugOf(find('ALTA'))).toBe('alta');
+        expect(slugOf(find('TTYA LAB'))).toBe('ttya-lab');
+        expect(find('TTYA LAB').url).toBe('https://ttyalab.com/');
+        expect(find('TTYA LAB').domain).toBe('ttyalab.com');
+        expect(doc('ttya-lab').querySelector('.shop-btn').getAttribute('href')).toBe('https://ttyalab.com/');
+        ['allta-clothing', 'ttya-london', 'stature', 'baseballism'].forEach(s => expect(existsSync('stores/' + s), s).toBe(false));
+    });
+
+    it('shows Norway, not the code, on the MediumTall badge', () => {
+        expect(doc('mediumtall').querySelector('.badge-region').textContent).toBe('Region: Norway');
     });
 });
 
@@ -233,7 +309,7 @@ describe('similar stores', () => {
         const e = store[k];
         const shared = (a, b) => (a || []).filter(x => (b || []).includes(x)).length;
         const lower = (s) => s.name.toLowerCase();
-        return stores.filter(o => o[k] && o !== store).map(o => ({ o, key: [
+        return stores.filter(o => o[k] && o !== store && !suspended(o, k)).map(o => ({ o, key: [
             o[k].classification === e.classification ? 0 : 1,
             -shared(e.categoriesDetailed, o[k].categoriesDetailed),
             -shared(e.categories, o[k].categories),
@@ -262,7 +338,7 @@ describe('similar stores', () => {
         pages.forEach(p => ['men', 'women'].filter(k => p.store[k]).forEach(k => {
             const same = similar(p.slug, k).map(s => bySlug[s][k].classification === p.store[k].classification);
             expect(same.indexOf(false) === -1 || same.lastIndexOf(true) < same.indexOf(false), p.slug).toBe(true);
-            const pool = stores.filter(o => o[k] && o !== p.store && o[k].classification === p.store[k].classification).length;
+            const pool = stores.filter(o => o[k] && o !== p.store && !suspended(o, k) && o[k].classification === p.store[k].classification).length;
             expect(same.filter(Boolean).length).toBe(Math.min(6, pool));
         }));
     });
@@ -304,7 +380,7 @@ describe('navigation', () => {
         ['men', 'women'].forEach(k => {
             const page = new DOMParser().parseFromString(readFileSync(k + '/index.html', 'utf8'), 'text/html');
             const hrefs = [...page.querySelectorAll('.link-title a')].map(a => a.getAttribute('href'));
-            expect(hrefs).toEqual(stores.filter(s => s[k]).map(s => '/stores/' + slugOf(s) + '/'));
+            expect(hrefs).toEqual(stores.filter(s => s[k] && !suspended(s, k)).map(s => '/stores/' + slugOf(s) + '/'));
         });
     });
 });
@@ -315,15 +391,15 @@ describe('SEO', () => {
     it('has a unique title and description built from the store\'s data', () => {
         const titles = pages.map(p => doc(p.slug).querySelector('title').textContent);
         const descs = pages.map(p => meta(doc(p.slug), 'meta[name="description"]'));
-        expect(new Set(titles).size).toBe(94);
-        expect(new Set(descs).size).toBe(94);
+        expect(new Set(titles).size).toBe(92);
+        expect(new Set(descs).size).toBe(92);
         pages.forEach((p, i) => {
             expect(titles[i]).toBe(p.store.name + ': tall sizes, inseams and details | Tallfind');
-            expect(descs[i].startsWith(p.store.name + ' is listed on Tallfind as '), p.slug).toBe(true);
+            expect(descs[i].startsWith(p.store.name + (allSuspended(p.store) ? ' is temporarily unavailable. It was listed on Tallfind as ' : ' is listed on Tallfind as ')), p.slug).toBe(true);
             ['men', 'women'].filter(k => p.store[k]).forEach(k => expect(descs[i]).toContain(p.store[k].classification));
         });
         expect(meta(doc('2tall'), 'meta[name="description"]'))
-            .toBe('2Tall is listed on Tallfind as Tall-Only for men. Men’s: inseam 34, 36, 38, 40″, sells tops, bottoms.');
+            .toBe('2Tall is listed on Tallfind as Tall-Only for men. Men’s: inseam 34, 36, 38, 40″, sells jeans, trousers, tops, jackets and coats, activewear, swimwear, loungewear, shoes, suits and workwear, shorts, knitwear.');
     });
 
     it('has a canonical URL and matching Open Graph tags', () => {
@@ -355,10 +431,10 @@ describe('SEO', () => {
         const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
         expect(new Set(locs).size).toBe(locs.length);
         const storeLocs = locs.filter(l => l.includes('/stores/'));
-        expect(storeLocs).toEqual(pages.map(p => 'https://tallfind.com/stores/' + p.slug + '/').sort());
+        expect(storeLocs).toEqual(pages.filter(p => !allSuspended(p.store)).map(p => 'https://tallfind.com/stores/' + p.slug + '/').sort());
         ['/', '/about/', '/how-we-review/', '/privacy/', '/terms/', '/resources/', '/men/', '/women/'].forEach(path => {
             expect(locs, path).toContain('https://tallfind.com' + path);
         });
-        expect(locs.length).toBe(94 + 8);
+        expect(locs.length).toBe(86 + 8);
     });
 });
