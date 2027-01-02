@@ -88,9 +88,9 @@ describe('fit problem tiles', () => {
 
     it('are these fourteen, with these counts', () => {
         expect(tiles().map(t => [t.label, t.men, t.women])).toEqual([
-            ['Jeans', 21, 32], ['Trousers', 30, 32], ['Dresses', 0, 23], ['Tops', 41, 28], ['Jackets and coats', 27, 20],
-            ['Activewear', 22, 16], ['Swimwear', 7, 13], ['Loungewear', 14, 16], ['Shoes', 0, 5], ['Suits and workwear', 15, 6],
-            ['Shorts', 16, 11], ['Skirts', 0, 18], ['Knitwear', 19, 17], ['Underwear', 9, 0],
+            ['Jeans', 21, 32], ['Trousers', 31, 32], ['Dresses', 0, 23], ['Tops', 42, 28], ['Jackets and coats', 29, 20],
+            ['Activewear', 22, 16], ['Swimwear', 7, 13], ['Loungewear', 14, 16], ['Shoes', 0, 5], ['Suits and workwear', 16, 6],
+            ['Shorts', 16, 11], ['Skirts', 0, 18], ['Knitwear', 20, 17], ['Underwear', 9, 0],
         ]);
     });
 

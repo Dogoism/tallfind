@@ -880,6 +880,7 @@ function renderHomepage() {
     +           '<li><a href="/how-we-review/">How We Review</a></li>'
     +           '<li><a href="/guides/">Guides</a></li>'
     +           '<li><a href="/resources/">Tall Resources</a></li>'
+    +           '<li><a href="/partnerships/">Partnerships</a></li>'
     +           '<li><a href="/privacy/">Privacy</a></li>'
     +           '<li><a href="/terms/">Terms</a></li>'
     +         '</ul>'
