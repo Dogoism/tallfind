@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 560" role="img" aria-labelledby="diagTitle diagDesc" class="guide-diagram">
+<title id="diagTitle">Where inseam, rise and outseam are measured</title>
+<desc id="diagDesc">A line drawing of a pair of trousers laid flat. The inseam runs down the inside of one leg from the crotch seam to the hem. The rise runs from the crotch seam up to the waistband. The outseam runs down the outside of the other leg from the waistband to the hem.</desc>
+<path class="dg-cloth" d="M180 40 H440 L472 520 H336 L310 200 L284 520 H148 Z"/>
+<path class="dg-line" d="M182 68 H438"/>
+<path class="dg-line dg-dash" d="M310 68 V200"/>
+<path class="dg-line dg-thin" d="M148 506 H284 M336 506 H472"/>
+<path class="dg-measure dg-inseam" d="M323 206 L347 512"/>
+<path class="dg-measure dg-rise" d="M297 74 V194"/>
+<path class="dg-measure dg-outseam" d="M168 46 L136 514"/>
+<circle class="dg-dot" cx="310" cy="200" r="5"/>
+<text class="dg-label dg-t-inseam" x="364" y="360">Inseam</text>
+<text class="dg-label dg-t-rise" x="240" y="140">Rise</text>
+<text class="dg-label dg-t-outseam" x="36" y="290">Outseam</text>
+<text class="dg-note" x="326" y="190">crotch seam</text>
+<text class="dg-note" x="196" y="60">waistband</text>
+<text class="dg-note" x="196" y="500">hem</text>
+</svg>
