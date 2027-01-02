@@ -509,6 +509,14 @@
             transition: background-color 0.2s;
         }
         .shop-btn:hover { background: var(--color-accent-deep); }
+        /* Narrower collections at the same store: quiet text links under the Shop button. */
+        .card-links { list-style: none; display: flex; flex-wrap: wrap; gap: 0 var(--space-4); margin-top: var(--space-3); }
+        .card-links a {
+            display: inline-flex; align-items: center; gap: var(--space-1); min-height: 32px;
+            font-size: var(--text-sm); font-weight: 500; color: var(--color-accent-deep);
+            text-decoration: underline; text-underline-offset: 2px;
+        }
+        .card-links a:hover { color: var(--color-ink); }
         .card-report {
             align-self: flex-start; margin-top: var(--space-2);
             display: inline-flex; align-items: center; min-height: 32px;
@@ -763,7 +771,7 @@
             .search-wrap input { min-height: 44px; }
             select.sort-select, .form-input, .form-select, .form-textarea, .search-wrap { min-height: 44px; }
             .filter-pills .pill, .inseam-row .pill { min-width: 44px; }
-            .card-report { min-height: 44px; }
+            .card-report, .card-links a { min-height: 44px; }
             .sort-wrap { width: 100%; }
             .sort-wrap select.sort-select { flex: 1; }
             .modal-close { width: 44px; height: 44px; }

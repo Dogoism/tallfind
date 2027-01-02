@@ -15,6 +15,17 @@ function resolveDataUrl(fileName) {
     }
 }
 
+// Optional store fields. An entry that leaves one out is read as Unknown, empty or null.
+// Keep these lists in step with tools/validate_data.py.
+const DETAILED_CATEGORIES = {
+    jeans: 'Jeans', trousers: 'Trousers', dresses: 'Dresses', tops: 'Tops', 'jackets-coats': 'Jackets and coats',
+    activewear: 'Activewear', swimwear: 'Swimwear', loungewear: 'Loungewear', shoes: 'Shoes',
+    'suits-workwear': 'Suits and workwear', shorts: 'Shorts', skirts: 'Skirts', knitwear: 'Knitwear', underwear: 'Underwear'
+};
+// The storefront a link leads to, not where the brand comes from. Unknown is stored as ''.
+const REGIONS = ['US', 'UK', 'EU', 'CA', 'AU', 'Global'];
+const PRICE_BANDS = { budget: 'Budget', mid: 'Mid-range', premium: 'Premium', luxury: 'Luxury' };
+
 // Flatten one retailer's record into the view a single directory shows.
 function storeView(rec, dir) {
     const d = rec[dir];
@@ -30,7 +41,15 @@ function storeView(rec, dir) {
         classification: d.classification,
         tallSpecific: d.classification === 'Tall-Only',
         bigTall: d.classification === BIG_TALL,
-        region: regionFor(rec.domain, d.note),
+        region: REGIONS.includes(d.region) ? d.region : '',
+        categoriesDetailed: (d.categoriesDetailed || []).filter(c => DETAILED_CATEGORIES.hasOwnProperty(c)),
+        priceBand: PRICE_BANDS.hasOwnProperty(d.priceBand) ? d.priceBand : '',
+        shipsTo: (d.shipsTo || []).filter(r => REGIONS.includes(r)),
+        returnsNote: d.returnsNote || null,
+        heightRange: d.heightRange || null,
+        dressSizeRange: d.dressSizeRange || null,
+        shoeSizeRange: d.shoeSizeRange || null,
+        secondaryLinks: (d.secondaryLinks || []).filter(l => l && l.label && l.url),
         hasTops: categories.includes('tops'),
         hasBottoms: categories.includes('bottoms'),
         inseamMin: d.inseamMin ?? null,
@@ -80,6 +99,41 @@ const CLASS_FILTERS = { tallSpecific: 'Tall-Only', tallSection: 'Tall Section', 
 const FILTER_LABELS = { favorites: 'Saved', tallSpecific: 'Tall-Only', tallSection: 'Tall Section', bigTall: 'Big & Tall', runsLong: 'Runs Long', madeToMeasure: 'Made to Measure', hideBigTall: 'Hide Big & Tall', hasTops: 'Tops', hasBottoms: 'Bottoms' };
 // "Big & Tall" and "Hide Big & Tall" contradict each other, so only one can be on.
 const BIG_TALL_OPPOSITE = { bigTall: 'hideBigTall', hideBigTall: 'bigTall' };
+
+// Filters that read the optional fields: one value each, '' for off.
+// A store with nothing on file for a field never passes that field's filter, because we do not know.
+const XF = { category: '', priceBand: '', shipsTo: '' };
+const XF_PARAM = { category: 'cat', priceBand: 'price', shipsTo: 'ship' };
+const XF_LABEL = { category: 'Category', priceBand: 'Price', shipsTo: 'Ships to' };
+function xfValueLabel(key, value) {
+    return key === 'category' ? DETAILED_CATEGORIES[value] : key === 'priceBand' ? PRICE_BANDS[value] : value;
+}
+function xfValid(key, value) {
+    return key === 'category' ? DETAILED_CATEGORIES.hasOwnProperty(value)
+        : key === 'priceBand' ? PRICE_BANDS.hasOwnProperty(value)
+        : REGIONS.includes(value) && value !== 'Global';
+}
+// The values a store has on file for one of these filters.
+function xfValues(s, key) {
+    return key === 'category' ? (s.categoriesDetailed || []) : key === 'priceBand' ? (s.priceBand ? [s.priceBand] : []) : (s.shipsTo || []);
+}
+function passesXF(s, key, value) {
+    if (!value) return true;
+    const have = xfValues(s, key);
+    // A store that ships worldwide ships to every region.
+    return have.includes(value) || (key === 'shipsTo' && have.includes('Global'));
+}
+// Share of a directory's stores with data for a filter, 0 to 1.
+function filterCoverage(list, key) {
+    return list.length ? list.filter(s => xfValues(s, key).length).length / list.length : 0;
+}
+// A filter's control is shown only when at least this share of the directory has data for it.
+// Below that, using it would hide most stores for lack of data, not because they do not match.
+const FILTER_COVERAGE_MIN = 0.5;
+function xfOptions(list, key) {
+    const order = key === 'category' ? Object.keys(DETAILED_CATEGORIES) : key === 'priceBand' ? Object.keys(PRICE_BANDS) : REGIONS.filter(r => r !== 'Global');
+    return order.filter(v => list.some(s => passesXF(s, key, v)));
+}
 // With an inseam filter on, also show stores that name their lengths (Long, X-Long) instead of giving inches.
 let includeNamed = false;
 // Set by a link from the homepage search: show exactly this retailer, by name.
@@ -101,7 +155,10 @@ function readURLState() {
     const sort = ['tall', 'az', 'inseam'].includes(sortRaw) ? sortRaw : 'tall';
     const ins = Math.max(0, parseInt(p.get('ins') || '0', 10) || 0);
     const ft = (p.get('ft') || '').split(',').map(s => s.trim()).filter(k => AF.hasOwnProperty(k));
+    const xf = {};
+    Object.keys(XF).forEach(k => { const v = p.get(XF_PARAM[k]) || ''; xf[k] = xfValid(k, v) ? v : ''; });
     return {
+        xf,
         tab: normalizeTab(tabRaw),
         q: p.get('q') || '',
         sort,
@@ -123,6 +180,7 @@ function buildQueryString() {
     p.set('ins', String(minInseam));
     const ftParts = ['tallSpecific', 'tallSection', 'bigTall', 'runsLong', 'madeToMeasure', 'hideBigTall', 'hasTops', 'hasBottoms', 'favorites'].filter(k => AF[k]);
     if (ftParts.length) p.set('ft', ftParts.join(','));
+    Object.keys(XF).forEach(k => { if (XF[k]) p.set(XF_PARAM[k], XF[k]); });
     if (includeNamed && minInseam > 0) p.set('named', '1');
     if (onlyStore) p.set('store', onlyStore);
     return '?' + p.toString();
@@ -154,6 +212,7 @@ function applyURLStateToUI(st) {
     includeNamed = st.named && st.ins > 0;
     onlyStore = st.store;
     Object.keys(AF).forEach(k => { AF[k] = st.ft.includes(k); });
+    Object.keys(XF).forEach(k => { XF[k] = (st.xf || {})[k] || ''; });
     // A link asking to both show only and hide Big & Tall: showing wins.
     if (AF.bigTall) AF.hideBigTall = false;
     const sel = document.getElementById('sortSelect');
@@ -271,14 +330,6 @@ function shopUrl(s) {
     return s.collectionUrl || s.url;
 }
 
-// Region badge. There is no region field in the data yet, so this reads only what is
-// already on file: a .uk web address, or a note that says UK. Anything else shows no badge.
-function regionFor(domain, note) {
-    if (/\.uk$/i.test(String(domain || '').trim())) return 'UK';
-    if (/\bUK\b/.test(String(note || ''))) return 'UK';
-    return '';
-}
-
 // The headline measurement on a card: the inseam in inches when on file, else the
 // named lengths. A store that sells bottoms with neither says so in plain words.
 // A store that sells no bottoms has no inseam to show.
@@ -291,19 +342,33 @@ function cardMeasure(s) {
     return s.hasBottoms ? { empty: INSEAM_MISSING } : null;
 }
 
-// The rows under the headline measurement: every sizing row it did not use, then what the store sells.
+// What the store sells: the detailed list when one is on file, else tops and bottoms.
+function sellsLabel(s) {
+    if ((s.categoriesDetailed || []).length) return s.categoriesDetailed.map(c => DETAILED_CATEGORIES[c]).join(', ');
+    return [s.hasTops ? 'Tops' : '', s.hasBottoms ? 'Bottoms' : ''].filter(Boolean).join(', ');
+}
+
+// The rows under the headline measurement: every sizing row it did not use, then what the
+// store sells, then price, shipping and returns. A row with nothing on file is left out.
 function cardRows(s) {
     const used = (cardMeasure(s) || {}).label;
     const rows = sizingRows(s).filter(r => r.label !== used);
-    const sells = [s.hasTops ? 'Tops' : '', s.hasBottoms ? 'Bottoms' : ''].filter(Boolean).join(', ');
-    if (sells) rows.push({ label: 'Sells', value: sells });
+    const add = (label, value) => { if (value) rows.push({ label, value }); };
+    add('Height', s.heightRange);
+    add('Dress sizes', s.dressSizeRange);
+    add('Shoe sizes', s.shoeSizeRange);
+    add('Sells', sellsLabel(s));
+    add('Price', PRICE_BANDS[s.priceBand]);
+    add('Ships to', (s.shipsTo || []).join(', '));
+    add('Returns', s.returnsNote);
     return rows;
 }
 
-// A date only when one is on file for a verified store. Never a made-up date.
+// Three states. A date only when one is on file for a verified store. Never a made-up date.
 const NOT_VERIFIED = 'Not verified yet';
+const NEEDS_REVIEW = 'Needs review';
 function verificationLabel(s) {
-    return lastVerifiedLabel(s) || NOT_VERIFIED;
+    return lastVerifiedLabel(s) || ((s.verification || {}).status === 'needs review' ? NEEDS_REVIEW : NOT_VERIFIED);
 }
 
 function classBadgeHTML(s) {
@@ -344,6 +409,14 @@ function storeCardHTML(s, opts) {
                 + safeName + ' ' + ARROW_OUT + NEW_TAB + '</a>'
             : '<a class="shop-btn" href="' + href + '">Shop ' + safeName + '</a>';
 
+    // Narrower collections at the same store. Plain links: never affiliate, never sponsored.
+    // The stylesheet adds the ↗ to any link that opens a new tab.
+    const more = (s.secondaryLinks || []).map(l => ({ label: l.label, href: safeUrl(l.url) })).filter(l => l.href);
+    const links = !more.length ? ''
+        : '<ul class="card-links" aria-label="More at ' + safeName + '">' + more.map(l =>
+            '<li><a href="' + l.href + '"' + (interactive ? ' target="_blank" rel="noopener noreferrer"' : '') + '>'
+            + escapeHtml(l.label) + (interactive ? NEW_TAB : '') + '</a></li>').join('') + '</ul>';
+
     const report = '<a class="card-report" href="/?modal=feedback"'
         + (interactive ? ' data-action="open-feedback" aria-haspopup="dialog" data-report-store="' + safeName + '"' : '')
         + '>Report an issue<span class="sr-only"> with ' + safeName + '</span></a>';
@@ -357,6 +430,7 @@ function storeCardHTML(s, opts) {
         + (rows ? '<dl class="sizing">' + rows + '</dl>' : '')
         + '<p class="card-verified">' + escapeHtml(verificationLabel(s)) + '</p>'
         + shop
+        + links
         + report
         + '</div>'
         + (interactive
@@ -432,7 +506,8 @@ function matchesSearch(s, q) {
         s.tallSpecific ? 'tall-specific tall specific dedicated tall-only'
             : s.bigTall ? 'big and tall big-and-tall big tall' : 'mainstream',
         s.hasTops ? 'tops shirts' : '',
-        s.hasBottoms ? 'bottoms pants jeans' : ''
+        s.hasBottoms ? 'bottoms pants jeans' : '',
+        (s.categoriesDetailed || []).map(c => DETAILED_CATEGORIES[c]).join(' ')
     ].concat(sizingRows(s).map(r => r.label + ' ' + r.value));
     const text = expandMeasurements(normalizeMarks(fields.join(' ')));
     const terms = q.split(/\s+/).filter(Boolean);
@@ -484,6 +559,15 @@ function switchTab(t, opts) {
         document.getElementById('f-' + k).hidden = !list.some(s => s.classification === CLASS_FILTERS[k]);
     });
     document.getElementById('f-hideBigTall').hidden = !list.some(s => s.bigTall);
+    // Category, price and shipping filters appear by themselves once enough stores have the data.
+    Object.keys(XF).forEach(k => {
+        const row = document.getElementById('xrow-' + k);
+        const sel = document.getElementById('x-' + k);
+        if (!row || !sel) return;
+        row.hidden = filterCoverage(list, k) < FILTER_COVERAGE_MIN;
+        sel.innerHTML = '<option value="">Any</option>' + xfOptions(list, k).map(v =>
+            '<option value="' + escapeHtml(v) + '">' + escapeHtml(xfValueLabel(k, v)) + '</option>').join('');
+    });
     document.getElementById('favNotice').textContent = '';
 
     clearFilters(true, !!opts.preserveSearch);
@@ -877,6 +961,7 @@ function setInseam(v) {
 
 function clearFilters(silent, keepSearch) {
     Object.keys(AF).forEach(k => { AF[k] = false; });
+    Object.keys(XF).forEach(k => { XF[k] = ''; });
     minInseam = 0;
     includeNamed = false;
     onlyStore = '';
@@ -890,6 +975,7 @@ function clearFilters(silent, keepSearch) {
 // The filters that are on, as chips: [{ id, label }].
 function activeFilters() {
     const chips = Object.keys(AF).filter(k => AF[k]).map(k => ({ id: k, label: FILTER_LABELS[k] }));
+    Object.keys(XF).filter(k => XF[k]).forEach(k => chips.push({ id: k, label: XF_LABEL[k] + ': ' + xfValueLabel(k, XF[k]) }));
     if (minInseam > 0) chips.push({ id: 'inseam', label: 'Max inseam at least ' + minInseam + '″' });
     const q = document.getElementById('searchInput').value.trim();
     if (q) chips.push({ id: 'search', label: 'Search: ' + q });
@@ -902,6 +988,7 @@ function removeFilter(id) {
     else if (id === 'search') document.getElementById('searchInput').value = '';
     else if (id === 'store') onlyStore = '';
     else if (AF.hasOwnProperty(id)) AF[id] = false;
+    else if (XF.hasOwnProperty(id)) XF[id] = '';
     render();
     pushFilterURL();
     // The chip is gone; move focus to the next one, or back to the filters.
@@ -917,6 +1004,7 @@ function passesFilters(s, q, favs, skip) {
     if (skip !== 'hideBigTall' && AF.hideBigTall && s.bigTall) return false;
     if (skip !== 'hasTops' && AF.hasTops && !s.hasTops) return false;
     if (skip !== 'hasBottoms' && AF.hasBottoms && !s.hasBottoms) return false;
+    if (Object.keys(XF).some(k => k !== skip && !passesXF(s, k, XF[k]))) return false;
     if (skip !== 'search' && !matchesSearch(s, q)) return false;
     return true;
 }
@@ -940,6 +1028,7 @@ function syncFilterControls() {
     setPressed(document.getElementById('f-all'), !any);
     Object.keys(AF).forEach(k => setPressed(document.getElementById('f-' + k), AF[k]));
     document.querySelectorAll('[data-ins]').forEach(b => setPressed(b, +b.dataset.ins === minInseam));
+    Object.keys(XF).forEach(k => { const sel = document.getElementById('x-' + k); if (sel) sel.value = XF[k]; });
     const chips = activeFilters();
     document.getElementById('activeFilters').style.display = chips.length ? '' : 'none';
     document.getElementById('chipList').innerHTML = chips.map(c =>
@@ -1111,6 +1200,15 @@ async function initApp() {
             _skipUrlSync = false;
             focusHeading();
         });
+        document.querySelectorAll('select[data-xfilter]').forEach(sel => {
+            sel.addEventListener('change', function () {
+                const key = this.dataset.xfilter;
+                XF[key] = xfValid(key, this.value) ? this.value : '';
+                trackEvent('filter_used', { filter_key: key, tab });
+                render();
+                pushFilterURL();
+            });
+        });
         const sortSel = document.getElementById('sortSelect');
         if (sortSel) {
             sortSel.addEventListener('change', function () {
@@ -1151,7 +1249,16 @@ if (_BROWSER) {
         passesFilters,
         isNamedOnly,
         BIG_TALL,
-        regionFor,
+        DETAILED_CATEGORIES,
+        REGIONS,
+        PRICE_BANDS,
+        XF,
+        passesXF,
+        filterCoverage,
+        xfOptions,
+        FILTER_COVERAGE_MIN,
+        sellsLabel,
+        NEEDS_REVIEW,
         cardMeasure,
         cardRows,
         verificationLabel,

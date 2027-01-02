@@ -27,13 +27,28 @@ def format_inseam(data):
     return f"Up to {high}″"
 
 
-def region_for(domain, note):
-    """No region field exists yet: read only a .uk address or a note that says UK."""
-    if re.search(r"\.uk$", (domain or "").strip(), re.I):
-        return "UK"
-    if re.search(r"\bUK\b", note or ""):
-        return "UK"
-    return ""
+DETAILED_CATEGORIES = {
+    "jeans": "Jeans", "trousers": "Trousers", "dresses": "Dresses", "tops": "Tops",
+    "jackets-coats": "Jackets and coats", "activewear": "Activewear", "swimwear": "Swimwear",
+    "loungewear": "Loungewear", "shoes": "Shoes", "suits-workwear": "Suits and workwear",
+    "shorts": "Shorts", "skirts": "Skirts", "knitwear": "Knitwear", "underwear": "Underwear",
+}
+REGIONS = ("US", "UK", "EU", "CA", "AU", "Global")
+PRICE_BANDS = {"budget": "Budget", "mid": "Mid-range", "premium": "Premium", "luxury": "Luxury"}
+NEEDS_REVIEW = "Needs review"
+
+
+def region_of(data):
+    """The storefront region on file. Unknown, or nothing on file, shows no badge."""
+    return data.get("region") if data.get("region") in REGIONS else ""
+
+
+def sells_label(data):
+    detailed = [DETAILED_CATEGORIES[c] for c in data.get("categoriesDetailed") or [] if c in DETAILED_CATEGORIES]
+    if detailed:
+        return ", ".join(detailed)
+    categories = data.get("categories", [])
+    return ", ".join(name for key, name in (("tops", "Tops"), ("bottoms", "Bottoms")) if key in categories)
 
 
 def card_measure(data):
@@ -55,21 +70,23 @@ def card_rows(data):
             ("Tops", data.get("tops")),
             ("Bottoms", data.get("bottoms")),
             ("Women's sizes", data.get("womensSizes"))]
-    rows = [(label, value) for label, value in rows if value and label != used]
-    categories = data.get("categories", [])
-    sells = ", ".join(name for key, name in (("tops", "Tops"), ("bottoms", "Bottoms")) if key in categories)
-    if sells:
-        rows.append(("Sells", sells))
-    return rows
+    rows += [("Height", data.get("heightRange")),
+             ("Dress sizes", data.get("dressSizeRange")),
+             ("Shoe sizes", data.get("shoeSizeRange")),
+             ("Sells", sells_label(data)),
+             ("Price", PRICE_BANDS.get(data.get("priceBand"))),
+             ("Ships to", ", ".join(r for r in data.get("shipsTo") or [] if r in REGIONS)),
+             ("Returns", data.get("returnsNote"))]
+    return [(label, value) for label, value in rows if value and label != used]
 
 
 def verification_label(data):
-    """A date only for a verified entry with a recorded source. Never a made-up date."""
+    """Three states. A date only for a verified entry with a recorded source. Never a made-up date."""
     v = data.get("verification") or {}
     m = re.match(r"^(\d{4})-(\d{2})-\d{2}$", v.get("lastVerified") or "")
     if v.get("status") == "verified" and v.get("sourceUrl") and m and 1 <= int(m.group(2)) <= 12:
         return f"Last verified {MONTHS[int(m.group(2)) - 1]} {m.group(1)}"
-    return NOT_VERIFIED
+    return NEEDS_REVIEW if v.get("status") == "needs review" else NOT_VERIFIED
 
 
 def listing(store, key):
@@ -80,7 +97,7 @@ def listing(store, key):
     badge_class = {"Tall-Only": " badge-tall-only", "Big & Tall": " badge-big-tall"}.get(classification, "")
     star = "★ " if classification == "Tall-Only" else ""
     badges = f'<li class="badge badge-class{badge_class}">{star}{escape(classification)}</li>'
-    region = region_for(store.get("domain"), data.get("note"))
+    region = region_of(data)
     if region:
         badges += f'<li class="badge badge-region"><span class="sr-only">Region: </span>{escape(region)}</li>'
 
@@ -95,6 +112,11 @@ def listing(store, key):
 
     rows = "".join(f'<div class="sizing-row"><dt>{escape(label)}</dt><dd>{escape(value)}</dd></div>'
                    for label, value in card_rows(data))
+    more = [link for link in data.get("secondaryLinks") or [] if link.get("label") and link.get("url")]
+    links = ""
+    if more:
+        items = "".join(f'<li><a href="{escape(link["url"])}">{escape(link["label"])}</a></li>' for link in more)
+        links = f'<ul class="card-links" aria-label="More at {name}">{items}</ul>'
     note = f'<p class="card-note">{escape(data["note"])}</p>' if data.get("note") else ""
     return ('<li><div class="card-wrap"><div class="store-card">'
             f'<h2 class="link-title">{name}</h2>'
@@ -103,6 +125,7 @@ def listing(store, key):
             + (f'<dl class="sizing">{rows}</dl>' if rows else "")
             + f'<p class="card-verified">{escape(verification_label(data))}</p>'
             f'<a class="shop-btn" href="{escape(url)}">Shop {name}</a>'
+            f'{links}'
             f'<a class="card-report" href="/?modal=feedback">Report an issue<span class="sr-only"> with {name}</span></a>'
             '</div></div></li>')
 
