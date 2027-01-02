@@ -171,7 +171,9 @@ describe('homepage structure', () => {
 
     it('teases only guides that exist', () => {
         const hrefs = [...home.querySelectorAll('.hp-guides a')].map(a => a.getAttribute('href'));
-        expect(hrefs).toEqual(['/how-we-review/', '/resources/']);
+        expect(hrefs).toEqual(app.GUIDES.map(g => '/guides/' + g.slug + '/'));
+        expect(hrefs.length).toBe(3);
+        expect([...home.querySelectorAll('.hp-guides-more a')].map(a => a.getAttribute('href'))).toEqual(['/guides/', '/how-we-review/', '/resources/']);
         hrefs.forEach(h => expect(readFileSync(h.slice(1) + 'index.html', 'utf8').length).toBeGreaterThan(0));
     });
 

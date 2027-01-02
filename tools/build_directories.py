@@ -189,3 +189,6 @@ if __name__ == "__main__":
     # The homepage's descriptions and structured data carry the same counts.
     import build_home
     build_home.build(records)
+    # Guides are static pages too, and share the sitemap.
+    import build_guides
+    build_guides.build_all()

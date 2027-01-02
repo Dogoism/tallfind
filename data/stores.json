@@ -512,9 +512,12 @@
         "tops",
         "bottoms"
       ],
-      "inseamMin": null,
-      "inseamMax": null,
-      "inseams": [],
+      "inseamMin": 35,
+      "inseamMax": 37,
+      "inseams": [
+        35,
+        37
+      ],
       "waist": null,
       "tops": "XS–2XL (sizes 2–20)",
       "bottoms": null,
@@ -524,8 +527,8 @@
       "collectionUrl": null,
       "verification": {
         "status": "needs review",
-        "sourceUrl": "https://americantall.com/pages/size-chart-plain-text",
-        "lastVerified": null
+        "sourceUrl": "https://americantall.com/products/curve-high-rise-straight-leg-jeans-in-deep-indigo-wash",
+        "lastVerified": "2027-01-02"
       },
       "categoriesDetailed": [
         "jeans",
@@ -3685,9 +3688,13 @@
         "tops",
         "bottoms"
       ],
-      "inseamMin": null,
-      "inseamMax": null,
-      "inseams": [],
+      "inseamMin": 34,
+      "inseamMax": 38,
+      "inseams": [
+        34,
+        36,
+        38
+      ],
       "waist": null,
       "tops": null,
       "bottoms": null,
@@ -3697,8 +3704,8 @@
       "collectionUrl": null,
       "verification": {
         "status": "unverified",
-        "sourceUrl": null,
-        "lastVerified": null
+        "sourceUrl": "https://simplytall.com/products/sophia-straight-leg-jean-simply-tall-womens-clothing",
+        "lastVerified": "2027-01-02"
       },
       "categoriesDetailed": [
         "jeans",
