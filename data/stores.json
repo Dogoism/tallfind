@@ -200,12 +200,12 @@
       "bottoms": "Tall S–4XL",
       "womensSizes": null,
       "namedLengths": [],
-      "note": "Limited tall selection",
+      "note": null,
       "collectionUrl": "https://www.adidas.com/us/men-tall",
       "verification": {
-        "status": "needs review",
+        "status": "verified",
         "sourceUrl": "https://www.adidas.com/us/help/size_charts/men-pants_shorts",
-        "lastVerified": null
+        "lastVerified": "2027-01-02"
       },
       "categoriesDetailed": [
         "tops",
@@ -219,7 +219,7 @@
         "Unknown"
       ],
       "returnsNote": "Most online orders within 30 days of receipt. Certain Hype products have shorter windows and some items are final sale.",
-      "heightRange": "6'0\" and taller (Tall apparel)",
+      "heightRange": "6'0\" and taller (collection guidance). Over 6'2\" (Tall size charts)",
       "shoeSizeRange": null
     }
   },
@@ -342,16 +342,16 @@
       "inseamMax": 38,
       "inseams": [],
       "waist": null,
-      "tops": "S–2XL",
+      "tops": "XS–2XL (selected tops)",
       "bottoms": null,
-      "womensSizes": "27–36 (brand-specific)",
+      "womensSizes": "26–38 (selected jeans, brand-specific)",
       "namedLengths": [],
-      "note": null,
+      "note": "Ships to continental US only.",
       "collectionUrl": null,
       "verification": {
-        "status": "needs review",
+        "status": "verified",
         "sourceUrl": "https://amallitalli.com/pages/size-chart",
-        "lastVerified": null
+        "lastVerified": "2027-01-02"
       },
       "categoriesDetailed": [
         "jeans",
@@ -466,18 +466,23 @@
       ],
       "inseamMin": 34,
       "inseamMax": 40,
-      "inseams": [],
+      "inseams": [
+        34,
+        36,
+        38,
+        40
+      ],
       "waist": "28–42″",
-      "tops": "Semi-Tall, Tall, Xtra Tall S–3XL",
+      "tops": "Semi-Tall, Tall, Extra Tall S–2XL",
       "bottoms": null,
       "womensSizes": null,
       "namedLengths": [],
-      "note": "Sizing and quality vary by item; check reviews",
+      "note": null,
       "collectionUrl": null,
       "verification": {
-        "status": "needs review",
-        "sourceUrl": "https://americantall.com/pages/faqs",
-        "lastVerified": null
+        "status": "verified",
+        "sourceUrl": "https://americantall.com/pages/frequently-asked-questions",
+        "lastVerified": "2027-01-02"
       },
       "categoriesDetailed": [
         "jeans",
@@ -519,14 +524,14 @@
         37
       ],
       "waist": null,
-      "tops": "XS–2XL (sizes 2–20)",
+      "tops": "XS–2XL (US dress-size equivalents 0–20, Tall tops)",
       "bottoms": null,
-      "womensSizes": "XS–2XL (sizes 2–36)",
+      "womensSizes": "XS–2XL; selected pants US 2–20; jeans 25–36",
       "namedLengths": [],
-      "note": "Sizing and quality vary by item; check reviews",
+      "note": null,
       "collectionUrl": null,
       "verification": {
-        "status": "needs review",
+        "status": "verified",
         "sourceUrl": "https://americantall.com/products/curve-high-rise-straight-leg-jeans-in-deep-indigo-wash",
         "lastVerified": "2027-01-02"
       },
@@ -989,7 +994,7 @@
         36,
         38
       ],
-      "waist": "30–40″",
+      "waist": "30–44″ (selected full-length bottoms); shorts from 28″",
       "tops": "S–3XL",
       "bottoms": "S–4XL",
       "womensSizes": null,
@@ -997,9 +1002,9 @@
       "note": null,
       "collectionUrl": null,
       "verification": {
-        "status": "needs review",
+        "status": "verified",
         "sourceUrl": "https://bobby-love.com/pages/size-chart",
-        "lastVerified": null
+        "lastVerified": "2027-01-02"
       },
       "categoriesDetailed": [
         "tops",
@@ -1847,29 +1852,35 @@
     "url": "https://www.girav.com",
     "affiliateUrl": null,
     "men": {
-      "classification": "Tall-Only",
+      "classification": "Runs Long",
       "categories": [
         "tops",
         "bottoms"
       ],
-      "inseamMin": null,
-      "inseamMax": null,
-      "inseams": [],
+      "inseamMin": 32,
+      "inseamMax": 38,
+      "inseams": [
+        32,
+        34,
+        36,
+        38
+      ],
       "waist": null,
-      "tops": "Tall S–2XL / Tall Long S–3XL / Tall Extra Long M–3XL",
-      "bottoms": "Long S–2XL / Extra Long M–2XL / XX-Long M–2XL",
+      "tops": "Standard Long S–2XL / Long S–3XL / Extra Long M–3XL",
+      "bottoms": "Selected chinos: Standard Long 32″, Long 34″, Extra Long 36″, XX-Long 38″",
       "womensSizes": null,
       "namedLengths": [
+        "Standard Long",
         "Long",
-        "X-Long",
+        "Extra Long",
         "XX-Long"
       ],
-      "note": "European-based tall-specific store",
+      "note": "Longer-length specialist. Standard Long fits medium height; Long and Extra Long fits are for taller men.",
       "collectionUrl": null,
       "verification": {
-        "status": "needs review",
+        "status": "verified",
         "sourceUrl": "https://www.girav.com/about-girav/size-system",
-        "lastVerified": null
+        "lastVerified": "2027-01-02"
       },
       "categoriesDetailed": [
         "jeans",
@@ -1941,13 +1952,12 @@
     "men": {
       "classification": "Tall-Only",
       "categories": [
-        "tops",
-        "bottoms"
+        "tops"
       ],
       "inseamMin": null,
-      "inseamMax": 42,
+      "inseamMax": null,
       "inseams": [],
-      "waist": "32–40″",
+      "waist": null,
       "tops": "Tall S–6XL / Extra Tall S–3XL",
       "bottoms": null,
       "womensSizes": null,
@@ -1955,9 +1965,9 @@
       "note": null,
       "collectionUrl": null,
       "verification": {
-        "status": "needs review",
+        "status": "verified",
         "sourceUrl": "https://haveittall.com/pages/mens-tall-t-shirt-fit-guide",
-        "lastVerified": null
+        "lastVerified": "2027-01-02"
       },
       "categoriesDetailed": [
         "tops",
@@ -1968,7 +1978,7 @@
       "shipsTo": [
         "US"
       ],
-      "returnsNote": "90-day return policy.",
+      "returnsNote": "90-day returns. Final sale items excluded.",
       "heightRange": null,
       "shoeSizeRange": null
     }
@@ -2756,20 +2766,26 @@
       "note": "UK-based; designed for women 5'8\" and taller.",
       "collectionUrl": null,
       "verification": {
-        "status": "needs review",
+        "status": "verified",
         "sourceUrl": "https://www.longlegslondon.com/en-us/pages/about-us",
-        "lastVerified": null
+        "lastVerified": "2027-01-02"
       },
       "categoriesDetailed": [
+        "jeans",
         "trousers",
         "tops",
         "activewear",
+        "loungewear",
         "skirts"
       ],
       "region": "UK",
       "priceBand": "mid",
       "shipsTo": [
-        "UK"
+        "UK",
+        "US",
+        "CA",
+        "EU",
+        "AU"
       ],
       "returnsNote": "Eligible merchandise must be sent back within 14 days of receipt.",
       "heightRange": "5’8 and above",
@@ -2781,7 +2797,7 @@
     "name": "Long Tall Sally",
     "domain": "longtallsally.com",
     "directory": "women",
-    "url": "https://www.longtallsally.com/us",
+    "url": "https://www.longtallsally.com/",
     "affiliateUrl": null,
     "women": {
       "classification": "Tall-Only",
@@ -2793,16 +2809,16 @@
       "inseamMax": 38,
       "inseams": [],
       "waist": null,
-      "tops": "4–20, One Size",
+      "tops": "UK 8–24 (observed tops collection)",
       "bottoms": null,
-      "womensSizes": "4–28",
+      "womensSizes": "UK 8–24 advertised; general size chart through UK 28",
       "namedLengths": [],
       "note": null,
       "collectionUrl": null,
       "verification": {
-        "status": "needs review",
+        "status": "verified",
         "sourceUrl": "https://www.longtallsally.com/",
-        "lastVerified": null
+        "lastVerified": "2027-01-02"
       },
       "categoriesDetailed": [
         "jeans",
@@ -2971,9 +2987,9 @@
       "note": null,
       "collectionUrl": "https://www.marcellanyc.com/collections/tall-friendly",
       "verification": {
-        "status": "needs review",
+        "status": "verified",
         "sourceUrl": "https://www.marcellanyc.com/collections/tall-friendly",
-        "lastVerified": null
+        "lastVerified": "2027-01-02"
       },
       "categoriesDetailed": [
         "jeans",
@@ -3103,18 +3119,20 @@
       "bottoms": null,
       "womensSizes": null,
       "namedLengths": [],
-      "note": "Australian brand. 100% female-led; garments made in Australia and overseas.",
+      "note": "Australian-owned and designed, founded by Penni Lamprey. Garments made in Australia and overseas.",
       "collectionUrl": null,
       "verification": {
-        "status": "needs review",
+        "status": "verified",
         "sourceUrl": "https://www.missgandme.com.au/post/miss-g-and-me-frequently-asked-questions",
-        "lastVerified": null
+        "lastVerified": "2027-01-02"
       },
       "categoriesDetailed": [
         "trousers",
         "tops",
         "jackets-coats",
-        "activewear"
+        "activewear",
+        "knitwear",
+        "suits-workwear"
       ],
       "region": "AU",
       "priceBand": "mid",
@@ -3126,7 +3144,7 @@
         "EU"
       ],
       "returnsNote": "Contact the retailer by email within seven days of receipt. Customer pays initial return postage for size swaps.",
-      "heightRange": "5’9 - 6’4",
+      "heightRange": "5'9\" - 6'4\" (homepage); 5'10\" and above (FAQ)",
       "dressSizeRange": null,
       "shoeSizeRange": null
     }
@@ -3893,18 +3911,22 @@
       ],
       "inseamMin": 34,
       "inseamMax": 38,
-      "inseams": [],
+      "inseams": [
+        34,
+        36,
+        38
+      ],
       "waist": null,
       "tops": null,
       "bottoms": null,
       "womensSizes": null,
       "namedLengths": [],
-      "note": "Small denim-focused brand for tall women; limited public information, so verify sizing, stock, and return terms before ordering.",
+      "note": "Tall denim specialist. International returns and exchanges are generally unavailable.",
       "collectionUrl": null,
       "verification": {
-        "status": "needs review",
+        "status": "verified",
         "sourceUrl": "https://talloradenim.com/pages/about",
-        "lastVerified": null
+        "lastVerified": "2027-01-02"
       },
       "categoriesDetailed": [
         "jeans",
@@ -3913,10 +3935,14 @@
       "region": "CA",
       "priceBand": "mid",
       "shipsTo": [
-        "CA"
+        "CA",
+        "US",
+        "UK",
+        "EU",
+        "AU"
       ],
       "returnsNote": "Eligible Canadian orders qualify for store credit or size exchange within 15 days of delivery. International returns and exchanges generally unavailable.",
-      "heightRange": null,
+      "heightRange": "5'8\" and above (jeans)",
       "dressSizeRange": null,
       "shoeSizeRange": null
     }
@@ -3933,20 +3959,24 @@
         "tops",
         "bottoms"
       ],
-      "inseamMin": null,
-      "inseamMax": null,
-      "inseams": [],
-      "waist": null,
-      "tops": "S–L, sized by height (6'0\"–6'6\")",
+      "inseamMin": 36,
+      "inseamMax": 40,
+      "inseams": [
+        36,
+        38,
+        40
+      ],
+      "waist": "28–38″ (Original Jeans Slim Fit)",
+      "tops": "S–2XL, sized by height (6'0\"–7'0\", short-sleeve chart)",
       "bottoms": null,
       "womensSizes": null,
       "namedLengths": [],
       "note": "Tees built for tall, slim men; use the height and weight size calculator",
       "collectionUrl": null,
       "verification": {
-        "status": "needs review",
+        "status": "verified",
         "sourceUrl": "https://tallslimtees.com/pages/size-guide",
-        "lastVerified": null
+        "lastVerified": "2027-01-02"
       },
       "categoriesDetailed": [
         "jeans",
@@ -4465,18 +4495,23 @@
       ],
       "inseamMin": 34,
       "inseamMax": 40,
-      "inseams": [],
+      "inseams": [
+        34,
+        36,
+        38,
+        40
+      ],
       "waist": null,
-      "tops": "S-2XL",
+      "tops": "XS–2XL (selected styles)",
       "bottoms": null,
-      "womensSizes": "0–20",
+      "womensSizes": "UK 6–18 (XS–XXL)",
       "namedLengths": [],
-      "note": "Premium-quality, ethically made clothing designed for tall women (5'8\"+), with sustainable materials, bold prints, and international shipping.",
+      "note": "Tall women's clothing designed for 5'9\"+, with selected 34–40″ inseams and international shipping.",
       "collectionUrl": null,
       "verification": {
-        "status": "needs review",
+        "status": "verified",
         "sourceUrl": "https://yemzi.com/en-us/pages/faq",
-        "lastVerified": null
+        "lastVerified": "2027-01-02"
       },
       "categoriesDetailed": [
         "trousers",
@@ -4493,7 +4528,7 @@
       "shipsTo": [
         "UK"
       ],
-      "returnsNote": "Contact retailer within 30 days of receipt. Customer pays return postage. Unworn merchandise required.",
+      "returnsNote": "Eligible returns within 30 days of receipt. Customer pays return postage. Unworn merchandise required. A 1% restocking fee applies.",
       "heightRange": "5'9+",
       "dressSizeRange": null,
       "shoeSizeRange": null

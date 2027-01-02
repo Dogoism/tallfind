@@ -276,7 +276,7 @@ describe('entered data', () => {
     const BATCH_4 = {
         "2Tall men": ["UK", "mid", ["UK"], "6'4\" - 7'4\"", null, "UK 12, 12.5, 13, 13.5, 14, 14.5, 15, 16", "active", ["jeans", "trousers", "tops", "jackets-coats", "activewear", "swimwear", "loungewear", "shoes", "suits-workwear", "shorts", "knitwear"]],
         "Above The Crowd women": ["Unknown", "Unknown", ["Unknown"], null, null, null, "suspended", null],
-        "Adidas men": ["US", "mid", ["Unknown"], "6'0\" and taller (Tall apparel)", null, null, "active", ["tops", "trousers", "jackets-coats", "activewear"]],
+        "Adidas men": ["US", "mid", ["Unknown"], "6'0\" and taller (collection guidance). Over 6'2\" (Tall size charts)", null, null, "active", ["tops", "trousers", "jackets-coats", "activewear"]],
         "Alloy women": ["US", "mid", ["US", "CA", "UK", "EU", "AU"], null, "US 2, 4, 6, 8, 10, 12, 14, 16, 18, 20 (dresses size chart)", null, "active", ["jeans", "trousers", "dresses", "tops", "jackets-coats", "activewear", "loungewear", "shorts", "suits-workwear"]],
         "ALTA women": ["US", "mid", ["Unknown"], null, null, null, "active", ["jeans", "trousers", "dresses", "tops", "jackets-coats", "activewear", "loungewear"]],
         "Amalli Talli women": ["US", "mid", ["US"], null, null, null, "active", ["jeans", "trousers", "dresses", "tops", "jackets-coats", "loungewear", "shorts", "skirts", "knitwear", "suits-workwear"]],
@@ -298,18 +298,18 @@ describe('entered data', () => {
         "J.Hilburn men": ["US", "premium", ["US"], null, null, null, "active", ["tops", "trousers", "jackets-coats", "suits-workwear"]],
         "Just Tall men": ["UK", "budget", ["UK", "US", "CA"], "6'2\"+", null, null, "active", ["tops"]],
         "Leggzz women": ["US", "mid", ["Unknown"], null, null, null, "active", ["trousers", "tops"]],
-        "Long Legs London women": ["UK", "mid", ["UK"], "5’8 and above", null, null, "active", ["trousers", "tops", "activewear", "skirts"]],
+        "Long Legs London women": ["UK", "mid", ["UK", "US", "CA", "EU", "AU"], "5’8 and above", null, null, "active", ["jeans", "trousers", "tops", "activewear", "loungewear", "skirts"]],
         "Long Tall Sally women": ["UK", "mid", ["UK", "US", "CA", "EU", "AU"], "5'8\" and over", "UK 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28 (general clothing size chart)", "UK 4E, 4EEE, 5E, 5EEE, 6E, 6EEE, 7, 7E, 7EEE, 8, 8E, 8EEE, 9, 9E, 9EEE, 10, 10E, 10EEE, 11, 12, 13", "active", ["jeans", "trousers", "dresses", "tops", "jackets-coats", "activewear", "swimwear", "loungewear", "shoes", "suits-workwear", "shorts", "skirts", "knitwear"]],
         "Marcella NYC women": ["US", "premium", ["US", "CA", "AU"], null, null, null, "active", ["jeans", "trousers", "dresses", "tops", "jackets-coats", "skirts", "knitwear"]],
         "MediumTall men": ["NO", "mid", ["Unknown"], null, null, null, "active", ["trousers", "tops", "jackets-coats", "activewear", "knitwear", "underwear"]],
-        "Miss G & Me women": ["AU", "mid", ["AU", "US", "CA", "UK", "EU"], "5’9 - 6’4", null, null, "active", ["trousers", "tops", "jackets-coats", "activewear"]],
+        "Miss G & Me women": ["AU", "mid", ["AU", "US", "CA", "UK", "EU"], "5'9\" - 6'4\" (homepage); 5'10\" and above (FAQ)", null, null, "active", ["trousers", "tops", "jackets-coats", "activewear", "knitwear", "suits-workwear"]],
         "Navas men": ["Unknown", "Unknown", ["Unknown"], null, null, null, "suspended", null],
         "NYDJ women": ["US", "premium", ["US"], null, null, null, "active", ["jeans"]],
         "Simply Tall women": ["US", "premium", ["US", "UK"], null, null, null, "active", ["jeans", "trousers", "dresses", "tops", "jackets-coats", "activewear", "skirts", "knitwear"]],
         "TA3 women": ["US", "premium", ["US", "CA", "UK", "AU"], "5'9\" or taller (Extra Long swimwear recommendation)", null, null, "active", ["swimwear"]],
         "Tall Moi women": ["US", "Unknown", ["US"], null, null, null, "active", ["jeans", "trousers", "dresses", "tops", "skirts", "knitwear"]],
         "Tall Size women": ["US", "premium", ["US", "CA"], null, null, "US 10, 11, 11.5, 12, 12.5, 13, 13.5, 14, 15", "active", ["jeans", "trousers", "dresses", "tops", "swimwear", "loungewear", "shoes"]],
-        "Tallora Denim women": ["CA", "mid", ["CA"], null, null, null, "active", ["jeans", "tops"]],
+        "Tallora Denim women": ["CA", "mid", ["CA", "US", "UK", "EU", "AU"], "5'8\" and above (jeans)", null, null, "active", ["jeans", "tops"]],
         "TallSlim Tees men": ["US", "mid", ["US", "CA"], "6'2\"+ (general), 6’0″ to 7'0\" (short-sleeve size chart)", null, null, "active", ["jeans", "trousers", "tops", "jackets-coats", "activewear", "shorts", "knitwear"]],
         "Taylor Tall women": ["US", "Unknown", ["Unknown"], null, null, null, "suspended", null],
         "The Sixes women": ["US", "premium", ["US"], null, null, null, "active", ["trousers"]],
@@ -369,7 +369,7 @@ describe('entered data', () => {
         expect(entry('Long Tall Sally women').dressSizeRange).toBe('UK 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28 (general clothing size chart)');
         expect(Object.keys(BATCH_4).filter(k => BATCH_4[k][5]).sort())
             .toEqual(['2Tall men', 'American Tall men', 'American Tall women', 'Long Tall Sally women', 'TTYA LAB women', 'Tall Size women']);
-        expect(Object.keys(BATCH_4).filter(k => BATCH_4[k][3]).length).toBe(13);
+        expect(Object.keys(BATCH_4).filter(k => BATCH_4[k][3]).length).toBe(14); // Tallora Denim women gained a height in Verification Batch 1
         const band = (b) => Object.keys(BATCH_4).filter(k => BATCH_4[k][1] === b).length;
         expect([band('budget'), band('mid'), band('premium'), band('luxury'), band('Unknown')]).toEqual([3, 19, 10, 0, 8]); // premium includes Banana Republic men, from the audit
     });
@@ -507,5 +507,40 @@ describe('entered data', () => {
 
     it('lists Todd Shelton men for tops and bottoms', () => {
         expect(data.find(s => s.name === 'Todd Shelton').men.categories).toEqual(['tops', 'bottoms']);
+    });
+});
+
+describe('Verification Batch 1', () => {
+    const BATCH = ['Adidas men', 'Amalli Talli women', 'American Tall men', 'American Tall women', 'Bobby Love men', 'Girav men', 'HaveItTall men',
+        'Long Legs London women', 'Long Tall Sally women', 'Marcella NYC women', 'Miss G & Me women', 'Tallora Denim women', 'TallSlim Tees men', 'YEMZI women'];
+    const all = JSON.parse(readFileSync('data/stores.json', 'utf8'));
+    const get = (key) => { const i = key.lastIndexOf(' '); return all.find(s => s.name === key.slice(0, i))[key.slice(i + 1)]; };
+    const active = all.flatMap(s => ['men', 'women'].filter(d => s[d] && s[d].status !== 'suspended').map(d => s[d]));
+
+    it('marks the fourteen entries verified on 2 January 2027, each with a source', () => {
+        BATCH.forEach(k => {
+            const v = get(k).verification;
+            expect([v.status, v.lastVerified], k).toEqual(['verified', '2027-01-02']);
+            expect(v.sourceUrl, k).toMatch(/^https:\/\//);
+        });
+        expect(get('American Tall men').verification.sourceUrl).toBe('https://americantall.com/pages/frequently-asked-questions');
+    });
+
+    it('leaves 20 verified, none needing review and 79 unverified among 99 active entries', () => {
+        const n = (s) => active.filter(e => e.verification.status === s).length;
+        expect([all.length, active.length, n('verified'), n('needs review'), n('unverified')]).toEqual([92, 99, 20, 0, 79]);
+    });
+
+    it('holds the corrected values', () => {
+        const g = get('Girav men');
+        expect([g.classification, g.inseamMin, g.inseamMax, g.inseams, g.namedLengths]).toEqual(['Runs Long', 32, 38, [32, 34, 36, 38], ['Standard Long', 'Long', 'Extra Long', 'XX-Long']]);
+        const h = get('HaveItTall men');
+        expect([h.categories, h.inseamMax, h.waist, h.returnsNote]).toEqual([['tops'], null, null, '90-day returns. Final sale items excluded.']);
+        expect(get('Bobby Love men').inseams).toEqual([34, 36, 38]);
+        expect(get('American Tall men').inseams).toEqual([34, 36, 38, 40]);
+        expect(get('TallSlim Tees men').inseams).toEqual([36, 38, 40]);
+        expect(get('YEMZI women').shipsTo).toEqual(['UK']);
+        expect(get('Adidas men').shipsTo).toEqual(['Unknown']);
+        expect(all.find(s => s.name === 'Long Tall Sally').url).toBe('https://www.longtallsally.com/');
     });
 });
