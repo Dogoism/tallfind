@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-If you find a security issue in Tallfind, please do not open a public issue.
+If you find a security issue in TallFind, please do not open a public issue.
 Report it privately to the repository owner, or use GitHub private vulnerability reporting if it is enabled for this repository.
 
 Please include:

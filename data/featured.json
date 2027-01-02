@@ -5,12 +5,12 @@
     "domain": "americantall.com",
     "heroImage": "https://americantall.com/cdn/shop/files/ponte_hp_banner_desktop.jpg?v=1770914294&width=1600",
     "url": "https://www.americantall.com",
-    "blurb": "One of the broadest dedicated tall ranges available. Semi-Tall, Tall, and Xtra Tall tiers for both men and women. Men get 40\" inseams and waists from 28\" to 40\"; women get proportional fits from 5'9\" to 6'6\". The go-to starting point.",
+    "blurb": "A tall-only store for men and women. Men's tops come in Semi-Tall, Tall and Xtra Tall from S to 3XL, with waists from 28\" to 42\" and inseams from 34\" to 40\", for heights 6' to 7'1\". Women's sizes run XS to 2XL, for heights 5'9\" to 6'6\", and we confirmed 35\" and 37\" inseams on one jeans style.",
     "tags": [
-      "Tall-specific",
-      "Men & Women",
-      "40\" inseam",
-      "S–3XL"
+      "Tall-Only",
+      "Men and women",
+      "Men's inseam up to 40\"",
+      "Ships US, CA, UK, EU, AU"
     ],
     "tallSpecific": true
   },
@@ -19,12 +19,12 @@
     "name": "HaveItTall",
     "domain": "haveittall.com",
     "url": "https://www.haveittall.com",
-    "blurb": "The go-to for serious inseam length. 42\" options with waist sizes from 32\" to 40\". This tall-specific store consistently delivers for guys who've given up finding long enough pants anywhere else.",
+    "blurb": "A tall-only men's store in the US. Tall tops run S to 6XL and Extra Tall tops S to 3XL. Our record also lists waists from 32\" to 40\" and inseams up to 42\".",
     "tags": [
-      "Tall-specific",
-      "Tops S–3XL",
-      "42\" inseam",
-      "Waist 32\"–40\""
+      "Tall-Only",
+      "Men",
+      "Tall tops S–6XL",
+      "Inseam up to 42\""
     ],
     "tallSpecific": true
   },
@@ -34,11 +34,12 @@
     "domain": "longtallsally.com",
     "heroImage": null,
     "url": "https://www.longtallsally.com",
-    "blurb": "The original dedicated tall women's retailer. Decades of experience shows: pants up to size 28, tops to size 20, and a selection that genuinely understands the tall body rather than just hemming standard cuts.",
+    "blurb": "A tall-only women's store based in the UK, for heights 5'8\" and over. Tops come in sizes 4 to 20 and the range overall runs 4 to 28, with inseams up to 38\". Ships to the UK, US, Canada, EU and Australia.",
     "tags": [
-      "Tall-specific",
-      "Tops 4–20",
-      "Bottoms 4–28"
+      "Tall-Only",
+      "Women",
+      "Sizes 4–28",
+      "Inseam up to 38\""
     ],
     "tallSpecific": true
   },
@@ -48,12 +49,12 @@
     "domain": "oldnavy.com",
     "heroImage": null,
     "url": "https://www.oldnavy.com/browse/category.do?cid=55876",
-    "blurb": "The most accessible option for tall women on a budget. Tall sizes run XS to XXL in tops and 00 to 20 in bottoms, with tall options extending to dresses, outerwear, and swimwear. Rare to find that much range in one place.",
+    "blurb": "A tall section inside a budget store, for women 5'9\" and taller. Tall tops run XS to XXL and sizes 00 to 20, with tall options for dresses, outerwear and swimwear. Ships within the US.",
     "tags": [
-      "XS–XXL tops",
-      "00–20 bottoms",
-      "Dresses",
-      "Swimwear"
+      "Tall Section",
+      "Women",
+      "Tops XS–XXL",
+      "Sizes 00–20"
     ],
     "tallSpecific": false
   }

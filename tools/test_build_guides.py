@@ -49,6 +49,6 @@ def test_retailer_links_must_be_plain_https(tmp_path, monkeypatch):
 
 def test_titles_and_descriptions_fit_search_results():
     for guide in guides.GUIDES:
-        assert len(guide["title"] + " | Tallfind") <= 65, guide["slug"]
+        assert len(guide["title"] + " | TallFind") <= 65, guide["slug"]
         assert 70 <= len(guide["description"]) <= 160, guide["slug"]
     assert not re.search(r"\b(best|guaranteed|cheapest)\b", " ".join(g["title"] + g["description"] for g in guides.GUIDES), re.I)

@@ -1,4 +1,4 @@
-# Tallfind improvement run: report
+# TallFind improvement run: report
 
 Branch: `improve/tallfind-2026`, started from `main` at `10683e6`.
 Run scope: phases 0, 1, 2, 3, 4.
@@ -92,41 +92,32 @@ Chromium 159. Each cell was checked by script for horizontal scroll, clipped or 
 
 ### Contrast
 
-Measured in Chromium at 1280px from rendered colours. Large text (24px and up) needs 3:1; other text needs 4.5:1.
+Updated 2 January 2027 for the current palette (Deep Mocha, Baltic Blue, Steel Blue, Light Blue, Periwinkle). The table that stood here measured an earlier grey and teal palette and no longer described the site.
 
-| Text | Text colour | Background | Size | Ratio | Needed | Result |
-|---|---|---|---|---|---|---|
-| Body text (card sizing value) | #1F2937 | #FFFFFF | 14px | 14.68:1 | 4.5:1 | Pass |
-| Muted text (card note) | #505C70 | #FFFFFF | 14px | 6.76:1 | 4.5:1 | Pass |
-| Muted text (sizing label) | #505C70 | #FFFFFF | 14px | 6.76:1 | 4.5:1 | Pass |
-| Muted text ("Last verified") | #505C70 | #FFFFFF | 12px | 6.76:1 | 4.5:1 | Pass |
-| Muted text (page intro) | #505C70 | #F7F8FA | 15px | 6.36:1 | 4.5:1 | Pass |
-| Badge: Tall-Only | #1F2937 | #DCEEEE | 12px | 12.24:1 | 4.5:1 | Pass |
-| Badge: classification | #1F2937 | #FFFFFF | 12px | 14.68:1 | 4.5:1 | Pass |
-| Badge: category | #1F2937 | #EEF2F5 | 12px | 13.04:1 | 4.5:1 | Pass |
-| Button text: Shop | #FFFFFF | #1F2937 | 14px | 14.68:1 | 4.5:1 | Pass |
-| Filter pill | #1F2937 | #EEF2F5 | 12px | 13.04:1 | 4.5:1 | Pass |
-| Filter pill, selected | #1F2937 | #DCEEEE | 12px | 12.24:1 | 4.5:1 | Pass |
-| Active filter chip | #1F2937 | #DCEEEE | 13px | 12.24:1 | 4.5:1 | Pass |
-| Link: Clear all | #505C70 | #F7F8FA | 12px | 6.36:1 | 4.5:1 | Pass |
-| Section heading (teal serif, large) | #2F6F6F | #F7F8FA | 22px | 5.45:1 | 3:1 | Pass |
-| Header nav link | #1F2937 | #F7F8FA | 13px | 13.81:1 | 4.5:1 | Pass |
-| Hero button text | #1F2937 | #FFFFFF | 14px | 14.68:1 | 4.5:1 | Pass |
-| Category card heading (large) | #1F2937 | #FFFFFF | 35.2px | 14.68:1 | 3:1 | Pass |
-| Category card summary | #505C70 | #FFFFFF | 15px | 6.76:1 | 4.5:1 | Pass |
-| Shortcut link | #1F2937 | #EEF2F5 | 13px | 13.04:1 | 4.5:1 | Pass |
-| Link: Browse all stores | #1F2937 | #FFFFFF | 14px | 14.68:1 | 4.5:1 | Pass |
-| Marquee brand name (large) | #505C70 | #F7F8FA | 22px | 6.36:1 | 4.5:1 | Pass |
-| Section label | #2F6F6F | #F7F8FA | 12px | 5.45:1 | 4.5:1 | Pass |
-| Footer link | #FFFFFF at 65% | #1F2937 | 14px | 7.06:1 | 4.5:1 | Pass |
-| Footer text | #FFFFFF at 65% | #1F2937 | 14px | 7.06:1 | 4.5:1 | Pass |
-| Link in body text | #1F2937 | #F7F8FA | 16px | 13.81:1 | 4.5:1 | Pass |
-| Cookie banner text | #505C70 | #FFFFFF | 13px | 6.76:1 | 4.5:1 | Pass |
-| Cookie banner: Accept | #1F2937 | #EEF2F5 | 12px | 13.04:1 | 4.5:1 | Pass |
-| Cookie banner: Reject | #1F2937 | #EEF2F5 | 12px | 13.04:1 | 4.5:1 | Pass |
-| Hero headline (white, large) | #FFFFFF | photo + dark overlay, lightest pixel behind the text | n/a | 9.35:1 | 3:1 | Pass |
-| Hero sentence (white) | #FFFFFF | photo + dark overlay, lightest pixel behind the text | n/a | 11.47:1 | 4.5:1 | Pass |
-| Hero "Store data updated" line (white) | #FFFFFF | photo + dark overlay, lightest pixel behind the text | n/a | 13.10:1 | 4.5:1 | Pass |
+Measured in Chromium from computed colours on the homepage, both directories, a store page, the guides and a static page, at 1280px, iPhone 13 and 320px. Large text (24px and up, or 18.66px bold) needs 3:1; other text needs 4.5:1. Text over the hero photo is not covered by this table.
+
+| Text | Text colour | Background | Ratio | Needed | Result |
+|---|---|---|---|---|---|
+| Body text on the page | #463730 | #F4F9FA | 10.69:1 | 4.5:1 | Pass |
+| Headings on the page (large) | #463730 | #F4F9FA | 10.69:1 | 3:1 | Pass |
+| Body text on cards | #463730 | #FFFFFF | 11.35:1 | 4.5:1 | Pass |
+| Card measurement value (large) | #463730 | #FFFFFF | 11.35:1 | 3:1 | Pass |
+| Body text on quiet panels and advice boxes | #463730 | #E3F0F2 | 9.74:1 | 4.5:1 | Pass |
+| Muted text on the page | #6A5950 | #F4F9FA | 6.26:1 | 4.5:1 | Pass |
+| Muted text on cards, tile counts | #6A5950 | #FFFFFF | 6.65:1 | 4.5:1 | Pass |
+| Muted text on quiet panels, table headers | #6A5950 | #E3F0F2 | 5.70:1 | 4.5:1 | Pass |
+| Links and tile sublines on the page | #1F5673 | #F4F9FA | 7.50:1 | 4.5:1 | Pass |
+| Links and tile sublines on cards | #1F5673 | #FFFFFF | 7.96:1 | 4.5:1 | Pass |
+| Pick labels, "Our advice." label | #1F5673 | #E3F0F2 | 6.83:1 | 4.5:1 | Pass |
+| Link hover | #163F55 | #FFFFFF | 11.19:1 | 4.5:1 | Pass |
+| Buttons, selected filter pills, region badge | #FFFFFF | #1F5673 | 7.96:1 | 4.5:1 | Pass |
+| Tall-Only badge, active nav, filter chips, checked-date box | #463730 | #90C3C8 | 5.85:1 | 4.5:1 | Pass |
+| Big & Tall badge | #463730 | #B9B8D3 | 5.87:1 | 4.5:1 | Pass |
+| Footer text and links | #FFFFFF | #1F5673 | 7.96:1 | 4.5:1 | Pass |
+| Footer secondary text and links | #D3E6E9 | #1F5673 | 6.17:1 | 4.5:1 | Pass |
+| Footer wordmark accent (26px, large) | #90C3C8 | #1F5673 | 4.11:1 | 3:1 | Pass |
+
+Calculated from the token values, not read from a page: error text #9B1C1C on #F4F9FA 7.68:1; focus ring #163F55 on #F4F9FA 10.54:1; control outlines #5C86A5 on #F4F9FA 3.66:1 (3:1 needed). Steel Blue #759FBC is 2.82:1 on white, so it is used for rules and underlines only, never for text.
 
 The hero's small "Tall Clothing Directory" label was not sampled separately: **Hero text: needs manual check** for that one label. It sits in the same overlay as the headline.
 

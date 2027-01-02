@@ -34,7 +34,7 @@ describe('guide pages', () => {
         const url = 'https://tallfind.com/guides/' + slug + '/';
         const g = app.GUIDES.find(x => x.slug === slug);
         expect(d.querySelector('h1').textContent).toBe(g.title);
-        expect(d.title).toBe(g.title + ' | Tallfind');
+        expect(d.title).toBe(g.title + ' | TallFind');
         expect(d.querySelector('link[rel=canonical]').getAttribute('href')).toBe(url);
         const desc = d.querySelector('meta[name=description]').getAttribute('content');
         expect(desc.length).toBeGreaterThan(70);

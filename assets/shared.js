@@ -25,7 +25,7 @@
     var headerHTML =
         '<a class="skip-link" href="#content">Skip to main content</a>'
         + '<header>'
-        + '<a class="logo" href="' + ROOT_URL + '" aria-label="Tallfind home">Tall<em>find</em></a>'
+        + '<a class="logo" href="' + ROOT_URL + '" aria-label="TallFind home">Tall<em>Find</em></a>'
         + '<nav class="header-nav" aria-label="Main">'
         +   '<a class="pill pill-sm" href="' + ROOT_URL + '?tab=men">Men</a>'
         +   '<a class="pill pill-sm" href="' + ROOT_URL + '?tab=women">Women</a>'
@@ -47,7 +47,7 @@
             + '<div class="hp-footer-inner">'
             +   '<div class="hp-footer-grid">'
             +     '<div class="hp-footer-brand">'
-            +       '<div class="hp-footer-logo">Tall<em>find</em></div>'
+            +       '<div class="hp-footer-logo">Tall<em>Find</em></div>'
             +       '<p>Tall clothing stores<br>for men and women.</p>'
             +     '</div>'
             +     '<div class="hp-footer-col">'
@@ -71,8 +71,8 @@
             +     '</div>'
             +   '</div>'
             +   '<div class="hp-footer-bottom">'
-            +     '<span>© ' + new Date().getFullYear() + ' Tallfind · No active affiliate links as of December 2026. Brands can’t pay to be listed. <a href="' + pageUrl('how-we-review') + '#disclosure">Affiliate disclosure</a>.</span>'
-            +     '<span class="hp-footer-legal">Tallfind is an independent directory. Store and brand names are trademarks of their owners and are used only to identify them.</span>'
+            +     '<span>© ' + new Date().getFullYear() + ' TallFind · No active affiliate links as of December 2026. Brands can’t pay to be listed. <a href="' + pageUrl('how-we-review') + '#disclosure">Affiliate disclosure</a>.</span>'
+            +     '<span class="hp-footer-legal">TallFind is an independent directory. Store and brand names are trademarks of their owners and are used only to identify them.</span>'
             +   '</div>'
             + '</div>'
             + '</footer>';
@@ -87,7 +87,7 @@
         banner.setAttribute('aria-labelledby', 'consentTitle');
         banner.innerHTML =
             '<div class="consent-title" id="consentTitle">Privacy settings</div>'
-            + '<div class="consent-text">We use analytics to understand site usage and improve Tallfind. You can accept or reject analytics tracking.</div>'
+            + '<div class="consent-text">We use analytics to understand site usage and improve TallFind. You can accept or reject analytics tracking.</div>'
             + '<div class="consent-actions">'
             +   '<button id="consentReject" class="pill pill-sm" type="button" aria-label="Reject analytics">Reject</button>'
             +   '<button id="consentAccept" class="pill pill-sm" type="button" aria-label="Accept analytics">Accept</button>'

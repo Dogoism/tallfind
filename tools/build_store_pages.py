@@ -113,7 +113,7 @@ def measure_html(data):
 
 
 def outbound(url, text, extra=""):
-    """A plain link that leaves Tallfind. Never sponsored."""
+    """A plain link that leaves TallFind. Never sponsored."""
     return (f'<a href="{escape(url)}"{extra} target="_blank" rel="noopener noreferrer">{text}'
             '<span class="sr-only"> (opens in new tab)</span></a>')
 
@@ -187,11 +187,11 @@ def listed_as(store, keys):
     kinds = [store[k]["classification"] for k in keys]
     if all_suspended(store):
         parts = [f"{kind} for {'men' if k == 'men' else 'women'}" for k, kind in zip(keys, kinds)]
-        return f"{store['name']} is temporarily unavailable. It was listed on Tallfind as {' and '.join(parts)}."
+        return f"{store['name']} is temporarily unavailable. It was listed on TallFind as {' and '.join(parts)}."
     if len(keys) == 2 and kinds[0] == kinds[1]:
-        return f"{store['name']} is listed on Tallfind as {kinds[0]} for men and women."
+        return f"{store['name']} is listed on TallFind as {kinds[0]} for men and women."
     parts = [f"{kind} for {'men' if k == 'men' else 'women'}" for k, kind in zip(keys, kinds)]
-    return f"{store['name']} is listed on Tallfind as {' and '.join(parts)}."
+    return f"{store['name']} is listed on TallFind as {' and '.join(parts)}."
 
 
 def description(store, keys):
@@ -227,7 +227,7 @@ def json_ld(store, keys, url, title, desc, crumbs):
             "name": title,
             "description": desc,
             "inLanguage": "en",
-            "isPartOf": {"@type": "WebSite", "name": "Tallfind", "url": SITE + "/"},
+            "isPartOf": {"@type": "WebSite", "name": "TallFind", "url": SITE + "/"},
             "about": {"@type": "Organization", "name": store["name"], "url": store["url"]},
         },
     ]
@@ -241,7 +241,7 @@ def page_html(stores, store):
     slug = store_slug(store)
     name = escape(store["name"])
     url = f"{SITE}/{STORES_DIR}/{slug}/"
-    title = f"{store['name']}: tall sizes, inseams and details | Tallfind"
+    title = f"{store['name']}: tall sizes, inseams and details | TallFind"
     desc = description(store, keys)
 
     crumbs = [("Home", "/")]
@@ -277,7 +277,7 @@ def page_html(stores, store):
     <meta property="og:description" content="{d}">
     <meta property="og:type" content="website">
     <meta property="og:url" content="{url}">
-    <meta property="og:site_name" content="Tallfind">
+    <meta property="og:site_name" content="TallFind">
     <meta property="og:image" content="{SITE}/assets/og-image.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">

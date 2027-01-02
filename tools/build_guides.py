@@ -4,7 +4,7 @@ Each guide's copy is an HTML fragment in tools/guides/<slug>.html. This wraps it
 page, adds the breadcrumb, the Article data and the sitemap entries, and fills a few short marks:
   [[ext:URL|text]]   a link to a retailer's own page, opening in a new tab, with no tracking
   [[y]] / [[n]]      a table cell for a length that was, or was not, confirmed
-  [[def:Type]]       Tallfind's own definition of a store type
+  [[def:Type]]       TallFind's own definition of a store type
   [[diagram]]        the inseam diagram
 The build is deterministic: the same files in give the same pages out.
 """
@@ -75,7 +75,7 @@ def body_html(slug):
     if "[[diagram]]" in text:
         svg = (SRC / "inseam-diagram.svg").read_text(encoding="utf-8").strip()
         figure = ('<figure class="guide-figure">' + svg
-                  + "<figcaption>Inseam, rise and outseam on a pair of trousers laid flat. Original Tallfind drawing.</figcaption></figure>")
+                  + "<figcaption>Inseam, rise and outseam on a pair of trousers laid flat. Original TallFind drawing.</figcaption></figure>")
         text = text.replace("[[diagram]]", figure)
     if "[[" in text:
         raise ValueError(f"{slug} has an unfilled mark: {text[text.index('[['):][:40]}")
@@ -101,7 +101,7 @@ def _crumb_ld(crumbs):
 
 
 def _page(title, desc, path, og_type, ld, main, page):
-    t, d, url = escape(title + " | Tallfind"), escape(desc), SITE + path
+    t, d, url = escape(title + " | TallFind"), escape(desc), SITE + path
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -116,7 +116,7 @@ def _page(title, desc, path, og_type, ld, main, page):
     <meta property="og:description" content="{d}">
     <meta property="og:type" content="{og_type}">
     <meta property="og:url" content="{url}">
-    <meta property="og:site_name" content="Tallfind">
+    <meta property="og:site_name" content="TallFind">
     <meta property="og:image" content="{SITE}/assets/og-image.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -171,8 +171,8 @@ def guide_html(guide):
          "description": guide["description"], "url": SITE + path, "mainEntityOfPage": SITE + path,
          "datePublished": PUBLISHED, "dateModified": PUBLISHED, "inLanguage": "en",
          "image": f"{SITE}/assets/og-image.jpg",
-         "author": {"@type": "Organization", "name": "Tallfind", "url": f"{SITE}/"},
-         "publisher": {"@type": "Organization", "name": "Tallfind", "url": f"{SITE}/",
+         "author": {"@type": "Organization", "name": "TallFind", "url": f"{SITE}/"},
+         "publisher": {"@type": "Organization", "name": "TallFind", "url": f"{SITE}/",
                        "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/og-image.jpg"}}},
         _crumb_ld(crumbs),
     ]

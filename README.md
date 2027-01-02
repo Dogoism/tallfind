@@ -3,7 +3,7 @@ Tall Clothing Hub
 
 ## Repository protection
 
-Tallfind store listings are reviewed data. Before merging changes, especially updates to `data/*.json`, verify the store URL, tall sizing details, tops/bottoms availability, and any inseam claims from a reliable source.
+TallFind store listings are reviewed data. Before merging changes, especially updates to `data/*.json`, verify the store URL, tall sizing details, tops/bottoms availability, and any inseam claims from a reliable source.
 
 Recommended GitHub protection settings for the default branch:
 
