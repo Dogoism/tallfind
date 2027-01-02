@@ -88,9 +88,9 @@ describe('fit problem tiles', () => {
 
     it('are these fourteen, with these counts', () => {
         expect(tiles().map(t => [t.label, t.men, t.women])).toEqual([
-            ['Jeans', 21, 32], ['Trousers', 31, 32], ['Dresses', 0, 23], ['Tops', 42, 28], ['Jackets and coats', 29, 20],
-            ['Activewear', 22, 16], ['Swimwear', 7, 13], ['Loungewear', 14, 16], ['Shoes', 0, 5], ['Suits and workwear', 16, 6],
-            ['Shorts', 16, 11], ['Skirts', 0, 18], ['Knitwear', 20, 17], ['Underwear', 9, 0],
+            ['Jeans', 21, 33], ['Trousers', 31, 32], ['Dresses', 0, 23], ['Tops', 42, 28], ['Jackets and coats', 29, 20],
+            ['Activewear', 22, 16], ['Swimwear', 7, 13], ['Loungewear', 14, 17], ['Shoes', 0, 5], ['Suits and workwear', 16, 7],
+            ['Shorts', 16, 11], ['Skirts', 0, 18], ['Knitwear', 20, 18], ['Underwear', 9, 0],
         ]);
     });
 
@@ -118,7 +118,7 @@ describe('fit problem tiles', () => {
 describe('store types', () => {
     it('lists the five types with the definitions the store pages use', () => {
         expect(app.storeTypes().map(t => [t.name, t.men, t.women])).toEqual([
-            ['Tall-Only', 8, 15], ['Tall Section', 23, 30], ['Big & Tall', 15, 0], ['Runs Long', 6, 1], ['Made to Measure', 1, 0],
+            ['Tall-Only', 7, 15], ['Tall Section', 23, 30], ['Big & Tall', 15, 0], ['Runs Long', 7, 1], ['Made to Measure', 1, 0],
         ]);
         const py = readFileSync('tools/build_store_pages.py', 'utf8');
         Object.entries(app.CLASS_DEFS).forEach(([name, def]) => expect(py, name).toContain('"' + name + '": "' + def + '"'));

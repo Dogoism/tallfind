@@ -208,8 +208,9 @@ describe('inseam evidence from the guide research', () => {
         expect([women('American Tall').inseams, women('American Tall').inseamMin, women('American Tall').inseamMax]).toEqual([[35, 37], 35, 37]);
         expect([women('Simply Tall').inseams, women('Simply Tall').inseamMin, women('Simply Tall').inseamMax]).toEqual([[34, 36, 38], 34, 38]);
     });
-    it('records the product page and date, and leaves the status alone', () => {
-        expect(women('American Tall').verification).toEqual({ status: 'needs review', sourceUrl: 'https://americantall.com/products/curve-high-rise-straight-leg-jeans-in-deep-indigo-wash', lastVerified: '2027-01-02' });
+    it('records the product page and date', () => {
+        // American Tall women was marked verified in Verification Batch 1; Simply Tall is unchanged.
+        expect(women('American Tall').verification).toEqual({ status: 'verified', sourceUrl: 'https://americantall.com/products/curve-high-rise-straight-leg-jeans-in-deep-indigo-wash', lastVerified: '2027-01-02' });
         expect(women('Simply Tall').verification).toEqual({ status: 'unverified', sourceUrl: 'https://simplytall.com/products/sophia-straight-leg-jean-simply-tall-womens-clothing', lastVerified: '2027-01-02' });
     });
     it('shows on the store pages', () => {
