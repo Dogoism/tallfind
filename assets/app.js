@@ -26,12 +26,21 @@ const DETAILED_CATEGORIES = {
 const REGIONS = ['US', 'UK', 'EU', 'CA', 'AU', 'Global'];
 const PRICE_BANDS = { budget: 'Budget', mid: 'Mid-range', premium: 'Premium', luxury: 'Luxury' };
 
+// The address of a store's page: /stores/<slug>/. Mirrors page_slug() in tools/validate_data.py.
+// Lower case; accents removed; "&" becomes "and"; apostrophes and full stops are dropped;
+// every other run of characters that are not a-z or 0-9 becomes one hyphen.
+function storeSlug(name) {
+    return String(name || '').normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase()
+        .replace(/&/g, ' and ').replace(/['’‘.]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+
 // Flatten one retailer's record into the view a single directory shows.
 function storeView(rec, dir) {
     const d = rec[dir];
     const categories = d.categories || [];
     return {
         name: rec.name,
+        slug: rec.slug || storeSlug(rec.name),
         domain: rec.domain,
         dir,
         inBoth: !!(rec.men && rec.women),
@@ -166,7 +175,8 @@ function readURLState() {
         ft,
         named: p.get('named') === '1',
         store: p.get('store') || '',
-        modal: p.get('modal')
+        modal: p.get('modal'),
+        report: p.get('report') || ''
     };
 }
 
@@ -423,7 +433,8 @@ function storeCardHTML(s, opts) {
 
     return '<div class="card-wrap">'
         + '<div class="store-card">'
-        + '<' + tag + ' class="link-title">' + safeName + '</' + tag + '>'
+        + '<' + tag + ' class="link-title">'
+        + (s.slug ? '<a href="/stores/' + escapeHtml(s.slug) + '/">' + safeName + '</a>' : safeName) + '</' + tag + '>'
         + '<ul class="badges">' + badges + '</ul>'
         + measure
         + (s.note ? '<p class="card-note">' + escapeHtml(s.note) + '</p>' : '')
@@ -1189,7 +1200,12 @@ async function initApp() {
         history.replaceState({ tab }, '', path);
         _historyReady = true;
         if (st.modal === 'submit') { openOverlay('modalOverlay'); }
-        else if (st.modal === 'feedback') { openOverlay('feedbackOverlay'); }
+        else if (st.modal === 'feedback') {
+            openOverlay('feedbackOverlay');
+            // A store page's "Report an issue" link names the store: /?modal=feedback&report=<name>.
+            const box = document.getElementById('feedbackMessage');
+            if (st.report && box && !box.value.trim()) box.value = 'About ' + st.report.slice(0, 80) + ': ';
+        }
         window.addEventListener('popstate', function () {
             _skipUrlSync = true;
             const next = readURLState();
@@ -1249,6 +1265,7 @@ if (_BROWSER) {
         passesFilters,
         isNamedOnly,
         BIG_TALL,
+        storeSlug,
         DETAILED_CATEGORIES,
         REGIONS,
         PRICE_BANDS,

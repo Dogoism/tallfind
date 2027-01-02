@@ -3,6 +3,7 @@
 
 import json
 import re
+import unicodedata
 from pathlib import Path
 from urllib.parse import parse_qsl, urlparse
 
@@ -45,7 +46,26 @@ AFFILIATE_PARAMS = {
 }
 AFFILIATE_PARAM_PREFIXES = ("utm_",)
 
-STORE_FIELDS = {"name", "domain", "directory", "url", "affiliateUrl", "men", "women"}
+STORE_FIELDS = {"name", "domain", "directory", "url", "affiliateUrl", "men", "women", "slug"}
+SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+
+
+def page_slug(name):
+    """The address of a store's page: /stores/<slug>/. Mirrors storeSlug() in assets/app.js.
+
+    Lower case; accents removed; "&" becomes "and"; apostrophes and full stops are dropped;
+    every other run of characters that are not a-z or 0-9 becomes one hyphen.
+    """
+    text = unicodedata.normalize("NFKD", str(name or ""))
+    text = "".join(ch for ch in text if not unicodedata.combining(ch)).lower()
+    text = text.replace("&", " and ")
+    text = re.sub(r"['’‘.]", "", text)
+    return re.sub(r"[^a-z0-9]+", "-", text).strip("-")
+
+
+def store_slug(store):
+    """A store's page slug: its own "slug" field when set, else derived from its name."""
+    return store.get("slug") or page_slug(store.get("name"))
 SECTION_FIELDS = {
     "classification",
     "categories",
@@ -272,6 +292,7 @@ def validate_stores(stores):
 
     names = {}
     domains = {}
+    slugs = {}
     for index, store in enumerate(stores):
         label = f"stores[{index}]"
         if not isinstance(store, dict):
@@ -302,6 +323,20 @@ def validate_stores(stores):
             errors.append(f"{label} duplicate domain: {domain}")
         if domain:
             domains[domain] = index
+
+        # Each store has one page at /stores/<slug>/. Two stores may never share an address.
+        # A clash is fixed by giving one of them its own "slug", which then never changes.
+        if "slug" in store and not (isinstance(store["slug"], str) and SLUG_RE.match(store["slug"])):
+            errors.append(f"{label} slug must be lower-case letters and digits joined by single hyphens: {store['slug']}")
+        elif name:
+            slug = store_slug(store)
+            if not slug:
+                errors.append(f"{label} name gives an empty page slug, so it needs a slug field: {name}")
+            elif slug in slugs:
+                errors.append(f"{label} page slug \"{slug}\" is already used by {stores[slugs[slug]].get('name')}; "
+                              f"give one of them a slug field: {name}")
+            else:
+                slugs[slug] = index
 
         if not valid_https_url(store.get("url")):
             errors.append(f"{label} has invalid or non-HTTPS URL: {store.get('url')}")
