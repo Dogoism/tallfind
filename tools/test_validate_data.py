@@ -417,3 +417,23 @@ def test_secondary_links_reject_repeats():
 
 def test_unknown_section_field_is_still_rejected():
     assert any("unknown field: regions" in e for e in section_errors(regions="UK"))
+
+
+def test_status_may_be_active_or_suspended_and_nothing_else():
+    assert section_errors(status="active") == []
+    assert section_errors(status="suspended") == []
+    assert any("status must be active or suspended" in e for e in section_errors(status="paused"))
+    assert any("status must be active or suspended" in e for e in section_errors(status=None))
+
+
+def test_status_is_optional_and_defaults_to_active():
+    assert section_errors() == []
+    assert vd.is_suspended({"status": "suspended"}) is True
+    assert vd.is_suspended({"status": "active"}) is False
+    assert vd.is_suspended({}) is False
+
+
+def test_norway_is_a_region_code():
+    assert section_errors(region="NO") == []
+    assert section_errors(shipsTo=["NO", "UK"]) == []
+    assert any("unknown region" in e for e in section_errors(region="SE"))

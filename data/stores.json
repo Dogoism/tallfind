@@ -30,7 +30,28 @@
         "status": "verified",
         "sourceUrl": "https://us.2tall.com/pages/size-guide",
         "lastVerified": "2026-12-31"
-      }
+      },
+      "categoriesDetailed": [
+        "jeans",
+        "trousers",
+        "tops",
+        "jackets-coats",
+        "activewear",
+        "swimwear",
+        "loungewear",
+        "shoes",
+        "suits-workwear",
+        "shorts",
+        "knitwear"
+      ],
+      "region": "UK",
+      "priceBand": "mid",
+      "shipsTo": [
+        "UK"
+      ],
+      "returnsNote": "Up to 30 days to return purchases.",
+      "heightRange": "6'4\" - 7'4\"",
+      "shoeSizeRange": "UK 12, 12.5, 13, 13.5, 14, 14.5, 15, 16"
     }
   },
   {
@@ -146,7 +167,17 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "region": "Unknown",
+      "priceBand": "Unknown",
+      "shipsTo": [
+        "Unknown"
+      ],
+      "returnsNote": null,
+      "heightRange": null,
+      "dressSizeRange": null,
+      "shoeSizeRange": null,
+      "status": "suspended"
     }
   },
   {
@@ -175,7 +206,21 @@
         "status": "needs review",
         "sourceUrl": "https://www.adidas.com/us/help/size_charts/men-pants_shorts",
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "tops",
+        "trousers",
+        "jackets-coats",
+        "activewear"
+      ],
+      "region": "US",
+      "priceBand": "mid",
+      "shipsTo": [
+        "Unknown"
+      ],
+      "returnsNote": "Most online orders within 30 days of receipt. Certain Hype products have shorter windows and some items are final sale.",
+      "heightRange": "6'0\" and taller (Tall apparel)",
+      "shoeSizeRange": null
     }
   },
   {
@@ -207,11 +252,35 @@
         "status": "verified",
         "sourceUrl": "https://www.alloyapparel.com/pages/about",
         "lastVerified": "2026-12-31"
-      }
+      },
+      "categoriesDetailed": [
+        "jeans",
+        "trousers",
+        "dresses",
+        "tops",
+        "jackets-coats",
+        "activewear",
+        "loungewear",
+        "shorts",
+        "suits-workwear"
+      ],
+      "region": "US",
+      "priceBand": "mid",
+      "shipsTo": [
+        "US",
+        "CA",
+        "UK",
+        "EU",
+        "AU"
+      ],
+      "returnsNote": "Eligible items must be received within 30 days of shipment. No exchanges. Final sale, clearance and specified intimate items excluded.",
+      "heightRange": null,
+      "dressSizeRange": "US 2, 4, 6, 8, 10, 12, 14, 16, 18, 20 (dresses size chart)",
+      "shoeSizeRange": null
     }
   },
   {
-    "name": "Allta Clothing",
+    "name": "ALTA",
     "domain": "alta.clothing",
     "directory": "women",
     "url": "https://alta.clothing",
@@ -219,7 +288,8 @@
     "women": {
       "classification": "Tall-Only",
       "categories": [
-        "tops"
+        "tops",
+        "bottoms"
       ],
       "inseamMin": null,
       "inseamMax": null,
@@ -235,7 +305,25 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "jeans",
+        "trousers",
+        "dresses",
+        "tops",
+        "jackets-coats",
+        "activewear",
+        "loungewear"
+      ],
+      "region": "US",
+      "priceBand": "mid",
+      "shipsTo": [
+        "Unknown"
+      ],
+      "returnsNote": "Eligible returns for store credit within seven days of delivery. $8 to $13 return shipping fee. Denim, sale merchandise and other specified items excluded. No exchanges.",
+      "heightRange": null,
+      "dressSizeRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -264,7 +352,28 @@
         "status": "needs review",
         "sourceUrl": "https://amallitalli.com/pages/size-chart",
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "jeans",
+        "trousers",
+        "dresses",
+        "tops",
+        "jackets-coats",
+        "loungewear",
+        "shorts",
+        "skirts",
+        "knitwear",
+        "suits-workwear"
+      ],
+      "region": "US",
+      "priceBand": "mid",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "Eligible items postmarked within 30 days of receipt, unworn, tagged and in original condition. Return fees and exclusions apply.",
+      "heightRange": null,
+      "dressSizeRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -369,7 +478,33 @@
         "status": "needs review",
         "sourceUrl": "https://americantall.com/pages/faqs",
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "jeans",
+        "trousers",
+        "tops",
+        "jackets-coats",
+        "activewear",
+        "swimwear",
+        "loungewear",
+        "shoes",
+        "suits-workwear",
+        "shorts",
+        "knitwear",
+        "underwear"
+      ],
+      "region": "US",
+      "priceBand": "mid",
+      "shipsTo": [
+        "US",
+        "CA",
+        "UK",
+        "EU",
+        "AU"
+      ],
+      "returnsNote": "Eligible resellable items up to 30 days after shipment. Holiday exceptions apply.",
+      "heightRange": "6' - 7'1\"",
+      "shoeSizeRange": "13, 14, 15, 16"
     },
     "women": {
       "classification": "Tall-Only",
@@ -391,7 +526,35 @@
         "status": "needs review",
         "sourceUrl": "https://americantall.com/pages/size-chart-plain-text",
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "jeans",
+        "trousers",
+        "dresses",
+        "tops",
+        "jackets-coats",
+        "activewear",
+        "swimwear",
+        "loungewear",
+        "shoes",
+        "suits-workwear",
+        "shorts",
+        "skirts",
+        "knitwear"
+      ],
+      "region": "US",
+      "priceBand": "mid",
+      "shipsTo": [
+        "US",
+        "CA",
+        "UK",
+        "EU",
+        "AU"
+      ],
+      "returnsNote": "Eligible resellable merchandise up to 30 days after shipment.",
+      "heightRange": "5'9\" - 6'6\"",
+      "dressSizeRange": null,
+      "shoeSizeRange": "10, 11, 12, 13"
     }
   },
   {
@@ -616,7 +779,18 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "tops"
+      ],
+      "region": "US",
+      "priceBand": "mid",
+      "shipsTo": [
+        "Unknown"
+      ],
+      "returnsNote": "Returns must be shipped or postmarked within 30 days of receipt.",
+      "heightRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -787,34 +961,6 @@
     }
   },
   {
-    "name": "Baseballism",
-    "domain": "baseballism.com",
-    "directory": "men",
-    "url": "https://www.baseballism.com",
-    "affiliateUrl": null,
-    "men": {
-      "classification": "Runs Long",
-      "categories": [
-        "tops"
-      ],
-      "inseamMin": null,
-      "inseamMax": null,
-      "inseams": [],
-      "waist": null,
-      "tops": null,
-      "bottoms": null,
-      "womensSizes": null,
-      "namedLengths": [],
-      "note": "Shirts run ~4\" longer than standard; no official tall label",
-      "collectionUrl": null,
-      "verification": {
-        "status": "needs review",
-        "sourceUrl": "https://www.baseballism.com/pages/size-guide",
-        "lastVerified": null
-      }
-    }
-  },
-  {
     "name": "Bobby Love",
     "domain": "bobby-love.com",
     "directory": "men",
@@ -844,7 +990,22 @@
         "status": "needs review",
         "sourceUrl": "https://bobby-love.com/pages/size-chart",
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "tops",
+        "trousers",
+        "activewear",
+        "shorts"
+      ],
+      "region": "US",
+      "priceBand": "budget",
+      "shipsTo": [
+        "US",
+        "CA"
+      ],
+      "returnsNote": "US returns generally within 14 days of shipment with receipt. Policy mentions a $6.95 deduction after 14 days. International returns have separate conditions.",
+      "heightRange": "6'4\" & over",
+      "shoeSizeRange": null
     }
   },
   {
@@ -1087,7 +1248,17 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "region": "Unknown",
+      "priceBand": "Unknown",
+      "shipsTo": [
+        "Unknown"
+      ],
+      "returnsNote": null,
+      "heightRange": null,
+      "dressSizeRange": null,
+      "shoeSizeRange": null,
+      "status": "suspended"
     }
   },
   {
@@ -1167,7 +1338,16 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "region": "Unknown",
+      "priceBand": "Unknown",
+      "shipsTo": [
+        "Unknown"
+      ],
+      "returnsNote": null,
+      "heightRange": null,
+      "shoeSizeRange": null,
+      "status": "suspended"
     }
   },
   {
@@ -1195,7 +1375,20 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "tops",
+        "jackets-coats",
+        "suits-workwear"
+      ],
+      "region": "US",
+      "priceBand": "premium",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "Return or exchange requests within 60 days of delivery.",
+      "heightRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -1367,7 +1560,17 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "region": "Unknown",
+      "priceBand": "Unknown",
+      "shipsTo": [
+        "Unknown"
+      ],
+      "returnsNote": null,
+      "heightRange": null,
+      "dressSizeRange": null,
+      "shoeSizeRange": null,
+      "status": "suspended"
     }
   },
   {
@@ -1481,7 +1684,20 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "tops",
+        "jackets-coats"
+      ],
+      "region": "US",
+      "priceBand": "premium",
+      "shipsTo": [
+        "US",
+        "CA"
+      ],
+      "returnsNote": "Start within 30 days of delivery. An $8 return fee applies to the stated original-payment return method.",
+      "heightRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -1644,7 +1860,26 @@
         "status": "needs review",
         "sourceUrl": "https://www.girav.com/about-girav/size-system",
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "jeans",
+        "trousers",
+        "tops",
+        "jackets-coats",
+        "knitwear",
+        "underwear"
+      ],
+      "region": "EU",
+      "priceBand": "mid",
+      "shipsTo": [
+        "EU",
+        "US",
+        "CA",
+        "AU"
+      ],
+      "returnsNote": "100-day return policy. Return costs vary by destination.",
+      "heightRange": "1.85m (6 ft) / 1.90m (6.2 ft) or taller (Long Fit), 2.00m (6.6 ft) and over (Extra Long Fit)",
+      "shoeSizeRange": null
     }
   },
   {
@@ -1713,7 +1948,19 @@
         "status": "needs review",
         "sourceUrl": "https://haveittall.com/pages/mens-tall-t-shirt-fit-guide",
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "tops",
+        "activewear"
+      ],
+      "region": "US",
+      "priceBand": "budget",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "90-day return policy.",
+      "heightRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -1777,7 +2024,19 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "jeans"
+      ],
+      "region": "US",
+      "priceBand": "mid",
+      "shipsTo": [
+        "Unknown"
+      ],
+      "returnsNote": null,
+      "heightRange": null,
+      "dressSizeRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -1805,7 +2064,19 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "region": "US",
+      "priceBand": "Unknown",
+      "shipsTo": [
+        "US",
+        "CA",
+        "UK",
+        "EU",
+        "AU"
+      ],
+      "returnsNote": "Eligible items within 30 days unless final sale. Holiday extension applies to specified purchases.",
+      "heightRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -1875,7 +2146,21 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "tops",
+        "trousers",
+        "jackets-coats",
+        "suits-workwear"
+      ],
+      "region": "US",
+      "priceBand": "premium",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "Eligible return requests within 90 days of shipment. Custom garment, alteration and condition restrictions apply.",
+      "heightRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -2038,7 +2323,19 @@
         "sourceUrl": "https://justtall.com/en-us/products/plain-tall-mens-t-shirt-black",
         "lastVerified": "2026-12-31"
       },
-      "region": "Global"
+      "categoriesDetailed": [
+        "tops"
+      ],
+      "region": "UK",
+      "priceBand": "budget",
+      "shipsTo": [
+        "UK",
+        "US",
+        "CA"
+      ],
+      "returnsNote": "Unworn items in original packaging within 30 days of receipt for one free exchange or a product refund.",
+      "heightRange": "6'2\"+",
+      "shoeSizeRange": null
     }
   },
   {
@@ -2284,7 +2581,20 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "trousers",
+        "tops"
+      ],
+      "region": "US",
+      "priceBand": "mid",
+      "shipsTo": [
+        "Unknown"
+      ],
+      "returnsNote": "Request within 15 calendar days of receipt. Original-condition requirements apply.",
+      "heightRange": null,
+      "dressSizeRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -2434,7 +2744,21 @@
         "sourceUrl": "https://www.longlegslondon.com/en-us/pages/about-us",
         "lastVerified": null
       },
-      "region": "Global"
+      "categoriesDetailed": [
+        "trousers",
+        "tops",
+        "activewear",
+        "skirts"
+      ],
+      "region": "UK",
+      "priceBand": "mid",
+      "shipsTo": [
+        "UK"
+      ],
+      "returnsNote": "Eligible merchandise must be sent back within 14 days of receipt.",
+      "heightRange": "5’8 and above",
+      "dressSizeRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -2463,7 +2787,35 @@
         "status": "needs review",
         "sourceUrl": "https://www.longtallsally.com/",
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "jeans",
+        "trousers",
+        "dresses",
+        "tops",
+        "jackets-coats",
+        "activewear",
+        "swimwear",
+        "loungewear",
+        "shoes",
+        "suits-workwear",
+        "shorts",
+        "skirts",
+        "knitwear"
+      ],
+      "region": "UK",
+      "priceBand": "mid",
+      "shipsTo": [
+        "UK",
+        "US",
+        "CA",
+        "EU",
+        "AU"
+      ],
+      "returnsNote": "Standard 28-day return window.",
+      "heightRange": "5'8\" and over",
+      "dressSizeRange": "UK 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28 (general clothing size chart)",
+      "shoeSizeRange": "UK 4E, 4EEE, 5E, 5EEE, 6E, 6EEE, 7, 7E, 7EEE, 8, 8E, 8EEE, 9, 9E, 9EEE, 10, 10E, 10EEE, 11, 12, 13"
     }
   },
   {
@@ -2606,7 +2958,27 @@
         "status": "needs review",
         "sourceUrl": "https://www.marcellanyc.com/collections/tall-friendly",
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "jeans",
+        "trousers",
+        "dresses",
+        "tops",
+        "jackets-coats",
+        "skirts",
+        "knitwear"
+      ],
+      "region": "US",
+      "priceBand": "premium",
+      "shipsTo": [
+        "US",
+        "CA",
+        "AU"
+      ],
+      "returnsNote": "Eligible returns or exchanges within 30 days of delivery. Unworn, unwashed and original tags required. Final sale excluded.",
+      "heightRange": null,
+      "dressSizeRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -2676,7 +3048,23 @@
         "status": "verified",
         "sourceUrl": "https://mediumtall.no/",
         "lastVerified": "2026-12-31"
-      }
+      },
+      "categoriesDetailed": [
+        "trousers",
+        "tops",
+        "jackets-coats",
+        "activewear",
+        "knitwear",
+        "underwear"
+      ],
+      "region": "NO",
+      "priceBand": "mid",
+      "shipsTo": [
+        "Unknown"
+      ],
+      "returnsNote": "Return instructions refer to 14 days after receipt. The homepage also advertises a separate 30-day satisfaction guarantee.",
+      "heightRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -2705,7 +3093,26 @@
         "status": "needs review",
         "sourceUrl": "https://www.missgandme.com.au/post/miss-g-and-me-frequently-asked-questions",
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "trousers",
+        "tops",
+        "jackets-coats",
+        "activewear"
+      ],
+      "region": "AU",
+      "priceBand": "mid",
+      "shipsTo": [
+        "AU",
+        "US",
+        "CA",
+        "UK",
+        "EU"
+      ],
+      "returnsNote": "Contact the retailer by email within seven days of receipt. Customer pays initial return postage for size swaps.",
+      "heightRange": "5’9 - 6’4",
+      "dressSizeRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -2773,7 +3180,16 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "region": "Unknown",
+      "priceBand": "Unknown",
+      "shipsTo": [
+        "Unknown"
+      ],
+      "returnsNote": null,
+      "heightRange": null,
+      "shoeSizeRange": null,
+      "status": "suspended"
     }
   },
   {
@@ -2896,7 +3312,19 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "jeans"
+      ],
+      "region": "US",
+      "priceBand": "premium",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "Eligible merchandise within 30 days of delivery. Worn, altered or washed items excluded.",
+      "heightRange": null,
+      "dressSizeRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -3271,36 +3699,27 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
-    }
-  },
-  {
-    "name": "Stature",
-    "domain": "staturestyle.com",
-    "directory": "women",
-    "url": "https://www.staturestyle.com",
-    "affiliateUrl": null,
-    "women": {
-      "classification": "Tall-Only",
-      "categories": [
+      },
+      "categoriesDetailed": [
+        "jeans",
+        "trousers",
+        "dresses",
         "tops",
-        "bottoms"
+        "jackets-coats",
+        "activewear",
+        "skirts",
+        "knitwear"
       ],
-      "inseamMin": null,
-      "inseamMax": null,
-      "inseams": [],
-      "waist": null,
-      "tops": null,
-      "bottoms": null,
-      "womensSizes": null,
-      "namedLengths": [],
-      "note": "Business wear for tall women. Founded by a 6'2\" woman.",
-      "collectionUrl": null,
-      "verification": {
-        "status": "unverified",
-        "sourceUrl": null,
-        "lastVerified": null
-      }
+      "region": "US",
+      "priceBand": "premium",
+      "shipsTo": [
+        "US",
+        "UK"
+      ],
+      "returnsNote": "US returns and exchanges within 30 days of order date. International orders within 45 days.",
+      "heightRange": null,
+      "dressSizeRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -3328,7 +3747,22 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "swimwear"
+      ],
+      "region": "US",
+      "priceBand": "premium",
+      "shipsTo": [
+        "US",
+        "CA",
+        "UK",
+        "AU"
+      ],
+      "returnsNote": "US returns or exchanges within 21 days of delivery. Exchanges free. Refund fees apply.",
+      "heightRange": "5'9\" or taller (Extra Long swimwear recommendation)",
+      "dressSizeRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -3351,13 +3785,30 @@
       "bottoms": null,
       "womensSizes": null,
       "namedLengths": [],
-      "note": "Exclusive tall womenswear brand. Elegant, empowering pieces.",
+      "note": "Exclusive tall womenswear brand. Elegant, empowering pieces. Closeout in progress: all sales are final.",
       "collectionUrl": null,
       "verification": {
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "jeans",
+        "trousers",
+        "dresses",
+        "tops",
+        "skirts",
+        "knitwear"
+      ],
+      "region": "US",
+      "priceBand": "Unknown",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "Closeout purchases are final sale. No returns, exchanges or store credit.",
+      "heightRange": null,
+      "dressSizeRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -3386,7 +3837,26 @@
         "status": "verified",
         "sourceUrl": "https://www.tallsize.com/pages/news",
         "lastVerified": "2026-12-31"
-      }
+      },
+      "categoriesDetailed": [
+        "jeans",
+        "trousers",
+        "dresses",
+        "tops",
+        "swimwear",
+        "loungewear",
+        "shoes"
+      ],
+      "region": "US",
+      "priceBand": "premium",
+      "shipsTo": [
+        "US",
+        "CA"
+      ],
+      "returnsNote": "Initiate eligible returns within 10 days of delivery unless the individual product page states otherwise.",
+      "heightRange": null,
+      "dressSizeRange": null,
+      "shoeSizeRange": "US 10, 11, 11.5, 12, 12.5, 13, 13.5, 14, 15"
     }
   },
   {
@@ -3398,6 +3868,7 @@
     "women": {
       "classification": "Tall-Only",
       "categories": [
+        "tops",
         "bottoms"
       ],
       "inseamMin": 34,
@@ -3414,7 +3885,20 @@
         "status": "needs review",
         "sourceUrl": "https://talloradenim.com/pages/about",
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "jeans",
+        "tops"
+      ],
+      "region": "CA",
+      "priceBand": "mid",
+      "shipsTo": [
+        "CA"
+      ],
+      "returnsNote": "Eligible Canadian orders qualify for store credit or size exchange within 15 days of delivery. International returns and exchanges generally unavailable.",
+      "heightRange": null,
+      "dressSizeRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -3426,7 +3910,8 @@
     "men": {
       "classification": "Tall-Only",
       "categories": [
-        "tops"
+        "tops",
+        "bottoms"
       ],
       "inseamMin": null,
       "inseamMax": null,
@@ -3442,7 +3927,25 @@
         "status": "needs review",
         "sourceUrl": "https://tallslimtees.com/pages/size-guide",
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "jeans",
+        "trousers",
+        "tops",
+        "jackets-coats",
+        "activewear",
+        "shorts",
+        "knitwear"
+      ],
+      "region": "US",
+      "priceBand": "mid",
+      "shipsTo": [
+        "US",
+        "CA"
+      ],
+      "returnsNote": "Eligible items within 30 days. Exchanges, store credit and original-payment refunds have different conditions.",
+      "heightRange": "6'2\"+ (general), 6’0″ to 7'0\" (short-sleeve size chart)",
+      "shoeSizeRange": null
     }
   },
   {
@@ -3519,7 +4022,17 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "region": "US",
+      "priceBand": "Unknown",
+      "shipsTo": [
+        "Unknown"
+      ],
+      "returnsNote": null,
+      "heightRange": null,
+      "dressSizeRange": null,
+      "shoeSizeRange": null,
+      "status": "suspended"
     }
   },
   {
@@ -3548,7 +4061,19 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "trousers"
+      ],
+      "region": "US",
+      "priceBand": "premium",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "Eligible merchandise can be returned for a refund within 14 days of delivery. Final sale excluded.",
+      "heightRange": null,
+      "dressSizeRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -3729,10 +4254,10 @@
     }
   },
   {
-    "name": "TTYA London",
-    "domain": "ttyalondon.com",
+    "name": "TTYA LAB",
+    "domain": "ttyalab.com",
     "directory": "women",
-    "url": "https://www.ttyalondon.com",
+    "url": "https://ttyalab.com/",
     "affiliateUrl": null,
     "women": {
       "classification": "Tall-Only",
@@ -3754,7 +4279,24 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "dresses",
+        "tops",
+        "trousers",
+        "jackets-coats",
+        "skirts",
+        "shoes"
+      ],
+      "region": "UK",
+      "priceBand": "mid",
+      "shipsTo": [
+        "Unknown"
+      ],
+      "returnsNote": null,
+      "heightRange": null,
+      "dressSizeRange": null,
+      "shoeSizeRange": "UK 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13"
     }
   },
   {
@@ -3915,7 +4457,26 @@
         "status": "needs review",
         "sourceUrl": "https://yemzi.com/en-us/pages/faq",
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "trousers",
+        "dresses",
+        "tops",
+        "jackets-coats",
+        "activewear",
+        "swimwear",
+        "shorts",
+        "skirts"
+      ],
+      "region": "UK",
+      "priceBand": "mid",
+      "shipsTo": [
+        "UK"
+      ],
+      "returnsNote": "Contact retailer within 30 days of receipt. Customer pays return postage. Unworn merchandise required.",
+      "heightRange": "5'9+",
+      "dressSizeRange": null,
+      "shoeSizeRange": null
     }
   },
   {

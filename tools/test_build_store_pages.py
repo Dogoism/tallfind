@@ -37,7 +37,7 @@ def test_slug_rules():
 
 def test_every_store_has_a_unique_valid_slug():
     slugs = [vd.store_slug(s) for s in STORES]
-    assert len(set(slugs)) == len(STORES) == 94
+    assert len(set(slugs)) == len(STORES) == 92
     assert all(vd.SLUG_RE.match(s) for s in slugs)
 
 
@@ -122,11 +122,11 @@ def test_build_is_deterministic_and_complete(tmp_path):
     for root in (first, second):
         root.mkdir()
         (root / "sitemap.xml").write_text((ROOT / "sitemap.xml").read_text(encoding="utf-8"), encoding="utf-8")
-        assert pages.build_all(copy.deepcopy(STORES), root) == 94
+        assert pages.build_all(copy.deepcopy(STORES), root) == 92
     a = {p.relative_to(first): p.read_bytes() for p in sorted(first.rglob("*")) if p.is_file()}
     b = {p.relative_to(second): p.read_bytes() for p in sorted(second.rglob("*")) if p.is_file()}
     assert a == b
-    assert len([p for p in a if p.name == "index.html"]) == 94
+    assert len([p for p in a if p.name == "index.html"]) == 92
 
 
 def test_committed_pages_and_sitemap_are_up_to_date(tmp_path):
@@ -145,7 +145,7 @@ def test_rebuild_removes_a_page_for_a_store_that_is_gone(tmp_path):
     pages.build_all([s for s in STORES if s["name"] != "ASOS"], tmp_path)
     assert not (tmp_path / "stores" / "asos").exists()
     assert "/stores/asos/" not in (tmp_path / "sitemap.xml").read_text(encoding="utf-8")
-    assert len(list((tmp_path / "stores").iterdir())) == 93
+    assert len(list((tmp_path / "stores").iterdir())) == 91
 
 
 def test_no_em_dashes_and_no_sponsored_links_in_any_page():
@@ -160,3 +160,30 @@ def test_names_are_escaped():
     html = pages.page_html(STORES, store)
     assert "<h1 class=\"store-name\">Abercrombie &amp; Fitch</h1>" in html
     assert "report=Abercrombie%20%26%20Fitch" in html
+
+
+def test_suspended_entries_are_left_out_of_similar_stores_and_sitemap(tmp_path):
+    suspended = [s for s in STORES if pages.all_suspended(s)]
+    assert sorted(s["name"] for s in suspended) == ["Above The Crowd", "DiMiLOC", "Doubs Clothing", "Navas", "Taylor Tall", "eShakti"]
+    for store in STORES:
+        for key in pages.DIRECTORIES:
+            if store.get(key):
+                assert not any(vd.is_suspended(o[key]) for o in pages.similar_stores(STORES, store, key)), store["name"]
+    (tmp_path / "sitemap.xml").write_text((ROOT / "sitemap.xml").read_text(encoding="utf-8"), encoding="utf-8")
+    pages.build_all(STORES, tmp_path)
+    sitemap = (tmp_path / "sitemap.xml").read_text(encoding="utf-8")
+    assert sitemap.count("/stores/") == 86
+    for store in suspended:
+        assert f"/stores/{vd.store_slug(store)}/" not in sitemap
+        html = pages.page_html(STORES, store)
+        assert "Temporarily unavailable." in html and 'class="shop-btn"' not in html and 'content="noindex"' in html
+
+
+def test_static_directories_skip_suspended_entries():
+    import build_directories
+    navas = next(s for s in STORES if s["name"] == "Navas")
+    assert vd.is_suspended(navas["men"])
+    men = (ROOT / "men/index.html").read_text(encoding="utf-8")
+    assert "/stores/navas/" not in men and men.count('class="store-card"') == 53
+    assert (ROOT / "women/index.html").read_text(encoding="utf-8").count('class="store-card"') == 46
+    assert build_directories.REGION_BADGE == {"NO": "Norway"}

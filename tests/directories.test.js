@@ -12,7 +12,7 @@ test.each(['men', 'women'])('%s directory is discoverable without scripts', key 
     expect([...sitemap.querySelectorAll('loc')].map(el => el.textContent)).toContain(url);
     const page = html(key + '/index.html');
     expect(page.querySelector('link[rel=canonical]').href).toBe(url);
-    const stores = JSON.parse(read('data/stores.json')).filter(store => store[key]);
+    const stores = JSON.parse(read('data/stores.json')).filter(store => store[key] && store[key].status !== 'suspended');
     expect([...page.querySelectorAll('.link-title')].map(a => a.textContent))
         .toEqual(stores.map(store => store.name));
 });

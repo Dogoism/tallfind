@@ -33,7 +33,10 @@ DETAILED_NEEDS = {
 }
 UNKNOWN = "Unknown"
 # region is the storefront the link leads to, not where the brand comes from.
-REGION_CODES = {"US", "UK", "EU", "CA", "AU", "Global"}
+REGION_CODES = {"US", "UK", "EU", "CA", "AU", "NO", "Global"}
+# An entry is active unless it says otherwise. A suspended entry stays in the data but is hidden
+# from the directories and counts; its store page says it is temporarily unavailable.
+ENTRY_STATUSES = {"active", "suspended"}
 PRICE_BANDS = {"budget", "mid", "premium", "luxury"}
 OPTIONAL_TEXT_FIELDS = ("returnsNote", "heightRange", "dressSizeRange", "shoeSizeRange")
 SECONDARY_LINK_FIELDS = {"label", "url"}
@@ -61,6 +64,11 @@ def page_slug(name):
     text = text.replace("&", " and ")
     text = re.sub(r"['’‘.]", "", text)
     return re.sub(r"[^a-z0-9]+", "-", text).strip("-")
+
+
+def is_suspended(section):
+    """True when an entry is suspended: kept in the data, hidden from directories and counts."""
+    return bool(section) and section.get("status") == "suspended"
 
 
 def store_slug(store):
@@ -93,6 +101,7 @@ SECTION_OPTIONAL = {
     "dressSizeRange",
     "shoeSizeRange",
     "secondaryLinks",
+    "status",
 }
 SECTION_FIELDS = SECTION_FIELDS | SECTION_OPTIONAL
 TEXT_FIELDS = ("waist", "tops", "bottoms", "womensSizes", "note")
@@ -147,6 +156,9 @@ def _check_optional(section, where, errors, directory, domain):
                 need = DETAILED_NEEDS.get(value)
                 if need and need not in categories:
                     errors.append(f"{where} categoriesDetailed has {value}, so categories must include {need}")
+
+    if "status" in section and section["status"] not in ENTRY_STATUSES:
+        errors.append(f"{where} status must be active or suspended: {section['status']}")
 
     if "region" in section and section["region"] not in REGION_CODES | {UNKNOWN}:
         errors.append(f"{where} has unknown region: {section['region']}")
