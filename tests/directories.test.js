@@ -13,6 +13,6 @@ test.each(['men', 'women'])('%s directory is discoverable without scripts', key 
     const page = html(key + '/index.html');
     expect(page.querySelector('link[rel=canonical]').href).toBe(url);
     const stores = JSON.parse(read('data/stores.json')).filter(store => store[key]);
-    expect([...page.querySelectorAll('li a')].map(a => a.textContent))
+    expect([...page.querySelectorAll('.link-title')].map(a => a.textContent))
         .toEqual(stores.map(store => store.name));
 });

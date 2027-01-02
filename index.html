@@ -87,38 +87,55 @@
             <p class="dir-meta" id="dirMeta"></p>
         </div>
 
-        <div class="toolbar">
-            <div class="filter-pills" role="group" aria-label="Store filters">
-                <button class="pill pill-sm on"  id="f-all"          data-action="filter" data-filter="all">All</button>
-                <button class="pill pill-sm"     id="f-tallSpecific"  data-action="filter" data-filter="tallSpecific">Tall-Only ★</button>
-                <button class="pill pill-sm"     id="f-bigTall"       data-action="filter" data-filter="bigTall">Big &amp; Tall</button>
-                <button class="pill pill-sm"     id="f-runsLong"      data-action="filter" data-filter="runsLong">Runs Long</button>
-                <button class="pill pill-sm"     id="f-madeToMeasure" data-action="filter" data-filter="madeToMeasure">Made to Measure</button>
-                <button class="pill pill-sm"     id="f-hideBigTall"   data-action="filter" data-filter="hideBigTall">Hide Big &amp; Tall</button>
-                <button class="pill pill-sm"     id="f-hasTops"       data-action="filter" data-filter="hasTops">Tops</button>
-                <button class="pill pill-sm"     id="f-hasBottoms"    data-action="filter" data-filter="hasBottoms">Bottoms</button>
-                <button class="pill pill-sm"     id="f-favorites"     data-action="filter" data-filter="favorites">&#x2665; Saved</button>
+        <section class="filters" aria-label="Filter and sort stores">
+            <div class="filter-row">
+                <span class="filter-label" id="filterTypeLabel">Store type</span>
+                <div class="filter-pills" role="group" aria-labelledby="filterTypeLabel">
+                    <button class="pill on" id="f-all"           data-action="filter" data-filter="all">All</button>
+                    <button class="pill"    id="f-tallSpecific"  data-action="filter" data-filter="tallSpecific">Tall-Only ★</button>
+                    <button class="pill"    id="f-tallSection"   data-action="filter" data-filter="tallSection">Tall Section</button>
+                    <button class="pill"    id="f-bigTall"       data-action="filter" data-filter="bigTall">Big &amp; Tall</button>
+                    <button class="pill"    id="f-runsLong"      data-action="filter" data-filter="runsLong">Runs Long</button>
+                    <button class="pill"    id="f-madeToMeasure" data-action="filter" data-filter="madeToMeasure">Made to Measure</button>
+                    <button class="pill pill-exclude" id="f-hideBigTall" data-action="filter" data-filter="hideBigTall">Hide Big &amp; Tall</button>
+                </div>
             </div>
-            <div class="toolbar-right">
-                <label class="sr-only" for="sortSelect">Sort stores</label>
-                <select id="sortSelect" class="form-select sort-select" aria-label="Sort stores">
-                    <option value="tall">Tall-only first</option>
-                    <option value="az">A–Z</option>
-                    <option value="inseam">Longest inseam</option>
-                </select>
+            <div class="filter-row">
+                <span class="filter-label" id="filterSellsLabel">Sells</span>
+                <div class="filter-pills" role="group" aria-labelledby="filterSellsLabel">
+                    <button class="pill" id="f-hasTops"    data-action="filter" data-filter="hasTops">Tops</button>
+                    <button class="pill" id="f-hasBottoms" data-action="filter" data-filter="hasBottoms">Bottoms</button>
+                </div>
+            </div>
+            <div class="filter-row">
+                <span class="filter-label inseam-label" id="filterInseamLabel">Max inseam at least</span>
+                <div class="filter-pills inseam-row" id="inseamRow" role="group" aria-label="Max inseam at least, in inches">
+                    <button class="pill on" data-ins="0"  data-action="inseam">Any</button>
+                    <button class="pill"    data-ins="34" data-action="inseam">34"+</button>
+                    <button class="pill"    data-ins="36" data-action="inseam">36"+</button>
+                    <button class="pill"    data-ins="38" data-action="inseam">38"+</button>
+                    <button class="pill"    data-ins="40" data-action="inseam">40"+</button>
+                    <button class="pill"    data-ins="42" data-action="inseam">42"+</button>
+                </div>
+            </div>
+            <div class="filter-row">
+                <span class="filter-label" id="filterSavedLabel">Your list</span>
+                <div class="filter-pills" role="group" aria-labelledby="filterSavedLabel">
+                    <button class="pill" id="f-favorites" data-action="filter" data-filter="favorites">&#x2665; Saved</button>
+                </div>
+            </div>
+            <div class="filter-foot">
                 <span class="store-count" id="storeCount" role="status" aria-atomic="true"></span>
+                <div class="sort-wrap">
+                    <label class="filter-label" for="sortSelect">Sort</label>
+                    <select id="sortSelect" class="form-select sort-select">
+                        <option value="tall">Store type, tall-only first</option>
+                        <option value="az">A–Z</option>
+                        <option value="inseam">Longest inseam</option>
+                    </select>
+                </div>
             </div>
-        </div>
-
-        <div class="inseam-row" id="inseamRow" role="group" aria-label="Max inseam at least, in inches">
-            <span class="inseam-label">Max inseam at least</span>
-            <button class="pill pill-sm on" data-ins="0"  data-action="inseam">Any</button>
-            <button class="pill pill-sm"    data-ins="34" data-action="inseam">34"+</button>
-            <button class="pill pill-sm"    data-ins="36" data-action="inseam">36"+</button>
-            <button class="pill pill-sm"    data-ins="38" data-action="inseam">38"+</button>
-            <button class="pill pill-sm"    data-ins="40" data-action="inseam">40"+</button>
-            <button class="pill pill-sm"    data-ins="42" data-action="inseam">42"+</button>
-        </div>
+        </section>
 
         <div class="active-filters" id="activeFilters" style="display:none">
             <span class="inseam-label" id="activeFiltersLabel">Active filters</span>
@@ -129,7 +146,7 @@
         <p class="fav-notice" id="favNotice" role="status"></p>
 
         <div class="grid" id="storeGrid"></div>
-        <div class="no-results" id="noResults" style="display:none"><p id="noResultsText"></p><p><button class="pill pill-sm" data-action="clear">Clear all</button></p></div>
+        <div class="no-results" id="noResults" style="display:none"><h2 class="no-results-title">No stores to show</h2><p id="noResultsText"></p><p><button class="pill" data-action="clear">Clear all filters</button></p></div>
     </div>
 </div>
 </main>

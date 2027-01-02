@@ -1,18 +1,78 @@
+/* ── DESIGN TOKENS ─────────────────────────
+   Phase 1 design system. Components below should read from these, not from raw values.
+   The older names at the end are aliases, kept so existing rules keep working. */
 :root {
-            --bg: #F7F8FA;
-            --surface: #ffffff;
-            --text: #1F2937;
-            --muted: #505C70;
-            --border: #D0D5DD;
-            --border-strong: #717D8C;
-            --sage: #DCEEEE;
-            --beige: #EEF2F5;
+            /* Colour. Cool paper, deep ink, one teal accent. Text pairs meet WCAG AA:
+               ink on paper 13.6:1, muted on paper 6.3:1, accent on surface 5.9:1, white on ink 14.7:1. */
+            --color-paper: #F7F8FA;
+            --color-surface: #FFFFFF;
+            --color-sunken: #EEF2F5;
+            --color-ink: #1F2937;
+            --color-ink-muted: #505C70;
+            --color-line: #D0D5DD;
+            --color-line-strong: #717D8C;
+            --color-accent: #2F6F6F;
+            --color-accent-deep: #104C55;
+            --color-accent-tint: #DCEEEE;
+            --color-danger: #982D21;
+
+            /* Type. A display serif for names and headings, a plain sans for everything you read or press. */
+            --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+            --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            /* Scale: minor third (1.2) from a 16px base, in rem so it follows the reader's settings. */
+            --text-xs: 0.8125rem;   /* 13px  labels, meta */
+            --text-sm: 0.875rem;    /* 14px  secondary text, controls */
+            --text-md: 1rem;        /* 16px  body */
+            --text-lg: 1.1875rem;   /* 19px  lead text */
+            --text-xl: 1.4375rem;   /* 23px  card names, section headings */
+            --text-2xl: 1.75rem;    /* 28px  headline measurement */
+            --text-3xl: 2.0625rem;  /* 33px */
+            --text-4xl: 2.5rem;     /* 40px */
+            --leading-tight: 1.15;
+            --leading-snug: 1.35;
+            --leading-body: 1.55;
+
+            /* Space: a 4px grid. */
+            --space-1: 4px;
+            --space-2: 8px;
+            --space-3: 12px;
+            --space-4: 16px;
+            --space-5: 24px;
+            --space-6: 32px;
+            --space-7: 48px;
+            --space-8: 64px;
+
+            /* Radius: small for tags, medium for cards and panels, pill for controls you press. */
+            --radius-sm: 4px;
+            --radius-md: 10px;
+            --radius-pill: 999px;
+
+            /* Shadow: used sparingly. Cards sit flat on a hairline; only things that float get a shadow. */
+            --shadow-raised: 0 1px 2px rgba(31, 41, 55, 0.06), 0 12px 28px -14px rgba(31, 41, 55, 0.28);
+
+            /* Focus: one ring everywhere, with a white halo so it shows on any background. */
+            --focus-ring: 3px solid var(--color-accent-deep);
+            --focus-offset: 2px;
+            --focus-halo: 0 0 0 6px #FFFFFF;
+
+            /* Touch: the smallest control on a phone. */
+            --tap-min: 44px;
+
+            /* Aliases for rules written before the tokens. */
+            --bg: var(--color-paper);
+            --surface: var(--color-surface);
+            --text: var(--color-ink);
+            --muted: var(--color-ink-muted);
+            --border: var(--color-line);
+            --border-strong: var(--color-line-strong);
+            --sage: var(--color-accent-tint);
+            --beige: var(--color-sunken);
             --papaya: #F8FAFC;
-            --bronze: #2F6F6F;
-            --serif: 'DM Serif Display', serif;
-            --sans: 'Inter', sans-serif;
-            --pill: 999px;
-            --card-r: 20px;
+            --bronze: var(--color-accent);
+            --serif: var(--font-display);
+            --sans: var(--font-body);
+            --pill: var(--radius-pill);
+            --card-r: var(--radius-md);
             --transition: transform 0.25s cubic-bezier(0.2,0.8,0.2,1),
                           background-color 0.25s cubic-bezier(0.2,0.8,0.2,1),
                           border-color 0.25s cubic-bezier(0.2,0.8,0.2,1),
@@ -30,17 +90,18 @@
         /* ── PILLS ─────────────────────────────── */
         .pill {
             display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-            min-height: 36px; padding: 4px 14px; border-radius: var(--pill);
-            font-family: var(--sans); font-size: 12px; font-weight: 500;
-            border: 1px solid var(--border-strong); background: var(--beige); color: var(--text);
+            min-height: 40px; padding: var(--space-1) var(--space-4); border-radius: var(--radius-pill);
+            font-family: var(--font-body); font-size: var(--text-sm); font-weight: 500;
+            border: 1px solid var(--color-line-strong); background: var(--color-surface); color: var(--color-ink);
             cursor: pointer; transition: var(--transition);
             text-decoration: none; user-select: none;
         }
-        .pill:hover { border-color: var(--border-strong); background: var(--papaya); }
+        .pill:hover { border-color: var(--color-ink); background: var(--color-sunken); }
+        /* On: solid ink. The state is also in aria-pressed or aria-current, never colour alone. */
         .pill.on, .pill[aria-current="page"] {
-            background: var(--sage); border-color: var(--bronze);
-            text-decoration: underline; text-underline-offset: 3px; font-weight: 600;
+            background: var(--color-ink); border-color: var(--color-ink); color: #FFFFFF; font-weight: 600;
         }
+        .pill.on:hover { background: var(--color-accent-deep); border-color: var(--color-accent-deep); }
         .pill-sm   { min-height: 32px; padding: 4px 12px; font-size: 12px; }
         .pill-ghost { background: transparent; border-color: transparent; }
         .pill-ghost:hover { background: var(--papaya); border-color: var(--border); }
@@ -64,7 +125,7 @@
         .header-nav .pill { background: transparent; border-color: transparent; font-size: 13px; }
         .header-nav .pill:hover { background: var(--beige); }
         .header-nav .pill[aria-current="page"], .header-nav .pill.on {
-            background: var(--sage); border-color: var(--bronze); text-decoration: none;
+            background: var(--sage); border-color: var(--bronze); color: var(--color-ink); text-decoration: none;
         }
         html { scroll-padding-top: 90px; }
         .skip-link {
@@ -308,94 +369,153 @@
         }
         .dir-meta { font-size: 15px; color: var(--muted); line-height: 1.6; max-width: 600px; }
 
-        /* ── TOOLBAR ───────────────────────────── */
-        .toolbar {
+        /* ── FILTER BAR ────────────────────────── */
+        /* One panel. Each row is a labelled group, so the question being asked is always in view. */
+        .filters {
+            background: var(--color-surface); border: 1px solid var(--color-line);
+            border-radius: var(--radius-md); margin-bottom: var(--space-5);
+        }
+        .filter-row {
+            display: grid; grid-template-columns: 1fr; gap: var(--space-2);
+            padding: var(--space-3) var(--space-4);
+            border-bottom: 1px solid var(--color-line);
+        }
+        .filter-label {
+            font-size: var(--text-xs); font-weight: 600; color: var(--color-ink-muted);
+        }
+        .filter-pills { display: flex; gap: var(--space-2); flex-wrap: wrap; align-items: center; }
+        /* "Hide" takes stores away, so it stands apart from the filters that pick a type. */
+        .pill-exclude { border-style: dashed; }
+        .pill-exclude.on { border-style: solid; }
+        .filter-foot {
             display: flex; justify-content: space-between; align-items: center;
-            gap: 14px; margin-bottom: 14px; flex-wrap: wrap;
+            gap: var(--space-3) var(--space-4); flex-wrap: wrap;
+            padding: var(--space-3) var(--space-4);
+            background: var(--color-paper); border-radius: 0 0 var(--radius-md) var(--radius-md);
         }
-        .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
-        .toolbar-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .store-count { font-size: var(--text-md); font-weight: 600; color: var(--color-ink); }
+        .sort-wrap { display: flex; align-items: center; gap: var(--space-2); }
         select.sort-select {
-            width: auto;
-            min-width: 160px;
-            max-width: 100%;
-            min-height: 32px;
-            padding: 4px 10px;
-            font-size: 12px;
-            border-radius: var(--pill);
+            width: auto; min-width: 200px; max-width: 100%;
+            min-height: 40px; padding: var(--space-1) var(--space-3);
+            font-size: var(--text-sm); border-radius: var(--radius-pill);
         }
-        .store-count { order: -1; font-size: 13px; color: var(--muted); font-weight: 500; }
+        @media (min-width: 768px) {
+            .filter-row {
+                grid-template-columns: 10.5rem minmax(0, 1fr); align-items: center;
+                gap: var(--space-4); padding: var(--space-3) var(--space-5);
+            }
+            .filter-foot { padding: var(--space-3) var(--space-5); }
+        }
         .clear-btn {
             min-height: 24px;
-            font-size: 12px; color: var(--muted); background: none; border: none;
-            font-family: var(--sans); cursor: pointer; text-decoration: underline;
+            font-size: var(--text-sm); color: var(--color-ink-muted); background: none; border: none;
+            font-family: var(--font-body); cursor: pointer; text-decoration: underline;
             text-underline-offset: 2px; padding: 0; transition: color 0.15s;
         }
-        .clear-btn:hover { color: var(--text); }
-        .inseam-row {
-            display: flex; align-items: center; gap: 8px;
-            margin-bottom: 28px; flex-wrap: wrap;
-        }
-        .inseam-label { font-size: 13px; color: var(--muted); font-weight: 500; letter-spacing: 0.02em; }
+        .clear-btn:hover { color: var(--color-ink); }
+        .inseam-label { font-size: var(--text-xs); color: var(--color-ink-muted); font-weight: 600; }
 
         /* ── GRID ──────────────────────────────── */
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 16px; padding-bottom: 80px;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+            gap: var(--space-4); padding-bottom: 80px; list-style: none;
         }
 
-        /* ── SECTION BREAKS ───────────────────── */
+        /* In the static directory pages each card sits in a list item. */
+        .grid > li { display: flex; flex-direction: column; }
+        .grid > li > .card-wrap { flex: 1; }
+
+        /* ── SECTION HEADINGS ─────────────────── */
+        /* One heading per store type, with a rule above and the number of stores beside it. */
         .section-break {
-            grid-column: 1 / -1; padding: 24px 0 4px;
-            display: flex; align-items: center; gap: 16px;
+            grid-column: 1 / -1; margin-top: var(--space-5); padding-top: var(--space-4);
+            border-top: 2px solid var(--color-ink);
+            display: flex; align-items: baseline; justify-content: space-between;
+            gap: var(--space-4); flex-wrap: wrap;
         }
+        .section-break:first-child { margin-top: 0; }
         .section-title {
-            font-family: var(--serif); font-size: 22px;
-            color: var(--bronze); letter-spacing: -0.02em;
+            font-family: var(--font-display); font-weight: 400; font-size: var(--text-2xl);
+            line-height: var(--leading-tight); letter-spacing: -0.02em; color: var(--color-ink);
         }
-        .section-line { height: 1px; flex: 1; background: var(--border); }
+        .section-count { font-size: var(--text-sm); color: var(--color-ink-muted); }
 
-        /* ── LINK CARD ────────────────────────── */
+        /* ── STORE CARD ───────────────────────── */
+        /* One template, used by the interactive directory and the static directory pages.
+           Reading order: who, what kind, how long, then the detail, then the way out. */
         .card-wrap { position: relative; display: flex; flex-direction: column; }
-        .card-wrap [role="alert"] { margin: 8px; color: #982D21; }
-        /* The card is a container: only the Shop button and the heart are interactive. */
+        .card-wrap [role="alert"] { margin: var(--space-2); color: var(--color-danger); }
+        /* The card is a container: only the Shop button, the report link and the heart are interactive. */
         .store-card {
-            background: var(--surface); border-radius: var(--card-r);
-            padding: 22px 24px 22px;
+            background: var(--color-surface); border-radius: var(--radius-md);
+            padding: var(--space-5);
             display: flex; flex-direction: column; flex: 1;
-            color: inherit; border: 1px solid var(--border);
+            color: inherit; border: 1px solid var(--color-line);
         }
         .link-title {
             padding-right: 36px; font-weight: 400;
-            font-family: var(--serif); font-size: 24px;
-            line-height: 1.25; letter-spacing: -0.02em; margin-bottom: 10px;
+            font-family: var(--font-display); font-size: var(--text-xl);
+            line-height: var(--leading-snug); letter-spacing: -0.02em; margin-bottom: var(--space-2);
         }
-        .badges { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+        .badges { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: var(--space-4); }
         .badge {
-            font-size: 12px; font-weight: 500; line-height: 1.3;
-            padding: 4px 10px; border-radius: var(--pill);
-            background: var(--beige); border: 1px solid transparent;
+            font-size: var(--text-xs); font-weight: 500; line-height: 1.3;
+            padding: 3px 10px; border-radius: var(--radius-sm);
+            background: var(--color-sunken); border: 1px solid transparent;
         }
-        .badge-class { border-color: var(--border-strong); background: var(--surface); }
-        .badge-tall-only { background: var(--sage); border-color: var(--bronze); font-weight: 600; }
-        .badge-big-tall { background: var(--beige); font-weight: 600; }
-        .sizing { display: grid; gap: 4px; margin-bottom: 14px; font-size: 14px; line-height: 1.45; }
-        .sizing-row { display: grid; grid-template-columns: 108px minmax(0, 1fr); column-gap: 10px; }
-        .sizing dt { color: var(--muted); }
+        .badge-class { border-color: var(--color-line-strong); background: var(--color-surface); }
+        .badge-tall-only { background: var(--color-accent-tint); border-color: var(--color-accent); font-weight: 600; }
+        .badge-big-tall { background: var(--color-sunken); font-weight: 600; }
+        .badge-region { background: var(--color-ink); color: #FFFFFF; font-weight: 600; letter-spacing: 0.02em; }
+
+        /* The headline measurement. Set like a figure on a tape: a rule down the left, the number large. */
+        .card-measure {
+            display: flex; flex-direction: column; gap: 2px;
+            border-left: 3px solid var(--color-accent); padding-left: var(--space-3);
+            margin-bottom: var(--space-4);
+        }
+        .card-measure-label { font-size: var(--text-xs); font-weight: 600; color: var(--color-ink-muted); }
+        .card-measure-value {
+            font-family: var(--font-display); font-size: var(--text-2xl);
+            line-height: var(--leading-tight); letter-spacing: -0.01em;
+        }
+        /* Nothing on file: same place, plain words, a quieter rule. No placeholder number. */
+        .card-measure-empty {
+            border-left-color: var(--color-line); font-size: var(--text-sm);
+            color: var(--color-ink-muted); padding-block: var(--space-1);
+        }
+        .card-note { font-size: var(--text-sm); line-height: var(--leading-body); color: var(--color-ink); margin-bottom: var(--space-4); }
+        .sizing {
+            display: grid; margin-bottom: var(--space-4);
+            font-size: var(--text-sm); line-height: var(--leading-snug);
+            border-top: 1px solid var(--color-line);
+        }
+        .sizing-row {
+            display: grid; grid-template-columns: 7rem minmax(0, 1fr); column-gap: var(--space-3);
+            padding: 6px 0; border-bottom: 1px solid var(--color-line);
+        }
+        .sizing dt { color: var(--color-ink-muted); }
         .sizing dd { font-weight: 500; }
-        .card-note { font-size: 14px; line-height: 1.55; color: var(--muted); margin-bottom: 14px; }
-        .card-verified { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+        .card-verified { font-size: var(--text-xs); color: var(--color-ink-muted); margin-bottom: var(--space-4); }
         /* margin-top:auto pins the button to the bottom, so buttons line up across a row. */
         .shop-btn {
             margin-top: auto; align-self: stretch;
-            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-            min-height: 44px; padding: 8px 16px; border-radius: var(--pill);
-            background: var(--text); color: #FFFFFF;
-            font-size: 14px; font-weight: 600; text-decoration: none; text-align: center;
+            display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+            min-height: var(--tap-min); padding: var(--space-2) var(--space-4); border-radius: var(--radius-pill);
+            background: var(--color-ink); color: #FFFFFF;
+            font-size: var(--text-sm); font-weight: 600; text-decoration: none; text-align: center;
             transition: background-color 0.2s;
         }
-        .shop-btn:hover { background: var(--bronze); }
+        .shop-btn:hover { background: var(--color-accent-deep); }
+        .card-report {
+            align-self: flex-start; margin-top: var(--space-2);
+            display: inline-flex; align-items: center; min-height: 32px;
+            font-size: var(--text-xs); color: var(--color-ink-muted);
+            text-decoration: underline; text-underline-offset: 2px;
+        }
+        .card-report:hover { color: var(--color-ink); }
 
         /* ── FAVORITES ────────────────────────── */
         .fav-btn {
@@ -413,8 +533,18 @@
         .fav-btn[aria-pressed="true"] { color: #c0392b; border-color: #c0392b; background: var(--surface); }
 
         [hidden] { display: none !important; }
-        .no-results { padding: 64px 0; text-align: center; color: var(--muted); font-size: 15px; line-height: 1.6; }
-        .no-results p { max-width: 640px; margin: 0 auto 16px; }
+        /* Empty result: a panel with a heading and one clear way forward, not a blank space. */
+        .no-results {
+            margin-bottom: var(--space-8); padding: var(--space-6) var(--space-5);
+            background: var(--color-surface); border: 1px dashed var(--color-line-strong); border-radius: var(--radius-md);
+            color: var(--color-ink-muted); font-size: var(--text-md); line-height: var(--leading-body);
+        }
+        .no-results-title {
+            font-family: var(--font-display); font-weight: 400; font-size: var(--text-xl);
+            letter-spacing: -0.02em; color: var(--color-ink); margin-bottom: var(--space-2);
+        }
+        .no-results p { max-width: 640px; margin: 0 0 var(--space-4); }
+        .no-results p:last-child { margin-bottom: 0; }
         .active-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 14px; }
         .chip-list { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
         .chip {
@@ -457,8 +587,8 @@
 
         /* ── FOCUS ────────────────────────────── */
         :focus-visible {
-            outline: 3px solid #104C55; outline-offset: 2px;
-            box-shadow: 0 0 0 6px white;
+            outline: var(--focus-ring); outline-offset: var(--focus-offset);
+            box-shadow: var(--focus-halo);
         }
         main:focus-visible { outline-offset: -3px; }
         @media (forced-colors: active) {
@@ -589,10 +719,7 @@
             .hp-footer-grid { grid-template-columns: 1fr; gap: 28px; }
 
             .dir-title { font-size: 2rem; }
-            .toolbar { flex-direction: column; align-items: flex-start; gap: 10px; }
-            .toolbar-right { width: 100%; justify-content: space-between; }
             select.sort-select { min-width: min(160px, 100%); }
-            .store-count { order: 0; }
             .grid { grid-template-columns: minmax(0, 1fr); }
         }
 
@@ -636,6 +763,9 @@
             .search-wrap input { min-height: 44px; }
             select.sort-select, .form-input, .form-select, .form-textarea, .search-wrap { min-height: 44px; }
             .filter-pills .pill, .inseam-row .pill { min-width: 44px; }
+            .card-report { min-height: 44px; }
+            .sort-wrap { width: 100%; }
+            .sort-wrap select.sort-select { flex: 1; }
             .modal-close { width: 44px; height: 44px; }
             .hp-brand { display: inline-flex; align-items: center; min-height: 44px; }
             .form-check { min-height: 44px; }

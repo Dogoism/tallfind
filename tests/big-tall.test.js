@@ -125,10 +125,10 @@ describe('Big & Tall in the store data and static directories', () => {
     it.each(['men', 'women'])('%s static directory shows each store\'s classification', dir => {
         const page = new DOMParser().parseFromString(readFileSync(dir + '/index.html', 'utf8'), 'text/html');
         const listed = stores.filter(s => s[dir]);
-        const rows = [...page.querySelectorAll('li')];
+        const rows = [...page.querySelectorAll('.store-card')];
         expect(rows.length).toBe(listed.length);
-        rows.forEach((li, i) => {
-            const label = li.querySelector('p').textContent.split(' · ')[0];
+        rows.forEach((card, i) => {
+            const label = card.querySelector('.badge-class').textContent.replace('★ ', '');
             expect(label, listed[i].name).toBe(listed[i][dir].classification);
         });
     });

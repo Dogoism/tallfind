@@ -30,6 +30,7 @@ function storeView(rec, dir) {
         classification: d.classification,
         tallSpecific: d.classification === 'Tall-Only',
         bigTall: d.classification === BIG_TALL,
+        region: regionFor(rec.domain, d.note),
         hasTops: categories.includes('tops'),
         hasBottoms: categories.includes('bottoms'),
         inseamMin: d.inseamMin ?? null,
@@ -73,10 +74,10 @@ const BIG_TALL = 'Big & Tall';
 let tab = 'home';
 let minInseam = 0;
 let listSort = 'tall';
-const AF = { favorites: false, tallSpecific: false, bigTall: false, runsLong: false, madeToMeasure: false, hideBigTall: false, hasTops: false, hasBottoms: false };
+const AF = { favorites: false, tallSpecific: false, tallSection: false, bigTall: false, runsLong: false, madeToMeasure: false, hideBigTall: false, hasTops: false, hasBottoms: false };
 // Classification filters widen each other (Tall-Only or Runs Long); every other filter narrows.
-const CLASS_FILTERS = { tallSpecific: 'Tall-Only', bigTall: BIG_TALL, runsLong: 'Runs Long', madeToMeasure: 'Made to Measure' };
-const FILTER_LABELS = { favorites: 'Saved', tallSpecific: 'Tall-Only', bigTall: 'Big & Tall', runsLong: 'Runs Long', madeToMeasure: 'Made to Measure', hideBigTall: 'Hide Big & Tall', hasTops: 'Tops', hasBottoms: 'Bottoms' };
+const CLASS_FILTERS = { tallSpecific: 'Tall-Only', tallSection: 'Tall Section', bigTall: BIG_TALL, runsLong: 'Runs Long', madeToMeasure: 'Made to Measure' };
+const FILTER_LABELS = { favorites: 'Saved', tallSpecific: 'Tall-Only', tallSection: 'Tall Section', bigTall: 'Big & Tall', runsLong: 'Runs Long', madeToMeasure: 'Made to Measure', hideBigTall: 'Hide Big & Tall', hasTops: 'Tops', hasBottoms: 'Bottoms' };
 // "Big & Tall" and "Hide Big & Tall" contradict each other, so only one can be on.
 const BIG_TALL_OPPOSITE = { bigTall: 'hideBigTall', hideBigTall: 'bigTall' };
 // With an inseam filter on, also show stores that name their lengths (Long, X-Long) instead of giving inches.
@@ -120,7 +121,7 @@ function buildQueryString() {
     if (q) p.set('q', q);
     p.set('sort', listSort);
     p.set('ins', String(minInseam));
-    const ftParts = ['tallSpecific', 'bigTall', 'runsLong', 'madeToMeasure', 'hideBigTall', 'hasTops', 'hasBottoms', 'favorites'].filter(k => AF[k]);
+    const ftParts = ['tallSpecific', 'tallSection', 'bigTall', 'runsLong', 'madeToMeasure', 'hideBigTall', 'hasTops', 'hasBottoms', 'favorites'].filter(k => AF[k]);
     if (ftParts.length) p.set('ft', ftParts.join(','));
     if (includeNamed && minInseam > 0) p.set('named', '1');
     if (onlyStore) p.set('store', onlyStore);
@@ -268,6 +269,116 @@ function lastVerifiedLabel(s) {
 // Where the Shop button goes: the tall collection when one is on file, else the store's site.
 function shopUrl(s) {
     return s.collectionUrl || s.url;
+}
+
+// Region badge. There is no region field in the data yet, so this reads only what is
+// already on file: a .uk web address, or a note that says UK. Anything else shows no badge.
+function regionFor(domain, note) {
+    if (/\.uk$/i.test(String(domain || '').trim())) return 'UK';
+    if (/\bUK\b/.test(String(note || ''))) return 'UK';
+    return '';
+}
+
+// The headline measurement on a card: the inseam in inches when on file, else the
+// named lengths. A store that sells bottoms with neither says so in plain words.
+// A store that sells no bottoms has no inseam to show.
+const INSEAM_MISSING = 'Inseam not verified yet';
+function cardMeasure(s) {
+    const inseam = formatInseam(s);
+    if (inseam) return { label: 'Inseam', value: inseam };
+    const named = (s.namedLengths || []).join(', ');
+    if (named) return { label: 'Lengths', value: named };
+    return s.hasBottoms ? { empty: INSEAM_MISSING } : null;
+}
+
+// The rows under the headline measurement: every sizing row it did not use, then what the store sells.
+function cardRows(s) {
+    const used = (cardMeasure(s) || {}).label;
+    const rows = sizingRows(s).filter(r => r.label !== used);
+    const sells = [s.hasTops ? 'Tops' : '', s.hasBottoms ? 'Bottoms' : ''].filter(Boolean).join(', ');
+    if (sells) rows.push({ label: 'Sells', value: sells });
+    return rows;
+}
+
+// A date only when one is on file for a verified store. Never a made-up date.
+const NOT_VERIFIED = 'Not verified yet';
+function verificationLabel(s) {
+    return lastVerifiedLabel(s) || NOT_VERIFIED;
+}
+
+function classBadgeHTML(s) {
+    return '<li class="badge badge-class' + (s.tallSpecific ? ' badge-tall-only' : s.bigTall ? ' badge-big-tall' : '') + '">'
+        + (s.tallSpecific ? '★ ' : '') + escapeHtml(s.classification) + '</li>';
+}
+
+// The one store card, used by the interactive directory and, through
+// tools/build_directories.py, by the static directory pages.
+//   opts.titleTag   heading level for the store name
+//   opts.link       result of shopLink(); omit for a plain link with no tracking attributes
+//   opts.isFaved    adds the Save button when it is a boolean
+function storeCardHTML(s, opts) {
+    opts = opts || {};
+    const tag = opts.titleTag || 'h2';
+    const link = opts.link || null;
+    const href = safeUrl(link ? link.url : shopUrl(s));
+    const safeName = escapeHtml(s.name);
+    const interactive = typeof opts.isFaved === 'boolean';
+
+    // Tall-Only keeps its star so the badge reads without colour.
+    const badges = classBadgeHTML(s)
+        + (s.region ? '<li class="badge badge-region"><span class="sr-only">Region: </span>' + escapeHtml(s.region) + '</li>' : '');
+
+    const m = cardMeasure(s);
+    const measure = !m ? ''
+        : m.empty ? '<p class="card-measure card-measure-empty">' + escapeHtml(m.empty) + '</p>'
+        : '<p class="card-measure"><span class="card-measure-label">' + escapeHtml(m.label) + '</span> '
+            + '<span class="card-measure-value">' + escapeHtml(m.value) + '</span></p>';
+
+    const rows = cardRows(s).map(r =>
+        '<div class="sizing-row"><dt>' + escapeHtml(r.label) + '</dt><dd>' + escapeHtml(r.value) + '</dd></div>').join('');
+
+    const shop = !href ? ''
+        : link
+            ? '<a class="shop-btn" href="' + href + '" data-store="' + encodeURIComponent(s.name) + '" data-store-slug="' + escapeHtml(link.slug || '')
+                + '" data-store-name="' + safeName + '" data-affiliate-network="' + escapeHtml(link.network) + '" target="_blank" rel="' + link.rel + '">Shop '
+                + safeName + ' ' + ARROW_OUT + NEW_TAB + '</a>'
+            : '<a class="shop-btn" href="' + href + '">Shop ' + safeName + '</a>';
+
+    const report = '<a class="card-report" href="/?modal=feedback"'
+        + (interactive ? ' data-action="open-feedback" aria-haspopup="dialog" data-report-store="' + safeName + '"' : '')
+        + '>Report an issue<span class="sr-only"> with ' + safeName + '</span></a>';
+
+    return '<div class="card-wrap">'
+        + '<div class="store-card">'
+        + '<' + tag + ' class="link-title">' + safeName + '</' + tag + '>'
+        + '<ul class="badges">' + badges + '</ul>'
+        + measure
+        + (s.note ? '<p class="card-note">' + escapeHtml(s.note) + '</p>' : '')
+        + (rows ? '<dl class="sizing">' + rows + '</dl>' : '')
+        + '<p class="card-verified">' + escapeHtml(verificationLabel(s)) + '</p>'
+        + shop
+        + report
+        + '</div>'
+        + (interactive
+            ? '<button class="fav-btn" data-fav-name="' + safeName + '" aria-label="Save ' + safeName + ' to favorites" aria-pressed="' + opts.isFaved + '">'
+                + '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21L3 12C-3 5 6 -1 12 6C18 -1 27 5 21 12Z"/></svg></button>'
+            : '')
+        + '</div>';
+}
+
+// Directory sections, in display order. Every store sits under the heading for its own
+// classification, so a Big & Tall specialist is never filed under another kind of store.
+const SECTIONS = [
+    { classification: 'Tall-Only', title: 'Tall-only brands' },
+    { classification: 'Tall Section', title: 'Stores with a tall section' },
+    { classification: BIG_TALL, title: 'Big & Tall stores' },
+    { classification: 'Runs Long', title: 'Stores that run long' },
+    { classification: 'Made to Measure', title: 'Made to measure' },
+];
+function groupByClassification(list) {
+    return SECTIONS
+        .map(sec => ({ title: sec.title, classification: sec.classification, stores: nameSort(list.filter(s => s.classification === sec.classification)) }))
+        .filter(g => g.stores.length);
 }
 
 // Parsing a URL can add a trailing slash or re-encode it. Compare parsed forms so
@@ -728,10 +839,14 @@ if (_BROWSER) document.addEventListener('click', function (e) {
             e.preventDefault();
             openOverlay('modalOverlay', el);
             break;
-        case 'open-feedback':
+        case 'open-feedback': {
             e.preventDefault();
             openOverlay('feedbackOverlay', el);
+            // "Report an issue" on a card starts the message with the store's name.
+            const box = document.getElementById('feedbackMessage');
+            if (el.dataset.reportStore && box && !box.value.trim()) box.value = 'About ' + el.dataset.reportStore + ': ';
             break;
+        }
         case 'close-modal':
         case 'close-feedback':
             el.closest('dialog').close();
@@ -938,71 +1053,25 @@ function render() {
         return;
     }
 
-    const tallOnly = list.filter(s => s.tallSpecific);
-    const mainstream = list.filter(s => !s.tallSpecific);
-
-    let useFlat = false;
-    let flatList = null;
-    if (listSort === 'inseam') {
-        flatList = sortFlatInseamMen(list);
-        useFlat = true;
-    } else if (listSort === 'az') {
-        flatList = nameSort(list);
-        useFlat = true;
-    }
+    const af = (window.Tallfind && window.Tallfind.affiliates) || null;
+    const card = (s, titleTag) => storeCardHTML(s, { titleTag, link: shopLink(s, af), isFaved: favs.includes(s.name) });
 
     let html = '';
-
-    const af = (window.Tallfind && window.Tallfind.affiliates) || null;
-    const titleTag = !useFlat && tallOnly.length && mainstream.length ? 'h3' : 'h2';
-    const renderCard = (s) => {
-        const link = shopLink(s, af);
-        const safeHref = safeUrl(link.url);
-        const dataStore = encodeURIComponent(s.name);
-        const storeSlug = link.slug;
-        const network = link.network;
-
-        // Classification first, then what the store sells. Tall-Only keeps its star
-        // so the badge reads without colour.
-        const badges = ['<li class="badge badge-class' + (s.tallSpecific ? ' badge-tall-only' : s.bigTall ? ' badge-big-tall' : '') + '">'
-            + (s.tallSpecific ? '★ ' : '') + escapeHtml(s.classification) + '</li>'];
-        if (s.hasTops) badges.push('<li class="badge">Tops</li>');
-        if (s.hasBottoms) badges.push('<li class="badge">Bottoms</li>');
-
-        const rows = sizingRows(s).map(r =>
-            '<div class="sizing-row"><dt>' + escapeHtml(r.label) + '</dt><dd>' + escapeHtml(r.value) + '</dd></div>').join('');
-        const verified = lastVerifiedLabel(s);
-
-        const isFaved = favs.includes(s.name);
-        const safeName = escapeHtml(s.name);
-
-        return '<div class="card-wrap">'
-            + '<div class="store-card">'
-            + '<' + titleTag + ' class="link-title">' + safeName + '</' + titleTag + '>'
-            + '<ul class="badges">' + badges.join('') + '</ul>'
-            + (rows ? '<dl class="sizing">' + rows + '</dl>' : '')
-            + (s.note ? '<p class="card-note">' + escapeHtml(s.note) + '</p>' : '')
-            + (verified ? '<p class="card-verified">' + escapeHtml(verified) + '</p>' : '')
-            + (safeHref ? '<a class="shop-btn" href="' + safeHref + '" data-store="' + dataStore + '" data-store-slug="' + escapeHtml(storeSlug || '') + '" data-store-name="' + safeName + '" data-affiliate-network="' + escapeHtml(network) + '" target="_blank" rel="' + link.rel + '">Shop ' + safeName + ' ' + ARROW_OUT + NEW_TAB + '</a>' : '')
-            + '</div>'
-            + '<button class="fav-btn" data-fav-name="' + safeName + '" aria-label="Save ' + safeName + ' to favorites" aria-pressed="' + isFaved + '">'
-            + '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21L3 12C-3 5 6 -1 12 6C18 -1 27 5 21 12Z"/></svg></button>'
-            + '</div>';
-    };
-
-    if (useFlat && flatList) {
-        flatList.forEach(s => { html += renderCard(s); });
+    if (listSort === 'inseam') {
+        html = sortFlatInseamMen(list).map(s => card(s, 'h2')).join('');
+    } else if (listSort === 'az') {
+        html = nameSort(list).map(s => card(s, 'h2')).join('');
     } else {
-        const t = nameSort(tallOnly);
-        const m = nameSort(mainstream);
-        if (t.length && m.length) {
-            html += '<div class="section-break"><h2 class="section-title">Tall-Only Brands</h2><div class="section-line"></div></div>';
-        }
-        t.forEach(s => { html += renderCard(s); });
-        if (t.length && m.length) {
-            html += '<div class="section-break"><h2 class="section-title">Mainstream With Tall Sizing</h2><div class="section-line"></div></div>';
-        }
-        m.forEach(s => { html += renderCard(s); });
+        // Grouped by store type. With one type on screen the heading would only repeat the filter.
+        const groups = groupByClassification(list);
+        const headed = groups.length > 1;
+        groups.forEach(g => {
+            if (headed) {
+                html += '<div class="section-break"><h2 class="section-title">' + escapeHtml(g.title) + '</h2>'
+                    + '<span class="section-count">' + g.stores.length + ' store' + (g.stores.length !== 1 ? 's' : '') + '</span></div>';
+            }
+            html += g.stores.map(s => card(s, headed ? 'h3' : 'h2')).join('');
+        });
     }
 
     document.getElementById('storeGrid').innerHTML = html;
@@ -1082,6 +1151,15 @@ if (_BROWSER) {
         passesFilters,
         isNamedOnly,
         BIG_TALL,
+        regionFor,
+        cardMeasure,
+        cardRows,
+        verificationLabel,
+        storeCardHTML,
+        groupByClassification,
+        SECTIONS,
+        INSEAM_MISSING,
+        NOT_VERIFIED,
         CLASS_FILTERS,
         FILTER_LABELS,
         expandMeasurements,
