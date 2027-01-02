@@ -5,7 +5,7 @@
     "domain": "americantall.com",
     "heroImage": "https://americantall.com/cdn/shop/files/ponte_hp_banner_desktop.jpg?v=1770914294&width=1600",
     "url": "https://www.americantall.com",
-    "blurb": "A tall-only store for men and women. Men's tops come in Semi-Tall, Tall and Xtra Tall from S to 3XL, with waists from 28\" to 42\" and inseams from 34\" to 40\", for heights 6' to 7'1\". Women's sizes run XS to 2XL, for heights 5'9\" to 6'6\", and we confirmed 35\" and 37\" inseams on one jeans style.",
+    "blurb": "A tall-only store for men and women. Men's tops come in Semi-Tall, Tall and Extra Tall from S to 2XL, with waists from 28\" to 42\" and inseams from 34\" to 40\", for heights 6' to 7'1\". Women's sizes run XS to 2XL, for heights 5'9\" to 6'6\", and we confirmed 35\" and 37\" inseams on one jeans style.",
     "tags": [
       "Tall-Only",
       "Men and women",
@@ -19,12 +19,12 @@
     "name": "HaveItTall",
     "domain": "haveittall.com",
     "url": "https://www.haveittall.com",
-    "blurb": "A tall-only men's store in the US. Tall tops run S to 6XL and Extra Tall tops S to 3XL. Our record also lists waists from 32\" to 40\" and inseams up to 42\".",
+    "blurb": "A tall-only men's T-shirt store in the US. Tall tops run S to 6XL and Extra Tall tops S to 3XL, with 90-day returns on eligible items.",
     "tags": [
       "Tall-Only",
       "Men",
       "Tall tops S–6XL",
-      "Inseam up to 42\""
+      "Extra Tall S–3XL"
     ],
     "tallSpecific": true
   },
@@ -34,11 +34,11 @@
     "domain": "longtallsally.com",
     "heroImage": null,
     "url": "https://www.longtallsally.com",
-    "blurb": "A tall-only women's store based in the UK, for heights 5'8\" and over. Tops come in sizes 4 to 20 and the range overall runs 4 to 28, with inseams up to 38\". Ships to the UK, US, Canada, EU and Australia.",
+    "blurb": "A tall-only women's store based in the UK, for heights 5'8\" and over. Tops in the current collection run UK 8 to 24, with inseams up to 38\". Ships to the UK, US, Canada, EU and Australia.",
     "tags": [
       "Tall-Only",
       "Women",
-      "Sizes 4–28",
+      "Sizes UK 8–24",
       "Inseam up to 38\""
     ],
     "tallSpecific": true
