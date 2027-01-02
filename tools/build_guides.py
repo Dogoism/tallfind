@@ -110,7 +110,7 @@ def _page(title, desc, path, og_type, ld, main, page):
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta http-equiv="Content-Security-Policy" content="{pages.CSP}">
     <meta name="description" content="{d}">
-    <meta name="theme-color" content="#F6F2EA">
+    <meta name="theme-color" content="#F4F9FA">
     <link rel="canonical" href="{url}">
     <meta property="og:title" content="{t}">
     <meta property="og:description" content="{d}">

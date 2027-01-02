@@ -358,21 +358,21 @@
         .guide h3 { font-family: var(--font-display); font-weight: 500; font-size: var(--text-xl); line-height: var(--leading-snug); margin: var(--space-6) 0 var(--space-2); }
         .guide p, .guide ul, .guide ol, .guide dd { color: var(--color-ink); }
         .guide .lede { font-size: var(--text-lg); line-height: var(--leading-body); color: var(--color-ink-muted); }
-        .guide a { color: var(--color-accent-deep); text-underline-offset: 3px; }
-        .guide a:hover { color: var(--color-clay); }
+        .guide a { color: var(--color-accent); text-underline-offset: 3px; }
+        .guide a:hover { color: var(--color-accent-strong); }
         .guide-meta, .guide-checked { font-size: var(--text-sm); color: var(--color-ink-muted); }
         .guide .guide-meta { margin-bottom: var(--space-5); color: var(--color-ink-muted); }
         .guide .guide-checked {
-            padding: var(--space-4); border-radius: var(--radius-md); background: var(--color-accent-tint);
+            padding: var(--space-4); border-radius: var(--radius-md); background: var(--color-tint);
             color: var(--color-ink); line-height: var(--leading-body);
         }
         /* Advice is set apart from what a retailer published. */
         .guide-advice {
             margin: var(--space-5) 0; padding: var(--space-4) var(--space-5);
-            border-left: 3px solid var(--color-clay); background: var(--color-clay-tint); border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            border-left: 3px solid var(--color-accent); background: var(--color-sunken); border-radius: 0 var(--radius-md) var(--radius-md) 0;
         }
         .guide-advice > :last-child { margin-bottom: 0; }
-        .guide-advice strong:first-child { color: var(--color-clay); }
+        .guide-advice strong:first-child { color: var(--color-accent); }
         .table-scroll {
             /* Positioned, so visually hidden text inside a scrolled cell is clipped with it. */
             position: relative; margin: var(--space-5) 0; overflow-x: auto; -webkit-overflow-scrolling: touch;
@@ -394,19 +394,19 @@
         .guide-figure { margin: var(--space-6) 0; padding: var(--space-5); border: 1px solid var(--color-line); border-radius: var(--radius-md); background: var(--color-surface); }
         .guide-diagram { display: block; width: 100%; max-width: 440px; height: auto; margin: 0 auto; }
         .guide-figure figcaption { margin-top: var(--space-3); font-size: var(--text-sm); color: var(--color-ink-muted); text-align: center; }
-        .dg-cloth { fill: var(--color-paper); stroke: var(--color-ink); stroke-width: 2.5; stroke-linejoin: round; }
+        .dg-cloth { fill: var(--color-bg); stroke: var(--color-ink); stroke-width: 2.5; stroke-linejoin: round; }
         .dg-line { fill: none; stroke: var(--color-ink); stroke-width: 2.5; stroke-linecap: round; }
         .dg-dash { stroke-dasharray: 2 7; stroke-width: 2; }
         .dg-thin { stroke-width: 1.5; }
         .dg-measure { fill: none; stroke-width: 5; stroke-linecap: round; }
         .dg-inseam { stroke: var(--color-accent); }
-        .dg-rise { stroke: var(--color-clay); }
+        .dg-rise { stroke: var(--color-ink); }
         .dg-outseam { stroke: var(--color-line-strong); }
         .dg-dot { fill: var(--color-ink); }
         .dg-label { font-family: var(--font-body); font-size: 17px; font-weight: 700; }
         .dg-note { font-family: var(--font-body); font-size: 14px; fill: var(--color-ink-muted); }
         .dg-t-inseam { fill: var(--color-accent); }
-        .dg-t-rise { fill: var(--color-clay); }
+        .dg-t-rise { fill: var(--color-ink); }
         .dg-t-outseam { fill: var(--color-ink-muted); }
         .guide-links, .guide-more, .guide-list { list-style: none; margin-left: 0; }
         .guide .guide-links, .guide .guide-more, .guide .guide-list { margin-left: 0; }

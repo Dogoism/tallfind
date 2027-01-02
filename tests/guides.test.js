@@ -217,3 +217,16 @@ describe('inseam evidence from the guide research', () => {
         expect(readFileSync('stores/american-tall/index.html', 'utf8')).toContain('35, 37″');
     });
 });
+
+describe('design tokens', () => {
+    const css = readFileSync('assets/styles.css', 'utf8');
+    it('defines every custom property the stylesheet uses', () => {
+        const defined = new Set([...css.matchAll(/^\s*(--[a-z0-9-]+):/gm)].map(m => m[1]));
+        const missing = [...new Set([...css.matchAll(/var\((--[a-z0-9-]+)/g)].map(m => m[1]))].filter(v => !defined.has(v));
+        expect(missing).toEqual([]);
+    });
+    it('gives guide pages the same theme colour as the rest of the site', () => {
+        const home = readFileSync('index.html', 'utf8').match(/name="theme-color" content="([^"]+)"/)[1];
+        [''].concat(SLUGS).forEach(s => expect(read(s)).toContain('name="theme-color" content="' + home + '"'));
+    });
+});
