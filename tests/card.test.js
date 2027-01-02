@@ -4,7 +4,7 @@ import * as appNs from '../assets/app.js';
 
 const app = appNs.default || appNs;
 const {
-    storeView, storeCardHTML, cardMeasure, cardRows, verificationLabel, regionFor,
+    storeView, storeCardHTML, cardMeasure, cardRows, verificationLabel,
     groupByClassification, SECTIONS, passesFilters, shopLink, AF,
     INSEAM_MISSING, NOT_VERIFIED, BIG_TALL,
 } = app;
@@ -73,22 +73,20 @@ describe('store card: classification badges', () => {
 });
 
 describe('store card: region badge', () => {
-    it('shows UK for a .uk address', () => {
-        expect(regionFor('next.co.uk', null)).toBe('UK');
-        expect(text(card({}, { domain: 'example.co.uk' }), '.badge-region')).toBe('Region: UK');
+    it.each(['US', 'UK', 'EU', 'CA', 'AU', 'Global'])('shows %s from the region field', region => {
+        expect(text(card({ region }), '.badge-region')).toBe('Region: ' + region);
     });
 
-    it('shows UK when the note says so', () => {
-        expect(regionFor('justtall.com', 'UK-based; tops only')).toBe('UK');
-        expect(regionFor('example.com', 'UK retailer with dedicated tall section.')).toBe('UK');
-    });
-
-    it('shows no badge without that evidence', () => {
-        expect(regionFor('example.com', null)).toBe('');
-        expect(regionFor('example.com', 'Ships worldwide from London')).toBe('');
-        expect(regionFor('example.com', 'Bulky knits')).toBe('');
-        expect(regionFor('uk-style.com', 'Duke of York jackets')).toBe('');
+    it('shows no badge for Unknown, a missing field or an unlisted value', () => {
+        expect(card({ region: 'Unknown' }).querySelector('.badge-region')).toBeNull();
         expect(card().querySelector('.badge-region')).toBeNull();
+        expect(card({ region: 'Mars' }).querySelector('.badge-region')).toBeNull();
+    });
+
+    it('no longer infers a region from the web address or the note', () => {
+        expect(card({}, { domain: 'example.co.uk' }).querySelector('.badge-region')).toBeNull();
+        expect(card({ note: 'UK-based; tops only' }).querySelector('.badge-region')).toBeNull();
+        expect(app.regionFor).toBeUndefined();
     });
 });
 
@@ -123,7 +121,6 @@ describe('store card: empty states', () => {
         expect(text(card(), '.card-verified')).toBe('Not verified yet');
         const partial = [
             { status: 'unverified', sourceUrl: null, lastVerified: '2026-12-01' },
-            { status: 'needs review', sourceUrl: 'https://testco.com/sizes', lastVerified: '2026-12-01' },
             { status: 'verified', sourceUrl: null, lastVerified: '2026-12-01' },
             { status: 'verified', sourceUrl: 'https://testco.com/sizes', lastVerified: null },
             { status: 'verified', sourceUrl: 'https://testco.com/sizes', lastVerified: 'last week' },
@@ -132,6 +129,15 @@ describe('store card: empty states', () => {
             const label = verificationLabel(view({ verification }));
             expect(label, JSON.stringify(verification)).toBe('Not verified yet');
             expect(label).not.toMatch(/\d/);
+        });
+    });
+
+    it('says needs review, without a date, for an entry marked needs review', () => {
+        [
+            { status: 'needs review', sourceUrl: 'https://testco.com/sizes', lastVerified: '2026-12-01' },
+            { status: 'needs review', sourceUrl: null, lastVerified: null },
+        ].forEach(verification => {
+            expect(text(card({ verification }), '.card-verified')).toBe('Needs review');
         });
     });
 
@@ -250,6 +256,8 @@ describe.each(['men', 'women'])('%s static directory uses the same card', dir =>
         verified: text(el, '.card-verified'),
         shop: new URL(el.querySelector('.shop-btn').getAttribute('href')).toString(),
         shopText: text(el, '.shop-btn'),
+        links: [...el.querySelectorAll('.card-links a')].map(a => a.textContent.trim() + '|' + new URL(a.getAttribute('href')).toString()),
+        linksLabel: el.querySelector('.card-links') ? el.querySelector('.card-links').getAttribute('aria-label') : null,
         report: el.querySelector('.card-report').getAttribute('href') + '|' + text(el, '.card-report'),
         order: [...el.querySelector('.store-card').children].map(c => c.className),
     });

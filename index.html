@@ -118,6 +118,19 @@
                     <button class="pill"    data-ins="42" data-action="inseam">42"+</button>
                 </div>
             </div>
+            <!-- Shown by the script once enough stores have this data (see FILTER_COVERAGE_MIN in app.js). -->
+            <div class="filter-row" id="xrow-category" hidden>
+                <label class="filter-label" for="x-category">Category</label>
+                <div class="filter-pills"><select id="x-category" class="form-select sort-select" data-xfilter="category"></select></div>
+            </div>
+            <div class="filter-row" id="xrow-priceBand" hidden>
+                <label class="filter-label" for="x-priceBand">Price</label>
+                <div class="filter-pills"><select id="x-priceBand" class="form-select sort-select" data-xfilter="priceBand"></select></div>
+            </div>
+            <div class="filter-row" id="xrow-shipsTo" hidden>
+                <label class="filter-label" for="x-shipsTo">Ships to</label>
+                <div class="filter-pills"><select id="x-shipsTo" class="form-select sort-select" data-xfilter="shipsTo"></select></div>
+            </div>
             <div class="filter-row">
                 <span class="filter-label" id="filterSavedLabel">Your list</span>
                 <div class="filter-pills" role="group" aria-labelledby="filterSavedLabel">

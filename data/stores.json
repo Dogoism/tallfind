@@ -60,7 +60,13 @@
         "sourceUrl": null,
         "lastVerified": null
       },
-      "url": "https://www.abercrombie.com/shop/us"
+      "url": "https://www.abercrombie.com/shop/us",
+      "secondaryLinks": [
+        {
+          "label": "Tall tops",
+          "url": "https://www.abercrombie.com/shop/us/mens-tall-tops-tops"
+        }
+      ]
     },
     "women": {
       "classification": "Tall Section",
@@ -592,7 +598,13 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "secondaryLinks": [
+        {
+          "label": "Tall casual shirts",
+          "url": "https://bananarepublic.gap.com/browse/mens-tall/casual-shirts?cid=1126983"
+        }
+      ]
     },
     "women": {
       "classification": "Tall Section",
@@ -880,7 +892,8 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "region": "UK"
     }
   },
   {
@@ -2142,7 +2155,8 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "region": "UK"
     }
   },
   {
@@ -2731,7 +2745,17 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "secondaryLinks": [
+        {
+          "label": "Tall shirts",
+          "url": "https://toddshelton.com/shirts/tall-men"
+        },
+        {
+          "label": "Tall T-shirts",
+          "url": "https://toddshelton.com/t-shirts/tall-men"
+        }
+      ]
     }
   },
   {
@@ -2906,7 +2930,13 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "secondaryLinks": [
+        {
+          "label": "Tall slim fit",
+          "url": "https://www.untuckit.com/collections/tall-slim-fit"
+        }
+      ]
     }
   },
   {
@@ -3021,7 +3051,8 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "region": "UK"
     }
   }
 ]

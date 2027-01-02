@@ -283,3 +283,137 @@ def test_helpers_return_independent_copies():
     a["name"] = "Changed"
     assert b["name"] == "Test Tall Co"
     assert copy.deepcopy(a) != b
+
+
+# ── Optional schema fields ────────────────────────────────────────────────────
+
+def section_errors(directory="men", **fields):
+    store = valid_store()
+    if directory == "women":
+        store["directory"] = "women"
+        store["women"] = store.pop("men")
+    store[directory].update(fields)
+    return vd.validate_stores([store])
+
+
+def test_optional_fields_may_all_be_left_out():
+    assert vd.validate_stores([valid_store()]) == []
+    assert not (vd.SECTION_OPTIONAL & vd.SECTION_REQUIRED)
+
+
+def test_optional_fields_accept_valid_values():
+    assert section_errors(
+        "women",
+        categoriesDetailed=["jeans", "dresses", "tops", "shoes"],
+        region="UK",
+        priceBand="mid",
+        shipsTo=["UK", "EU"],
+        returnsNote="Example text",
+        heightRange="Example text",
+        dressSizeRange="Example text",
+        shoeSizeRange="Example text",
+        secondaryLinks=[{"label": "Tall shirts", "url": "https://www.testtall.com/shirts?cid=12"}],
+    ) == []
+
+
+def test_unknown_is_accepted_for_region_price_and_shipping():
+    assert section_errors(region="Unknown", priceBand="Unknown", shipsTo=["Unknown"]) == []
+
+
+def test_text_fields_accept_null():
+    assert section_errors("women", returnsNote=None, heightRange=None, dressSizeRange=None, shoeSizeRange=None) == []
+
+
+def test_every_detailed_category_is_accepted():
+    assert len(vd.DETAILED_CATEGORIES) == 14
+    for category in vd.DETAILED_CATEGORIES:
+        assert section_errors(categoriesDetailed=[category]) == [], category
+
+
+def test_detailed_categories_reject_unlisted_empty_and_repeated():
+    assert any("categoriesDetailed must be a list" in e for e in section_errors(categoriesDetailed=["hats"]))
+    assert any("categoriesDetailed must be a list" in e for e in section_errors(categoriesDetailed=[]))
+    assert any("categoriesDetailed must be a list" in e for e in section_errors(categoriesDetailed="jeans"))
+    assert any("twice" in e for e in section_errors(categoriesDetailed=["jeans", "jeans"]))
+
+
+def test_detailed_categories_must_agree_with_categories():
+    errors = section_errors(categories=["tops"], inseamMax=None, waist=None, categoriesDetailed=["jeans"])
+    assert any("categories must include bottoms" in e for e in errors)
+    errors = section_errors(categories=["bottoms"], tops=None, categoriesDetailed=["knitwear"])
+    assert any("categories must include tops" in e for e in errors)
+    assert section_errors(categories=["tops"], inseamMax=None, waist=None, categoriesDetailed=["tops", "shoes"]) == []
+
+
+def test_region_and_price_band_reject_unlisted_values():
+    assert any("unknown region" in e for e in section_errors(region="England"))
+    assert any("unknown region" in e for e in section_errors(region="uk"))
+    assert any("unknown region" in e for e in section_errors(region=None))
+    assert any("unknown priceBand" in e for e in section_errors(priceBand="cheap"))
+
+
+def test_ships_to_rules():
+    assert any("shipsTo must be a list" in e for e in section_errors(shipsTo="UK"))
+    assert any("shipsTo must be a list" in e for e in section_errors(shipsTo=[]))
+    assert any("shipsTo must be a list" in e for e in section_errors(shipsTo=["Mars"]))
+    assert any("twice" in e for e in section_errors(shipsTo=["UK", "UK"]))
+    assert any("cannot mix Unknown" in e for e in section_errors(shipsTo=["Unknown", "UK"]))
+    assert section_errors(shipsTo=["Global"]) == []
+
+
+def test_optional_text_fields_reject_blank_and_non_text():
+    for field in vd.OPTIONAL_TEXT_FIELDS:
+        directory = "women" if field == "dressSizeRange" else "men"
+        assert any(f"{field} must be text or null" in e for e in section_errors(directory, **{field: "  "})), field
+        assert any(f"{field} must be text or null" in e for e in section_errors(directory, **{field: 12})), field
+
+
+def test_dress_size_range_is_for_womens_entries_only():
+    assert any("women's entries only" in e for e in section_errors("men", dressSizeRange="Example text"))
+    assert section_errors("men", dressSizeRange=None) == []
+
+
+def test_secondary_links_shape():
+    assert any("must be a list" in e for e in section_errors(secondaryLinks={"label": "a", "url": "b"}))
+    assert any("exactly label and url" in e for e in section_errors(secondaryLinks=[{"label": "Tall shirts"}]))
+    assert any("exactly label and url" in e for e in section_errors(
+        secondaryLinks=[{"label": "Tall shirts", "url": "https://www.testtall.com/a", "rel": "x"}]))
+    assert any("label must be text" in e for e in section_errors(
+        secondaryLinks=[{"label": " ", "url": "https://www.testtall.com/a"}]))
+    assert any("label must be text" in e for e in section_errors(
+        secondaryLinks=[{"label": "x" * 41, "url": "https://www.testtall.com/a"}]))
+    assert section_errors(secondaryLinks=[]) == []
+
+
+def test_secondary_links_need_a_valid_https_url_on_the_stores_site():
+    assert any("invalid or non-HTTPS url" in e for e in section_errors(
+        secondaryLinks=[{"label": "Tall shirts", "url": "http://www.testtall.com/a"}]))
+    assert any("invalid or non-HTTPS url" in e for e in section_errors(
+        secondaryLinks=[{"label": "Tall shirts", "url": "not a url"}]))
+    assert any("store's own site" in e for e in section_errors(
+        secondaryLinks=[{"label": "Tall shirts", "url": "https://click.network.example/testtall.com"}]))
+    assert any("store's own site" in e for e in section_errors(
+        secondaryLinks=[{"label": "Tall shirts", "url": "https://nottesttall.com/a"}]))
+
+
+def test_secondary_links_reject_affiliate_parameters():
+    for query in ("utm_source=x", "tag=abc-20", "ref=partner", "irclickid=1", "AFFID=9", "cid=1&gclid=2"):
+        errors = section_errors(secondaryLinks=[{"label": "Tall shirts", "url": f"https://www.testtall.com/a?{query}"}])
+        assert any("affiliate or tracking parameters" in e for e in errors), query
+    assert vd.affiliate_params("https://www.testtall.com/a?cid=1126983&facet=lengths") == []
+
+
+def test_secondary_links_reject_repeats():
+    assert any("repeats a label" in e for e in section_errors(secondaryLinks=[
+        {"label": "Tall shirts", "url": "https://www.testtall.com/a"},
+        {"label": "tall shirts", "url": "https://www.testtall.com/b"}]))
+    assert any("repeats a link" in e for e in section_errors(secondaryLinks=[
+        {"label": "One", "url": "https://www.testtall.com/a"},
+        {"label": "Two", "url": "https://www.testtall.com/a"}]))
+    assert any("repeats a link" in e for e in section_errors(
+        collectionUrl="https://www.testtall.com/a",
+        secondaryLinks=[{"label": "One", "url": "https://www.testtall.com/a"}]))
+
+
+def test_unknown_section_field_is_still_rejected():
+    assert any("unknown field: regions" in e for e in section_errors(regions="UK"))

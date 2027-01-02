@@ -4,7 +4,7 @@
 import json
 import re
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import parse_qsl, urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data"
@@ -19,6 +19,31 @@ DIRECTORIES = ("men", "women")
 CLASSIFICATIONS = {"Tall-Only", "Tall Section", "Big & Tall", "Runs Long", "Made to Measure"}
 CATEGORIES = {"tops", "bottoms"}
 VERIFICATION_STATUSES = {"verified", "unverified", "needs review"}
+
+# Optional fields. An entry that leaves one out is read as Unknown, empty or null.
+DETAILED_CATEGORIES = {
+    "jeans", "trousers", "dresses", "tops", "jackets-coats", "activewear", "swimwear",
+    "loungewear", "shoes", "suits-workwear", "shorts", "skirts", "knitwear", "underwear",
+}
+# During the transition "categories" (tops, bottoms) stays required, so the detailed list must agree with it.
+DETAILED_NEEDS = {
+    "tops": "tops", "knitwear": "tops",
+    "jeans": "bottoms", "trousers": "bottoms", "shorts": "bottoms", "skirts": "bottoms",
+}
+UNKNOWN = "Unknown"
+# region is the storefront the link leads to, not where the brand comes from.
+REGION_CODES = {"US", "UK", "EU", "CA", "AU", "Global"}
+PRICE_BANDS = {"budget", "mid", "premium", "luxury"}
+OPTIONAL_TEXT_FIELDS = ("returnsNote", "heightRange", "dressSizeRange", "shoeSizeRange")
+SECONDARY_LINK_FIELDS = {"label", "url"}
+SECONDARY_LABEL_MAX = 40
+# Query parameters that mark a tracked or affiliate link. Listing links must be clean.
+AFFILIATE_PARAMS = {
+    "tag", "ref", "aff", "affid", "aff_id", "affiliate", "affiliate_id", "partner", "irclickid", "irgwc",
+    "clickid", "click_id", "cjevent", "cjdata", "awc", "sscid", "ranmid", "raneaid", "ransiteid",
+    "subid", "sub_id", "gclid", "fbclid", "msclkid", "dclid", "skimlinks",
+}
+AFFILIATE_PARAM_PREFIXES = ("utm_",)
 
 STORE_FIELDS = {"name", "domain", "directory", "url", "affiliateUrl", "men", "women"}
 SECTION_FIELDS = {
@@ -38,6 +63,18 @@ SECTION_FIELDS = {
     "url",
 }
 SECTION_REQUIRED = SECTION_FIELDS - {"url"}
+SECTION_OPTIONAL = {
+    "categoriesDetailed",
+    "region",
+    "priceBand",
+    "shipsTo",
+    "returnsNote",
+    "heightRange",
+    "dressSizeRange",
+    "shoeSizeRange",
+    "secondaryLinks",
+}
+SECTION_FIELDS = SECTION_FIELDS | SECTION_OPTIONAL
 TEXT_FIELDS = ("waist", "tops", "bottoms", "womensSizes", "note")
 VERIFICATION_FIELDS = {"status", "sourceUrl", "lastVerified"}
 
@@ -62,11 +99,96 @@ def _is_number(value):
     return isinstance(value, (int, float)) and not isinstance(value, bool)
 
 
-def _check_section(section, where, errors):
+def affiliate_params(url):
+    """Names of tracking or affiliate query parameters in a URL."""
+    names = [key.lower() for key, _ in parse_qsl(urlparse(str(url or "")).query, keep_blank_values=True)]
+    return sorted({n for n in names if n in AFFILIATE_PARAMS or n.startswith(AFFILIATE_PARAM_PREFIXES)})
+
+
+def _same_site(url, domain):
+    host = (urlparse(str(url or "")).hostname or "").lower()
+    domain = str(domain or "").strip().lower()
+    return bool(domain) and (host == domain or host.endswith("." + domain))
+
+
+def _check_optional(section, where, errors, directory, domain):
+    """Validate the optional fields. Each may be left out."""
+    categories = section.get("categories") if isinstance(section.get("categories"), list) else []
+
+    if "categoriesDetailed" in section:
+        detailed = section["categoriesDetailed"]
+        if (not isinstance(detailed, list) or not detailed
+                or not all(isinstance(v, str) for v in detailed) or set(detailed) - DETAILED_CATEGORIES):
+            errors.append(f"{where} categoriesDetailed must be a list from: {', '.join(sorted(DETAILED_CATEGORIES))}")
+        else:
+            if len(set(detailed)) != len(detailed):
+                errors.append(f"{where} categoriesDetailed lists a category twice")
+            for value in detailed:
+                need = DETAILED_NEEDS.get(value)
+                if need and need not in categories:
+                    errors.append(f"{where} categoriesDetailed has {value}, so categories must include {need}")
+
+    if "region" in section and section["region"] not in REGION_CODES | {UNKNOWN}:
+        errors.append(f"{where} has unknown region: {section['region']}")
+
+    if "priceBand" in section and section["priceBand"] not in PRICE_BANDS | {UNKNOWN}:
+        errors.append(f"{where} has unknown priceBand: {section['priceBand']}")
+
+    if "shipsTo" in section:
+        ships = section["shipsTo"]
+        if (not isinstance(ships, list) or not ships
+                or not all(isinstance(v, str) for v in ships) or set(ships) - (REGION_CODES | {UNKNOWN})):
+            errors.append(f"{where} shipsTo must be a list of region codes, or [\"Unknown\"]")
+        else:
+            if len(set(ships)) != len(ships):
+                errors.append(f"{where} shipsTo lists a region twice")
+            if UNKNOWN in ships and len(ships) > 1:
+                errors.append(f"{where} shipsTo cannot mix Unknown with region codes")
+
+    for field in OPTIONAL_TEXT_FIELDS:
+        value = section.get(field)
+        if value is not None and (not isinstance(value, str) or not value.strip()):
+            errors.append(f"{where} {field} must be text or null")
+    if directory != "women" and section.get("dressSizeRange") is not None:
+        errors.append(f"{where} dressSizeRange is for women's entries only")
+
+    if "secondaryLinks" in section:
+        links = section["secondaryLinks"]
+        if not isinstance(links, list):
+            errors.append(f"{where} secondaryLinks must be a list of label and url objects")
+            return
+        labels, urls = set(), set()
+        for index, link in enumerate(links):
+            at = f"{where} secondaryLinks[{index}]"
+            if not isinstance(link, dict) or set(link) != SECONDARY_LINK_FIELDS:
+                errors.append(f"{at} must have exactly label and url")
+                continue
+            label, url = link["label"], link["url"]
+            if not isinstance(label, str) or not label.strip() or len(label) > SECONDARY_LABEL_MAX:
+                errors.append(f"{at} label must be text of at most {SECONDARY_LABEL_MAX} characters")
+            elif label.strip().lower() in labels:
+                errors.append(f"{at} repeats a label: {label}")
+            else:
+                labels.add(label.strip().lower())
+            if not isinstance(url, str) or not valid_https_url(url):
+                errors.append(f"{at} has invalid or non-HTTPS url: {url}")
+                continue
+            if not _same_site(url, domain):
+                errors.append(f"{at} url must be on the store's own site ({domain}): {url}")
+            tracked = affiliate_params(url)
+            if tracked:
+                errors.append(f"{at} url has affiliate or tracking parameters ({', '.join(tracked)}): {url}")
+            if url in urls or url == section.get("collectionUrl"):
+                errors.append(f"{at} repeats a link already on this entry: {url}")
+            urls.add(url)
+
+
+def _check_section(section, where, errors, directory=None, domain=None):
     """Validate one directory's details inside a store record."""
     if not isinstance(section, dict):
         errors.append(f"{where} must be an object")
         return
+    _check_optional(section, where, errors, directory, domain)
     for field in sorted(SECTION_REQUIRED - set(section)):
         errors.append(f"{where} missing required field: {field}")
     # Unknown-field detection catches typos like "inseaam" that would
@@ -193,7 +315,7 @@ def validate_stores(stores):
         elif store.get("directory") != expected:
             errors.append(f"{label} directory should be {expected}: {name}")
         for directory in present:
-            _check_section(store[directory], f"{label}.{directory} ({name})", errors)
+            _check_section(store[directory], f"{label}.{directory} ({name})", errors, directory, domain)
 
     return errors
 
