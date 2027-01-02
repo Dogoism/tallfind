@@ -164,7 +164,17 @@ describe('selected stores', () => {
 describe('homepage structure', () => {
     it('has the sections in order', () => {
         expect([...home.querySelectorAll('h2')].map(h => h.textContent))
-            .toEqual(['Browse by category', 'Explore store types', 'Selected stores', 'Guides']);
+            .toEqual(['Browse by category', 'Explore store types', 'Selected stores', 'Guides', 'Why TallFind exists']);
+    });
+
+    it('ends with the founder note, word for word, with no photo', () => {
+        const note = home.querySelector('.hp-founder');
+        expect(note).toBe(home.querySelector('#homepageContent > section:last-child') || home.lastElementChild);
+        expect(note.querySelector('p').textContent).toBe('I am Usman, 6\'5", and I built TallFind because finding clothes that fit my height took too much searching. TallFind lists stores for tall men and women, classifies them honestly, and keeps browsing open. No sponsored listings.');
+        expect(note.querySelectorAll('p').length).toBe(1);
+        expect(note.querySelector('img, picture, svg')).toBeNull();
+        expect(note.getAttribute('aria-labelledby')).toBe(note.querySelector('h2').id);
+        expect(note.textContent).not.toContain('\u2014');
         expect([...home.querySelectorAll('.hp-actions a')].map(a => [a.textContent, a.getAttribute('href')]))
             .toEqual([['Shop tall men', '/?tab=men'], ['Shop tall women', '/?tab=women'], ['How we classify stores', '/how-we-review/']]);
     });
