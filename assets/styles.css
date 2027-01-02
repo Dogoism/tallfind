@@ -2,23 +2,29 @@
    Phase 1 design system. Components below should read from these, not from raw values.
    The older names at the end are aliases, kept so existing rules keep working. */
 :root {
-            /* Colour. Cool paper, deep ink, one teal accent. Text pairs meet WCAG AA:
-               ink on paper 13.6:1, muted on paper 6.3:1, accent on surface 5.9:1, white on ink 14.7:1. */
-            --color-paper: #F7F8FA;
-            --color-surface: #FFFFFF;
-            --color-sunken: #EEF2F5;
-            --color-ink: #1F2937;
-            --color-ink-muted: #505C70;
-            --color-line: #D0D5DD;
-            --color-line-strong: #717D8C;
-            --color-accent: #2F6F6F;
-            --color-accent-deep: #104C55;
-            --color-accent-tint: #DCEEEE;
-            --color-danger: #982D21;
+            /* Colour. Warm off-white paper, green-black ink, a deep green accent and a clay secondary.
+               Text pairs meet WCAG AA: ink on paper 14.2:1, muted on paper 6.0:1, muted on sunken 5.4:1,
+               accent on paper 7.0:1, clay on paper 5.3:1, clay on clay tint 4.7:1, white on accent 7.9:1,
+               white on ink 15.8:1. Line-strong on paper is 4.1:1, for control outlines. */
+            --color-paper: #F6F2EA;
+            --color-surface: #FFFDF9;
+            --color-sunken: #ECE6DA;
+            --color-ink: #1D2420;
+            --color-ink-muted: #565E57;
+            --color-line: #D8D1C3;
+            --color-line-strong: #77776A;
+            --color-accent: #1F5C43;
+            --color-accent-deep: #123D2C;
+            --color-accent-tint: #DDE9E0;
+            --color-clay: #A3492B;
+            --color-clay-tint: #F3E1D6;
+            --color-danger: #9B1C1C;
+            --color-on-ink-muted: #D9D4C7;
 
-            /* Type. A display serif for names and headings, a plain sans for everything you read or press. */
-            --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
-            --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            /* Type. Newsreader, a text serif with optical sizes, for names and headings;
+               Manrope, a plain sans, for everything you read or press. Both SIL Open Font License 1.1. */
+            --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+            --font-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
             /* Scale: minor third (1.2) from a 16px base, in rem so it follows the reader's settings. */
             --text-xs: 0.8125rem;   /* 13px  labels, meta */
             --text-sm: 0.875rem;    /* 14px  secondary text, controls */
@@ -67,7 +73,7 @@
             --border-strong: var(--color-line-strong);
             --sage: var(--color-accent-tint);
             --beige: var(--color-sunken);
-            --papaya: #F8FAFC;
+            --papaya: #FBF8F2;
             --bronze: var(--color-accent);
             --serif: var(--font-display);
             --sans: var(--font-body);
@@ -141,7 +147,7 @@
             transition: var(--transition); flex: 1 1 180px; max-width: 340px;
             padding-right: 6px; color: var(--text); font-size: 13px;
         }
-        .search-wrap:focus-within { border-color: var(--bronze); background: #F8FAFC; }
+        .search-wrap:focus-within { border-color: var(--bronze); background: #FBF8F2; }
         .search-wrap svg { flex-shrink: 0; }
         .search-wrap button {
             flex: none; width: 28px; height: 28px; border: none; cursor: pointer;
@@ -156,165 +162,142 @@
         .header-actions { display: flex; align-items: center; gap: 6px; margin-left: auto; flex-wrap: wrap; }
 
         /* ── HOMEPAGE ──────────────────────────── */
-
-        .hp-hero-section {
-            padding: 16px clamp(16px, 4vw, 48px) 0;
-            margin-bottom: 40px;
+        /* Mobile first: one column, then wider layouts from 700px and 960px. */
+        .hp-hero, .hp-trust, .hp-section {
+            max-width: 1280px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 48px);
         }
         .hp-hero {
-            position: relative; width: 100%; min-height: clamp(360px, 52vh, min(68vw, 560px));
-            display: flex; flex-direction: column; justify-content: flex-end;
-            border-radius: var(--card-r); overflow: hidden; background: #CCD6DD;
+            display: grid; gap: var(--space-6); align-items: center;
+            padding-block: var(--space-6) var(--space-7);
         }
-        .hp-hero-pic { display: contents; }
-        .hp-hero-img {
-            position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-            /* On portrait tablets the desktop photo's group sits right of center. */
-            object-position: 67% top;
-            filter: brightness(0.96) saturate(0.95);
+        .hp-hero h1 {
+            font-family: var(--font-display); font-weight: 500;
+            font-size: clamp(2.75rem, 1.6rem + 5.6vw, 5.25rem);
+            line-height: 1; letter-spacing: -0.025em; text-wrap: balance;
+            margin-bottom: var(--space-5);
         }
-        .hp-hero-overlay {
-            position: absolute; inset: 0; pointer-events: none;
-            background: linear-gradient(to bottom, rgba(12,24,38,0.08), rgba(12,24,38,0.35));
+        .hp-lede {
+            font-size: var(--text-lg); line-height: var(--leading-body); color: var(--color-ink-muted);
+            max-width: 34em; margin-bottom: var(--space-6);
         }
-        .hp-hero-content {
-            position: relative;
-            display: flex; flex-direction: column; justify-content: flex-end;
-            --ramp: clamp(56px, 8vw, 96px);
-            padding: var(--ramp) clamp(28px, 6vw, 72px) clamp(20px, 3vw, 32px); color: #FFFFFF;
-            isolation: isolate;
-        }
-        /* The scrim eases in over --ramp so it has no visible top edge; text starts below it. */
-        .hp-hero-content::before {
-            content: ''; position: absolute; inset: 0; z-index: -1;
-            background: linear-gradient(
-                rgba(12,24,38,0) 0,
-                rgba(12,24,38,0.16) calc(var(--ramp) * 0.3),
-                rgba(12,24,38,0.44) calc(var(--ramp) * 0.65),
-                rgba(12,24,38,0.67) var(--ramp),
-                rgba(12,24,38,0.78));
-        }
-        /* Keep the full backdrop behind the 700px headline and its 72px left inset. */
-        @media (min-width: 1280px) {
-            /* Clear the left model's face even in a short browser window. */
-            .hp-hero-content { margin-top: clamp(0px, 9vw - 120px, 90px); }
-            .hp-hero-content::before {
-                -webkit-mask-image: linear-gradient(to right, #000 772px, transparent 1080px);
-                mask-image: linear-gradient(to right, #000 772px, transparent 1080px);
-            }
-        }
-        .hp-hero-content h1 {
-            font-family: var(--serif); font-weight: 400;
-            font-size: clamp(2.4rem, 5vw, 4rem);
-            line-height: 0.98; letter-spacing: -0.03em;
-            max-width: 700px; margin-bottom: 14px;
-        }
-        .hp-hero-content p {
-            font-size: clamp(14px, 1.6vw, 17px); max-width: 620px;
-            line-height: 1.6; margin-bottom: 22px;
-        }
-        .hp-hero-content p.hp-hero-meta { margin: 16px 0 0; font-size: 13px; }
-        .hp-pill {
-            display: inline-flex; align-items: center; gap: 8px;
-            padding: 6px 16px; border-radius: var(--pill);
-            font-size: 13px; font-weight: 500;
-            background: rgba(12,24,38,0.35); border: 1px solid rgba(255,255,255,0.48);
-            color: #fff;
-            width: fit-content; margin-bottom: 14px;
-        }
-        .hp-cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+        .hp-lede span { color: var(--color-ink); font-weight: 700; }
+        .hp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); }
         .hp-cta {
-            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-            min-height: 46px; padding: 12px 24px; border-radius: var(--pill);
-            font-family: var(--sans); font-size: 14px; font-weight: 600;
-            background: #FFFFFF; color: var(--text); border: none;
-            cursor: pointer; transition: transform 0.2s, opacity 0.2s;
-            /* Both directory buttons share one width. */
-            flex: 0 1 190px; text-decoration: none; white-space: nowrap;
-        }
-        .hp-cta:hover { transform: translateY(-2px); opacity: 0.95; }
-
-        /* Section labels */
-        .hp-section-label {
-            max-width: 1280px; margin: 0 auto; padding: 0 48px 20px;
-            font-size: 12px; font-weight: 600; text-transform: uppercase;
-            letter-spacing: 0.12em; color: var(--bronze);
-            display: flex; align-items: center; gap: 14px;
-        }
-        .hp-section-label::after {
-            content: ''; flex: 1; height: 1px; background: var(--border);
-        }
-
-        .hp-browse-note {
-            max-width: 1280px; margin: 0 auto; padding: 0 48px 20px;
-            font-size: 14px; color: var(--muted); line-height: 1.6;
-        }
-
-        /* Browse cards */
-        .hp-browse-grid {
-            max-width: 1280px; margin: 0 auto; padding: 0 48px 80px;
-            display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
-        }
-        .hp-browse-card {
-            border-radius: var(--card-r);
-            padding: 28px 32px; display: flex; flex-direction: column;
-            color: var(--text);
-            background: var(--surface); border: 1px solid var(--border);
-        }
-        .hp-browse-card h3 {
-            font-family: var(--serif); font-size: clamp(1.6rem, 3vw, 2.2rem);
-            font-weight: 400; letter-spacing: -0.02em; margin-bottom: 6px;
-        }
-        .hp-browse-card p {
-            font-size: 15px; color: var(--muted); line-height: 1.6; margin-bottom: 16px;
-        }
-        .hp-shortcuts { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-        .hp-shortcuts a {
-            display: inline-flex; align-items: center; min-height: 36px; padding: 4px 14px;
-            border-radius: var(--pill); border: 1px solid var(--border-strong);
-            background: var(--beige); color: var(--text);
-            font-size: 13px; font-weight: 500; text-decoration: none;
+            display: inline-flex; align-items: center; justify-content: center;
+            min-height: 52px; padding: var(--space-3) var(--space-6); border-radius: var(--radius-pill);
+            font-size: var(--text-md); font-weight: 700; text-decoration: none; white-space: nowrap;
+            background: var(--color-accent); color: #FFFFFF; border: 2px solid var(--color-accent);
             transition: var(--transition);
         }
-        .hp-shortcuts a:hover { background: var(--sage); border-color: var(--bronze); }
-        .hp-browse-cta {
-            display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
-            min-height: 24px; margin-top: auto;
-            font-size: 14px; font-weight: 600; color: var(--text);
-            text-decoration: underline; text-underline-offset: 3px;
+        .hp-cta:hover { background: var(--color-accent-deep); border-color: var(--color-accent-deep); }
+        .hp-cta-link {
+            display: inline-flex; align-items: center; min-height: var(--tap-min);
+            font-size: var(--text-md); font-weight: 600; color: var(--color-ink);
+            text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--color-clay);
+            text-decoration-thickness: 2px;
         }
-        .hp-browse-cta:hover { color: var(--bronze); }
-        .arrow { display: inline-block; transition: transform 0.18s; }
-        .hp-browse-cta:hover .arrow, .hp-cta:hover .arrow { transform: translateX(2px); }
-        .shop-btn:hover .arrow { transform: translate(2px, -2px); }
+        .hp-cta-link:hover { color: var(--color-clay); }
+        .hp-hero-pic { display: block; }
+        .hp-hero-img {
+            display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: center 30%;
+            border-radius: var(--radius-md); background: var(--color-sunken);
+        }
+        .hp-noscript { padding-block: var(--space-7); line-height: var(--leading-body); }
+        .hp-noscript h1 { font-family: var(--font-display); font-weight: 500; font-size: var(--text-4xl); line-height: var(--leading-tight); margin-bottom: var(--space-4); }
+        .hp-noscript p, .hp-noscript ul { max-width: 38em; margin-bottom: var(--space-4); color: var(--color-ink-muted); }
+        .hp-noscript ul { list-style: none; }
+        .hp-noscript a { display: inline-flex; align-items: center; min-height: var(--tap-min); color: var(--color-ink); font-weight: 600; }
 
-        /* Brand marquee. It holds still on hover, on keyboard focus and while a finger is pressed on it.
-           When reduced motion is requested it does not move at all. */
-        .hp-marquee { overflow: hidden; padding: 32px 0 64px; }
-        .hp-marquee-track {
-            display: flex; width: max-content;
-            animation: hp-scroll 60s linear infinite;
-            will-change: transform;
+        /* Trust strip: five plain facts between two hairlines. */
+        .hp-trust ul {
+            list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5) var(--space-4);
+            padding-block: var(--space-5); border-block: 1px solid var(--color-line);
         }
-        .hp-marquee-set { display: flex; flex: none; white-space: nowrap; gap: 64px; padding-right: 64px; }
-        .hp-marquee.paused .hp-marquee-track { animation-play-state: paused; }
-        /* Hover pauses only where a real pointer can hover. On touch screens :hover sticks
-           after a tap and would leave the banner frozen. */
-        @media (hover: hover) {
-            .hp-marquee:hover .hp-marquee-track { animation-play-state: paused; }
+        .hp-trust li { font-size: var(--text-sm); line-height: var(--leading-snug); color: var(--color-ink-muted); }
+        .hp-trust strong { display: block; color: var(--color-ink); font-size: var(--text-md); font-weight: 700; margin-bottom: var(--space-1); }
+        .hp-trust li:nth-child(-n+3) strong {
+            font-family: var(--font-display); font-weight: 500; font-size: var(--text-4xl); line-height: 1; letter-spacing: -0.02em;
         }
-        /* Keyboard focus returns the track to its start so the browser can scroll the focused brand into view. */
-        .hp-marquee:has(:focus-visible) .hp-marquee-track { animation: none; }
-        .hp-brand {
-            font-family: var(--serif); font-size: 44px; font-weight: 400;
-            color: var(--border-strong); letter-spacing: -0.02em;
-            transition: color 0.3s; flex-shrink: 0;
+        .hp-trust-note { margin-top: var(--space-3); font-size: var(--text-xs); color: var(--color-ink-muted); line-height: var(--leading-body); }
+
+        /* Sections */
+        .hp-section { padding-block: var(--space-7); }
+        .hp-section-head { margin-bottom: var(--space-5); max-width: 44em; }
+        .hp-section-head h2 {
+            font-family: var(--font-display); font-weight: 500; font-size: clamp(1.75rem, 1.3rem + 2vw, 2.5rem);
+            line-height: var(--leading-tight); letter-spacing: -0.02em;
         }
-        a.hp-brand { text-decoration: none; }
-        .hp-brand:hover { color: var(--bronze); }
-        @keyframes hp-scroll {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
+        .hp-section-head p { margin-top: var(--space-2); font-size: var(--text-md); line-height: var(--leading-body); color: var(--color-ink-muted); }
+        .hp-section h3 { font-family: var(--font-display); font-weight: 500; font-size: var(--text-xl); line-height: var(--leading-tight); letter-spacing: -0.01em; }
+
+        /* Links into a directory, with the count each one returns. */
+        .hp-dir-links { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+        .hp-dir-links a {
+            display: inline-flex; align-items: center; gap: 6px; min-height: var(--tap-min); padding: var(--space-1) var(--space-4);
+            border-radius: var(--radius-pill); border: 1px solid var(--color-line-strong); background: var(--color-surface);
+            font-size: var(--text-sm); font-weight: 700; color: var(--color-ink); text-decoration: none; transition: var(--transition);
+        }
+        .hp-dir-links a:hover { border-color: var(--color-accent); background: var(--color-accent-tint); }
+        .hp-count { font-weight: 500; color: var(--color-ink-muted); }
+
+        /* Fit problem tiles */
+        .hp-tiles { list-style: none; display: grid; grid-template-columns: 1fr; gap: var(--space-3); }
+        .hp-tile {
+            display: flex; flex-direction: column; gap: var(--space-2);
+            padding: var(--space-5); border-radius: var(--radius-md);
+            background: var(--color-surface); border: 1px solid var(--color-line);
+        }
+        .hp-tile p { font-size: var(--text-sm); line-height: var(--leading-snug); color: var(--color-clay); font-weight: 600; }
+        .hp-tile .hp-dir-links { margin-top: auto; padding-top: var(--space-3); }
+
+        /* Store types: a ruled list, one row per type. */
+        .hp-types { list-style: none; border-top: 1px solid var(--color-line-strong); }
+        .hp-type { display: grid; gap: var(--space-2); padding-block: var(--space-5); border-bottom: 1px solid var(--color-line); }
+        .hp-type h3 span { color: var(--color-clay); }
+        .hp-type p { font-size: var(--text-md); line-height: var(--leading-body); color: var(--color-ink-muted); max-width: 36em; }
+
+        /* Selected stores */
+        .hp-picks { list-style: none; display: grid; grid-template-columns: 1fr; gap: var(--space-3); }
+        .hp-pick {
+            padding: var(--space-5); border-radius: var(--radius-md);
+            background: var(--color-sunken); border-top: 3px solid var(--color-clay);
+        }
+        .hp-pick-label { font-size: var(--text-xs); font-weight: 700; color: var(--color-clay); margin-bottom: var(--space-2); }
+        .hp-pick h3 a { display: inline-flex; align-items: center; min-height: var(--tap-min); color: var(--color-ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+        .hp-pick h3 a:hover { color: var(--color-accent); }
+        .hp-pick-facts { list-style: none; font-size: var(--text-sm); line-height: var(--leading-body); color: var(--color-ink-muted); }
+
+        /* Guides */
+        .hp-guides { list-style: none; display: grid; grid-template-columns: 1fr; gap: var(--space-3); }
+        .hp-guides a {
+            display: block; height: 100%; padding: var(--space-5); border-radius: var(--radius-md);
+            border: 1px solid var(--color-line); background: var(--color-surface);
+            color: var(--color-ink); text-decoration: none; transition: var(--transition);
+        }
+        .hp-guides a:hover { border-color: var(--color-accent); }
+        .hp-guides h3 { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+        .hp-guides p { margin-top: var(--space-2); font-size: var(--text-sm); line-height: var(--leading-body); color: var(--color-ink-muted); }
+        #homepageContent > .hp-section:last-child { padding-bottom: var(--space-8); }
+
+        @media (min-width: 700px) {
+            .hp-trust ul { grid-template-columns: repeat(3, 1fr); }
+            .hp-tiles { grid-template-columns: repeat(2, 1fr); }
+            .hp-picks, .hp-guides { grid-template-columns: repeat(2, 1fr); }
+            .hp-type { grid-template-columns: 12rem minmax(0, 1fr); gap: var(--space-2) var(--space-5); }
+            .hp-type .hp-dir-links { grid-column: 2; }
+        }
+        @media (min-width: 960px) {
+            .hp-hero { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-8); padding-block: var(--space-8); }
+            .hp-hero-img { aspect-ratio: 4 / 5; }
+            .hp-trust ul { grid-template-columns: repeat(5, 1fr); }
+            .hp-tiles { grid-template-columns: repeat(3, 1fr); }
+            .hp-picks { grid-template-columns: repeat(4, 1fr); }
+            .hp-section { padding-block: var(--space-8); }
+            .hp-type { grid-template-columns: 14rem minmax(0, 1fr) auto; align-items: center; }
+            .hp-type .hp-dir-links { grid-column: auto; justify-content: flex-end; }
+        }
+        @media (min-width: 1200px) {
+            .hp-tiles { grid-template-columns: repeat(4, 1fr); }
         }
 
         /* Footer */
@@ -336,11 +319,11 @@
         }
         .hp-footer-logo em { color: var(--sage); font-style: normal; }
         .hp-footer-brand p {
-            margin-top: 12px; font-size: 13px; color: #CBD5E1;
+            margin-top: 12px; font-size: 13px; color: var(--color-on-ink-muted);
         }
         .hp-footer-col h2 {
             font-size: 12px; text-transform: uppercase; letter-spacing: 0.15em;
-            margin-bottom: 20px; color: #CBD5E1;
+            margin-bottom: 20px; color: var(--color-on-ink-muted);
         }
         .hp-footer-col ul { list-style: none; }
         .hp-footer-col li {
@@ -350,9 +333,10 @@
         .hp-footer-col li:hover { color: #FFFFFF; }
         .hp-footer-bottom {
             display: flex; justify-content: space-between; margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.14); flex-wrap: wrap; gap: 12px; line-height: 1.6;
-            font-size: 12px; color: #CBD5E1;
+            font-size: 12px; color: var(--color-on-ink-muted);
         }
         .hp-footer-bottom a { color: white; text-decoration: underline; }
+        .hp-footer-legal { flex-basis: 100%; }
         .text-link {
             background: none; border: none; font: inherit; color: var(--text);
             text-decoration: underline; text-underline-offset: 2px;
@@ -679,11 +663,6 @@
             *, *::before, *::after { transition: none !important; }
             *, *::before, *::after { transform: none !important; }
             /* Reduced motion: the brand banner does not move. It becomes a still, wrapped list. */
-            .hp-marquee-track { animation: none; width: auto; }
-            .hp-marquee-set { flex: 1; flex-wrap: wrap; justify-content: center; white-space: normal; gap: 10px 32px; padding: 0 16px; }
-            .hp-marquee-set[aria-hidden="true"] { display: none; }
-            .hp-brand { font-size: 28px; }
-            .hp-marquee { padding-bottom: 48px; }
             .skip-link:not(:focus) { top: -100vh; }
         }
 
@@ -732,8 +711,8 @@
             font-family: var(--sans); font-size: 14px; font-weight: 500;
             cursor: pointer; transition: opacity 0.15s; margin-top: 8px;
         }
-        .form-group small, form [role="alert"] { color: #982D21; line-height: 1.5; }
-        [aria-invalid="true"] { border-color: #982D21; }
+        .form-group small, form [role="alert"] { color: var(--color-danger); line-height: 1.5; }
+        [aria-invalid="true"] { border-color: var(--color-danger); }
         .form-submit:hover { opacity: 0.85; }
         .form-note { font-size: 12px; color: var(--muted); text-align: center; margin-top: 10px; line-height: 1.5; }
         .form-note a { color: var(--text); }
@@ -772,8 +751,6 @@
             html { scroll-padding-top: 140px; }
             .search-wrap { max-width: none; }
             .header-actions .pill { padding-inline: 5px; }
-            .hp-browse-grid { padding: 0 24px 60px; }
-            .hp-section-label { padding: 0 24px 20px; }
             .hp-footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
             .modal { padding: 28px; margin: 12px; }
             .form-row { grid-template-columns: 1fr; }
@@ -782,21 +759,13 @@
         @media (max-width: 640px) {
             header { padding: 10px 16px; position: static; }
             html { scroll-padding-top: 8px; }
-            .header-nav { margin-left: auto; }
-            .search-wrap { flex-basis: 195px; }
-            .header-nav .pill { padding-inline: 6px; }
+            /* Three rows: logo and actions, the four sections, then search. */
+            .header-actions { order: 1; }
+            .header-nav { order: 2; width: 100%; justify-content: space-between; flex-wrap: nowrap; }
+            .search-wrap { order: 3; flex-basis: 100%; }
+            .header-nav .pill { padding-inline: 6px; white-space: nowrap; }
             .wrap { padding: 0 16px; }
 
-            .hp-hero-section { padding: 12px 16px 0; margin-bottom: 48px; }
-            .hp-hero { min-height: clamp(420px, 70vh, 160vw); }
-            .hp-hero-img { object-position: center top; }
-            /* Leave the faces in the mobile photo clear of the headline and its backdrop. */
-            .hp-hero-content { margin-top: max(128px, 34vw); }
-            .hp-browse-grid { grid-template-columns: 1fr; padding: 0 16px 48px; }
-            .hp-section-label { padding: 0 16px 16px; }
-            .hp-browse-note { padding: 0 16px 16px; }
-            .hp-marquee { padding: 20px 0 48px; }
-            .hp-marquee-track { animation-duration: 45s; }
             .hp-footer-grid { grid-template-columns: 1fr; gap: 28px; }
 
             .dir-title { font-size: 2rem; }
@@ -812,17 +781,8 @@
             .header-actions { gap: 2px; }
             .search-wrap { padding-left: 10px; }
             .search-wrap input { font-size: 12px; }
-            .hp-hero { min-height: clamp(360px, 60vh, 160vw); }
-            .hp-hero-content h1 { font-size: 2rem; }
-            .hp-browse-card { padding: 24px 20px; }
-            .hp-marquee-track { animation-duration: 35s; }
-            .hp-brand { font-size: 32px; }
             .dir-title { font-size: 1.7rem; }
             .header-actions .pill { padding-inline: 4px; }
-        }
-
-        @media (max-width: 350px) {
-            .header-actions { width: 100%; justify-content: space-around; }
         }
 
         @media (max-height: 600px) {
@@ -833,11 +793,11 @@
         /* ── TAP TARGETS ─────────────────────────
            Below 768px every control is at least 44 by 44 CSS px. */
         @media (max-width: 767px) {
-            .pill, .pill-sm, .chip, .hp-shortcuts a, .form-select, .sort-select { min-height: 44px; }
+            .pill, .pill-sm, .chip, .form-select, .sort-select { min-height: 44px; }
             .header-nav .pill, .header-actions .pill { min-width: 44px; }
             .fav-btn { width: 44px; height: 44px; top: 10px; right: 10px; }
             .link-title { padding-right: 44px; }
-            .clear-btn, .text-link, .hp-browse-cta, .logo {
+            .clear-btn, .text-link, .hp-cta-link, .logo {
                 display: inline-flex; align-items: center; min-height: 44px; min-width: 44px;
             }
             .search-wrap button { min-width: 44px; min-height: 44px; }
@@ -845,21 +805,20 @@
             select.sort-select, .form-input, .form-select, .form-textarea, .search-wrap { min-height: 44px; }
             .filter-pills .pill, .inseam-row .pill { min-width: 44px; }
             .card-report, .card-links a { min-height: 44px; }
-            .link-title a { min-height: 44px; display: inline-flex; align-items: center; }
+            .link-title a { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; }
+            .crumbs a { min-width: 44px; }
             .store-browse a, .store-entry .card-verified a { min-height: 44px; }
             .sort-wrap { width: 100%; }
             .sort-wrap select.sort-select { flex: 1; }
             .modal-close { width: 44px; height: 44px; }
-            .hp-brand { display: inline-flex; align-items: center; min-height: 44px; }
             .form-check { min-height: 44px; }
             .hp-footer-col a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
         }
 
-        /* Narrowest phones: keep the header to two rows (logo and sections, then search and actions). */
+        /* Narrowest phones: tighten the header's three rows. */
         @media (max-width: 400px) {
             .logo { font-size: 18px; min-width: 0; }
             .header-nav { gap: 2px; flex-wrap: nowrap; }
             .header-nav .pill { font-size: 12px; padding-inline: 2px; }
-            .search-wrap { flex-basis: 110px; padding-left: 8px; padding-right: 0; }
             .header-actions { width: auto; gap: 0; }
         }

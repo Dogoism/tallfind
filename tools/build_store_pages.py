@@ -36,7 +36,7 @@ CSP = ("default-src 'self'; script-src 'self' https://www.googletagmanager.com h
        "img-src 'self' data: https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
        "font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://*.google-analytics.com "
        "https://*.analytics.google.com https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none';")
-FONTS = "https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap"
+FONTS = cards.FONTS
 
 
 def shop_url(store, data):
@@ -271,7 +271,7 @@ def page_html(stores, store):
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta http-equiv="Content-Security-Policy" content="{CSP}">
     <meta name="description" content="{d}">{robots}
-    <meta name="theme-color" content="#F7F8FA">
+    <meta name="theme-color" content="#F6F2EA">
     <link rel="canonical" href="{url}">
     <meta property="og:title" content="{t}">
     <meta property="og:description" content="{d}">

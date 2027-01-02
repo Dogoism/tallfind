@@ -6,6 +6,9 @@ from pathlib import Path
 
 from validate_data import is_suspended, store_slug
 
+# The one font request every page makes: Newsreader for headings, Manrope for text.
+FONTS = "https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&family=Newsreader:opsz,wght@6..72,400..600&display=swap"
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -149,6 +152,9 @@ def build(stores, key, other):
 <title>{title} | Tallfind</title>
 <meta name="description" content="Compare {len(rows)} stores selling {key}’s tall clothing. Find tall-only brands, tall sections and available inseam lengths.">
 <link rel="canonical" href="https://tallfind.com/{key}/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="{FONTS}">
 <link rel="stylesheet" href="/assets/styles.css">
 <style>
 main {{max-width:70rem;margin:auto;padding:2rem 5%;line-height:1.6}}
@@ -180,3 +186,6 @@ if __name__ == "__main__":
     # Store pages and the sitemap come from the same data, so one command refreshes everything.
     import build_store_pages
     build_store_pages.build_all(records)
+    # The homepage's descriptions and structured data carry the same counts.
+    import build_home
+    build_home.build(records)
