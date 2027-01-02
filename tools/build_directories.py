@@ -149,7 +149,7 @@ def build(stores, key, other):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} | Tallfind</title>
+<title>{title} | TallFind</title>
 <meta name="description" content="Compare {len(rows)} stores selling {key}’s tall clothing. Find tall-only brands, tall sections and available inseam lengths.">
 <link rel="canonical" href="https://tallfind.com/{key}/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -166,7 +166,7 @@ h1 {{font:clamp(2rem,5vw,3.5rem)/1.1 var(--serif);margin:2rem 0 1rem}}
 </head>
 <body>
 <main>
-<nav><a href="/">Tallfind</a><a href="/{other}/">{other.title()}’s Tall</a><a href="/how-we-review/">How we review</a></nav>
+<nav><a href="/">TallFind</a><a href="/{other}/">{other.title()}’s Tall</a><a href="/how-we-review/">How we review</a></nav>
 <h1>{title}</h1>
 <p>Compare {len(rows)} stores. Select a brand to visit its website and check current sizes.</p>
 <a href="/?tab={key}">Search and filter these stores by inseam and category</a>

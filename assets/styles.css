@@ -675,7 +675,7 @@
             cursor: pointer; font-size: 13px; color: var(--muted);
             transition: var(--transition); line-height: 1;
         }
-        /* Links that leave Tallfind end with ↗. The Shop button carries its own. */
+        /* Links that leave TallFind end with ↗. The Shop button carries its own. */
         a[target="_blank"]:not(.shop-btn):not(.hp-brand)::after { content: " ↗"; content: " ↗" / ""; white-space: nowrap; }
         .fav-btn:hover { transform: scale(1.1); background: var(--surface); border-color: var(--border-strong); }
         .fav-btn[aria-pressed="true"] svg { fill: currentColor; }

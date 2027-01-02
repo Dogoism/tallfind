@@ -47,7 +47,7 @@ const FIT_PROBLEMS = {
     activewear: 'Leggings and joggers with real length',
     swimwear: 'Longer torsos that fit',
     loungewear: 'Sweats and sleepwear cut long',
-    shoes: 'Larger sizes, actually in stock',
+    shoes: 'Larger sizes in one place',
     'suits-workwear': 'Jackets and trousers proportioned for height',
     shorts: 'Rises cut for longer frames',
     skirts: 'Hems that land where they should',
@@ -354,7 +354,7 @@ function safeUrl(url) {
 }
 
 const NEW_TAB = '<span class="sr-only"> (opens in new tab)</span>';
-// → marks a link that stays on Tallfind, ↗ one that leaves it.
+// → marks a link that stays on TallFind, ↗ one that leaves it.
 const ARROW_IN = '<span class="arrow" aria-hidden="true">→</span>';
 const ARROW_OUT = '<span class="arrow" aria-hidden="true">↗</span>';
 
@@ -615,7 +615,7 @@ function switchTab(t, opts) {
     syncSortSelectOptions();
 
     document.getElementById('dirTitle').textContent = tab === 'men' ? "Men's Tall" : "Women's Tall";
-    document.title = document.getElementById('dirTitle').textContent + ' Clothing | Tallfind';
+    document.title = document.getElementById('dirTitle').textContent + ' Clothing | TallFind';
     document.getElementById('dirMeta').textContent = tab === 'men'
         ? menStores.length + ' stores to try if you\'re a man 6\'2" or taller. Filter by inseam, store type, and more.'
         : womenStores.length + ' stores to try if you\'re a woman 5\'9" or taller. Filter by inseam, store type, and more.';
@@ -713,13 +713,13 @@ function searchAllStores(q) {
 }
 
 const DIR_LABEL = { men: 'Men’s', women: 'Women’s' };
-// Tallfind is not tied to any store it lists. The same sentence is in assets/shared.js.
-const FOOTER_LEGAL = 'Tallfind is an independent directory. Store and brand names are trademarks of their owners and are used only to identify them.';
-const HOME_TITLE = 'Tallfind | Reviewed Tall Clothing Directory';
+// TallFind is not tied to any store it lists. The same sentence is in assets/shared.js.
+const FOOTER_LEGAL = 'TallFind is an independent directory. Store and brand names are trademarks of their owners and are used only to identify them.';
+const HOME_TITLE = 'TallFind | Reviewed Tall Clothing Directory';
 
 function renderSearchResults(q) {
     const results = searchAllStores(q);
-    document.title = 'Search: ' + q + ' | Tallfind';
+    document.title = 'Search: ' + q + ' | TallFind';
     let html = '<div class="wrap search-results"><div class="dir-hero"><h1 class="dir-title" tabindex="-1">Search results</h1>'
         + '<p class="dir-meta" role="status">' + results.length + ' store' + (results.length !== 1 ? 's' : '')
         + ' in the Men’s and Women’s directories for “' + escapeHtml(q) + '”.</p></div>';
@@ -831,7 +831,7 @@ function renderHomepage() {
 
     // ── FIT PROBLEMS ──
     + (tiles.length ? '<section class="hp-section" aria-labelledby="hpFit">'
-    + '<div class="hp-section-head"><h2 id="hpFit">Browse by fit problem</h2>'
+    + '<div class="hp-section-head"><h2 id="hpFit">Browse by category</h2>'
     + '<p>Pick what never fits. Each link opens the directory filtered to stores with that category on file.</p></div>'
     + '<ul class="hp-tiles">' + tilesHTML + '</ul>'
     + '</section>' : '')
@@ -861,7 +861,7 @@ function renderHomepage() {
         '<div class="hp-footer-inner">'
     +     '<div class="hp-footer-grid">'
     +       '<div class="hp-footer-brand">'
-    +         '<div class="hp-footer-logo">Tall<em>find</em></div>'
+    +         '<div class="hp-footer-logo">Tall<em>Find</em></div>'
     +         '<p>Tall clothing stores<br>for men and women.</p>'
     +       '</div>'
     +       '<div class="hp-footer-col">'
@@ -893,7 +893,7 @@ function renderHomepage() {
     +       '</div>'
     +     '</div>'
     +     '<div class="hp-footer-bottom">'
-    +       '<span>© ' + new Date().getFullYear() + ' Tallfind · No active affiliate links as of December 2026. Brands can’t pay to be listed. <a href="/how-we-review/#disclosure">Affiliate disclosure</a>.</span>'
+    +       '<span>© ' + new Date().getFullYear() + ' TallFind · No active affiliate links as of December 2026. Brands can’t pay to be listed. <a href="/how-we-review/#disclosure">Affiliate disclosure</a>.</span>'
     +       '<span class="hp-footer-legal">' + FOOTER_LEGAL + '</span>'
     +     '</div>'
     +   '</div>';

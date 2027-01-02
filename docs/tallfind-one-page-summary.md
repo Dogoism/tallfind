@@ -1,7 +1,7 @@
-# Tallfind — One-Page App Summary
+# TallFind — One-Page App Summary
 
 ## What it is
-- Tallfind is a static web directory for finding tall-friendly clothing stores.
+- TallFind is a static web directory for finding tall-friendly clothing stores.
 - It lists stores for men and women, with sizing details where available.
 
 ## Who it's for

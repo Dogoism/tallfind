@@ -164,7 +164,7 @@ describe('selected stores', () => {
 describe('homepage structure', () => {
     it('has the sections in order', () => {
         expect([...home.querySelectorAll('h2')].map(h => h.textContent))
-            .toEqual(['Browse by fit problem', 'Explore store types', 'Selected stores', 'Guides']);
+            .toEqual(['Browse by category', 'Explore store types', 'Selected stores', 'Guides']);
         expect([...home.querySelectorAll('.hp-actions a')].map(a => [a.textContent, a.getAttribute('href')]))
             .toEqual([['Shop tall men', '/?tab=men'], ['Shop tall women', '/?tab=women'], ['How we classify stores', '/how-we-review/']]);
     });

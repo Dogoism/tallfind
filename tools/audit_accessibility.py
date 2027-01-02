@@ -1,4 +1,4 @@
-"""Run the offline Tallfind accessibility regression suite. See docs/accessibility.md."""
+"""Run the offline TallFind accessibility regression suite. See docs/accessibility.md."""
 import argparse
 import json
 from pathlib import Path

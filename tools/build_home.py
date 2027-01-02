@@ -38,9 +38,9 @@ def home_description(stats):
 def json_ld(stats):
     desc = home_description(stats)
     graph = [
-        {"@type": "Organization", "@id": f"{SITE}/#organization", "name": "Tallfind", "url": f"{SITE}/",
+        {"@type": "Organization", "@id": f"{SITE}/#organization", "name": "TallFind", "url": f"{SITE}/",
          "logo": f"{SITE}/assets/og-image.jpg", "description": desc, "sameAs": []},
-        {"@type": "WebSite", "@id": f"{SITE}/#website", "name": "Tallfind", "url": f"{SITE}/",
+        {"@type": "WebSite", "@id": f"{SITE}/#website", "name": "TallFind", "url": f"{SITE}/",
          "description": desc, "publisher": {"@id": f"{SITE}/#organization"}},
         {"@type": "CollectionPage", "@id": f"{SITE}/#webpage", "url": f"{SITE}/", "name": HEADLINE,
          "description": desc, "isPartOf": {"@id": f"{SITE}/#website"},

@@ -394,12 +394,12 @@ describe('SEO', () => {
         expect(new Set(titles).size).toBe(92);
         expect(new Set(descs).size).toBe(92);
         pages.forEach((p, i) => {
-            expect(titles[i]).toBe(p.store.name + ': tall sizes, inseams and details | Tallfind');
-            expect(descs[i].startsWith(p.store.name + (allSuspended(p.store) ? ' is temporarily unavailable. It was listed on Tallfind as ' : ' is listed on Tallfind as ')), p.slug).toBe(true);
+            expect(titles[i]).toBe(p.store.name + ': tall sizes, inseams and details | TallFind');
+            expect(descs[i].startsWith(p.store.name + (allSuspended(p.store) ? ' is temporarily unavailable. It was listed on TallFind as ' : ' is listed on TallFind as ')), p.slug).toBe(true);
             ['men', 'women'].filter(k => p.store[k]).forEach(k => expect(descs[i]).toContain(p.store[k].classification));
         });
         expect(meta(doc('2tall'), 'meta[name="description"]'))
-            .toBe('2Tall is listed on Tallfind as Tall-Only for men. Men’s: inseam 34, 36, 38, 40″, sells jeans, trousers, tops, jackets and coats, activewear, swimwear, loungewear, shoes, suits and workwear, shorts, knitwear.');
+            .toBe('2Tall is listed on TallFind as Tall-Only for men. Men’s: inseam 34, 36, 38, 40″, sells jeans, trousers, tops, jackets and coats, activewear, swimwear, loungewear, shoes, suits and workwear, shorts, knitwear.');
     });
 
     it('has a canonical URL and matching Open Graph tags', () => {

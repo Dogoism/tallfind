@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate Tallfind store data for CI and local review."""
+"""Validate TallFind store data for CI and local review."""
 
 import json
 import re
