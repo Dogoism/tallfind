@@ -36,22 +36,23 @@ const CLASS_DEFS = {
     'Runs Long': 'No official tall line, but sells clothes that run long.',
     'Made to Measure': 'Clothing made to your measurements.'
 };
-// The fit problem each category answers, in the shopper's words. It says nothing about any one store.
+// What a tall shopper is looking for in each category, in the shopper's words. It describes the aim of the
+// category, not what any one store sells or has in stock.
 const FIT_PROBLEMS = {
-    jeans: 'Inseams that stop short',
-    trousers: 'Hems that sit above the ankle',
-    tops: 'Shirts that will not stay tucked',
-    dresses: 'Waists and hems that sit too high',
-    'jackets-coats': 'Sleeves that end before the wrist',
-    activewear: 'Leggings and joggers that ride up',
-    swimwear: 'Swimsuits short in the torso',
-    loungewear: 'Sweats and sleepwear cut short',
-    shoes: 'Larger sizes that are hard to find',
-    'suits-workwear': 'Jackets and trousers short in the length',
-    shorts: 'Rises cut for shorter frames',
-    skirts: 'Hems that land too high',
-    knitwear: 'Sweaters short in the body and sleeve',
-    underwear: 'Basics cut too short'
+    jeans: 'Longer inseams that reach the ankle',
+    trousers: 'Full length hems, no high water',
+    tops: 'Longer bodies that stay tucked',
+    dresses: 'Waists and hems in the right place',
+    'jackets-coats': 'Sleeves that reach the wrist',
+    activewear: 'Leggings and joggers with real length',
+    swimwear: 'Longer torsos that fit',
+    loungewear: 'Sweats and sleepwear cut long',
+    shoes: 'Larger sizes, actually in stock',
+    'suits-workwear': 'Jackets and trousers proportioned for height',
+    shorts: 'Rises cut for longer frames',
+    skirts: 'Hems that land where they should',
+    knitwear: 'Sweaters long in the body and sleeve',
+    underwear: 'Basics cut with extra length'
 };
 // A homepage category link is offered only when this many active entries in that directory have the category on file.
 const TILE_MIN = 5;
