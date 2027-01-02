@@ -55,6 +55,12 @@ const FIT_PROBLEMS = {
 };
 // A homepage category link is offered only when this many active entries in that directory have the category on file.
 const TILE_MIN = 5;
+// The published guides, as listed in tools/build_guides.py. The homepage links only to these.
+const GUIDES = [
+    { slug: 'how-to-measure-your-inseam', title: 'How to Measure Your Inseam at Home', summary: 'Two ways to find your number, with a diagram and a conversion chart.' },
+    { slug: 'tall-vs-long-vs-big-and-tall', title: 'Tall vs Long vs Big & Tall: What’s the Difference?', summary: 'What each size label can mean, with retailer examples, and what to check.' },
+    { slug: 'jeans-36-inch-inseam-and-longer', title: 'Where to Find Jeans With a 36 Inch Inseam and Longer', summary: 'The lengths we confirmed on named jeans, for men up to 40 inches and women up to 39.' }
+];
 const PRICE_BANDS = { budget: 'Budget', mid: 'Mid-range', premium: 'Premium', luxury: 'Luxury' };
 
 // The address of a store's page: /stores/<slug>/. Mirrors page_slug() in tools/validate_data.py.
@@ -846,10 +852,8 @@ function renderHomepage() {
     // ── GUIDES ── only pages that exist.
     + '<section class="hp-section" aria-labelledby="hpGuides">'
     + '<div class="hp-section-head"><h2 id="hpGuides">Guides</h2></div>'
-    + '<ul class="hp-guides">'
-    +   '<li><a href="/how-we-review/"><h3>How we review stores</h3><p>What we look for, what we record, and what we do not know.</p></a></li>'
-    +   '<li><a href="/resources/"><h3>Tall resources</h3><p>Other tall sites, projects and communities worth checking.</p></a></li>'
-    + '</ul>'
+    + '<ul class="hp-guides">' + GUIDES.map(g => '<li><a href="/guides/' + g.slug + '/"><h3>' + escapeHtml(g.title) + '</h3><p>' + escapeHtml(g.summary) + '</p></a></li>').join('') + '</ul>'
+    + '<p class="hp-guides-more"><a class="hp-cta-link" href="/guides/">All guides</a> <a class="hp-cta-link" href="/how-we-review/">How we review stores</a> <a class="hp-cta-link" href="/resources/">Tall resources</a></p>'
     + '</section>';
 
     document.getElementById('homeFooter').innerHTML =
@@ -873,6 +877,7 @@ function renderHomepage() {
     +         '<ul>'
     +           '<li><a href="/about/">About</a></li>'
     +           '<li><a href="/how-we-review/">How We Review</a></li>'
+    +           '<li><a href="/guides/">Guides</a></li>'
     +           '<li><a href="/resources/">Tall Resources</a></li>'
     +           '<li><a href="/privacy/">Privacy</a></li>'
     +           '<li><a href="/terms/">Terms</a></li>'
@@ -1353,6 +1358,7 @@ if (_BROWSER) {
         CLASS_DEFS,
         FIT_PROBLEMS,
         TILE_MIN,
+        GUIDES,
         FOOTER_LEGAL,
         formatInseam,
         sizingRows,

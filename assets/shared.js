@@ -63,6 +63,7 @@
             +       '<ul>'
             +         '<li><a href="' + pageUrl('about') + '">About</a></li>'
             +         '<li><a href="' + pageUrl('how-we-review') + '">How We Review</a></li>'
+            +         '<li><a href="' + pageUrl('guides') + '">Guides</a></li>'
             +         '<li><a href="' + RESOURCES_URL + '">Tall Resources</a></li>'
             +         '<li><a href="' + pageUrl('privacy') + '">Privacy</a></li>'
             +         '<li><a href="' + pageUrl('terms') + '">Terms</a></li>'
