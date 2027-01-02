@@ -271,7 +271,7 @@ def page_html(stores, store):
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta http-equiv="Content-Security-Policy" content="{CSP}">
     <meta name="description" content="{d}">{robots}
-    <meta name="theme-color" content="#F6F2EA">
+    <meta name="theme-color" content="#F4F9FA">
     <link rel="canonical" href="{url}">
     <meta property="og:title" content="{t}">
     <meta property="og:description" content="{d}">
