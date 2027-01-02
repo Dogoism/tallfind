@@ -6,6 +6,8 @@ const DATA_UPDATED = 'January 2027';
 let stores = [];
 let menStores = [];
 let womenStores = [];
+// data/featured.json: editorial picks shown on the homepage. Never paid.
+let featured = [];
 
 function resolveDataUrl(fileName) {
     try {
@@ -26,6 +28,33 @@ const DETAILED_CATEGORIES = {
 const REGIONS = ['US', 'UK', 'EU', 'CA', 'AU', 'NO', 'Global'];
 // A region badge shows its code, except where the code reads as a word.
 const REGION_BADGE = { NO: 'Norway' };
+// What each store type means. The same words as DEFINITIONS in tools/build_store_pages.py.
+const CLASS_DEFS = {
+    'Tall-Only': 'The whole catalog is made for tall people.',
+    'Tall Section': 'A store for all sizes that has a tall line or sells longer lengths.',
+    'Big & Tall': 'Ranges designed for larger and taller bodies, not exclusively tall.',
+    'Runs Long': 'No official tall line, but sells clothes that run long.',
+    'Made to Measure': 'Clothing made to your measurements.'
+};
+// The fit problem each category answers, in the shopper's words. It says nothing about any one store.
+const FIT_PROBLEMS = {
+    jeans: 'Inseams that stop short',
+    trousers: 'Hems that sit above the ankle',
+    tops: 'Shirts that will not stay tucked',
+    dresses: 'Waists and hems that sit too high',
+    'jackets-coats': 'Sleeves that end before the wrist',
+    activewear: 'Leggings and joggers that ride up',
+    swimwear: 'Swimsuits short in the torso',
+    loungewear: 'Sweats and sleepwear cut short',
+    shoes: 'Larger sizes that are hard to find',
+    'suits-workwear': 'Jackets and trousers short in the length',
+    shorts: 'Rises cut for shorter frames',
+    skirts: 'Hems that land too high',
+    knitwear: 'Sweaters short in the body and sleeve',
+    underwear: 'Basics cut too short'
+};
+// A homepage category link is offered only when this many active entries in that directory have the category on file.
+const TILE_MIN = 5;
 const PRICE_BANDS = { budget: 'Budget', mid: 'Mid-range', premium: 'Premium', luxury: 'Luxury' };
 
 // The address of a store's page: /stores/<slug>/. Mirrors page_slug() in tools/validate_data.py.
@@ -96,6 +125,15 @@ async function loadData() {
         throw new Error('Failed to load directory data.');
     }
     buildDirectories(await res.json());
+}
+
+// The homepage works without the picks, so a failed load only leaves that section out.
+async function loadFeatured() {
+    try {
+        const res = await fetch(resolveDataUrl('featured.json'));
+        featured = res.ok ? await res.json() : [];
+    } catch (e) { featured = []; }
+    if (!Array.isArray(featured)) featured = [];
 }
 
 // Pre-sort (A-Z, once)
@@ -539,7 +577,7 @@ function matchesSearch(s, q) {
 function switchTab(t, opts) {
     opts = opts || {};
     tab = normalizeTab(t);
-    ['home', 'men', 'women'].forEach(id => {
+    ['men', 'women'].forEach(id => {
         const el = document.getElementById('tab-' + id);
         el.classList.toggle('on', tab === id);
         if (tab === id) el.setAttribute('aria-current', 'page');
@@ -594,6 +632,7 @@ function switchTab(t, opts) {
     clearFilters(true, !!opts.preserveSearch);
 
     if (opts.filter) AF[opts.filter] = true;
+    if (opts.category && xfValid('category', opts.category)) XF.category = opts.category;
     if (opts.inseam) minInseam = opts.inseam;
     if (opts.store) onlyStore = opts.store;
 
@@ -609,27 +648,49 @@ function countStores() {
     return stores.length;
 }
 
-// One homepage category card with shortcuts into that directory. A shortcut is
-// offered only when it would return at least one store.
-function browseCard(dir, title, summary) {
-    const list = dir === 'men' ? menStores : womenStores;
-    const base = '/?tab=' + dir;
-    const shortcuts = [];
-    if (list.some(s => s.tallSpecific)) {
-        shortcuts.push('<li><a href="' + base + '&ft=tallSpecific" data-action="tab" data-tab="' + dir + '" data-filter="tallSpecific">Tall-Only Brands</a></li>');
-    }
-    [36, 38, 40].forEach(function(n) {
-        if (list.some(s => s.inseamMax != null && s.inseamMax >= n)) {
-            shortcuts.push('<li><a href="' + base + '&ins=' + n + '" data-action="tab" data-tab="' + dir + '" data-inseam="' + n + '"'
-                + ' aria-label="' + n + ' inch inseam or longer">' + n + '″+</a></li>');
-        }
-    });
-    return '<div class="hp-browse-card">'
-        + '<h3>' + title + '</h3>'
-        + '<p>' + summary + '</p>'
-        + (shortcuts.length ? '<ul class="hp-shortcuts" aria-label="' + title + ' shortcuts">' + shortcuts.join('') + '</ul>' : '')
-        + '<a class="hp-browse-cta" href="' + base + '" data-action="tab" data-tab="' + dir + '">Browse all ' + list.length + ' stores ' + ARROW_IN + '</a>'
-        + '</div>';
+// ── HOMEPAGE DATA ────────────────────────────────────────────────────────────
+// Every number on the homepage, in its metadata and in its structured data comes from here.
+// The lists behind it hold active entries only: buildDirectories() drops suspended ones.
+function homeStats() {
+    return { stores: countStores(), men: menStores.length, women: womenStores.length };
+}
+
+// The homepage description, also written into index.html by tools/build_home.py.
+function homeDescription(stats) {
+    return 'Discover ' + stats.stores + ' stores for tall men and women, from specialist brands to dedicated tall ranges, '
+        + 'Big & Tall, longer lengths and made to measure.';
+}
+
+// Category tiles: one per detailed category, with a link for each directory that has at least
+// TILE_MIN active entries with that category on file. A category with no link is left out.
+function categoryTiles() {
+    const count = (list, c) => list.filter(s => (s.categoriesDetailed || []).includes(c)).length;
+    return Object.keys(DETAILED_CATEGORIES).map(c => {
+        const men = count(menStores, c), women = count(womenStores, c);
+        return { key: c, label: DETAILED_CATEGORIES[c], problem: FIT_PROBLEMS[c], men: men >= TILE_MIN ? men : 0, women: women >= TILE_MIN ? women : 0 };
+    }).filter(t => t.men || t.women);
+}
+
+// Store types, in the order the directory lists them, with how many active entries each directory has.
+function storeTypes() {
+    const count = (list, name) => list.filter(s => s.classification === name).length;
+    return Object.keys(CLASS_FILTERS).map(k => {
+        const name = CLASS_FILTERS[k];
+        return { key: k, name: name, def: CLASS_DEFS[name], men: count(menStores, name), women: count(womenStores, name) };
+    }).filter(t => t.men || t.women);
+}
+
+// Editorial picks from data/featured.json. A pick is shown only while its store has an active
+// entry; its label and details come from the store data, never from the pick's own text.
+function featuredPicks(list) {
+    return (Array.isArray(list) ? list : []).map(f => {
+        const name = f && f.name;
+        const section = String((f && f.section) || '');
+        const wanted = [/\bMen/.test(section) ? 'men' : '', /Women/.test(section) ? 'women' : ''].filter(Boolean);
+        const views = menStores.concat(womenStores).filter(v => v.name === name && (!wanted.length || wanted.includes(v.dir)));
+        if (!views.length || !views[0].slug) return null;
+        return { name: name, slug: views[0].slug, label: views.map(v => DIR_LABEL[v.dir]).join(' and ').replace(' and W', ' and w') + ' pick', views: views };
+    }).filter(Boolean);
 }
 
 // ── HOME SEARCH ──────────────────────────────────────────────────────────────
@@ -645,6 +706,8 @@ function searchAllStores(q) {
 }
 
 const DIR_LABEL = { men: 'Men’s', women: 'Women’s' };
+// Tallfind is not tied to any store it lists. The same sentence is in assets/shared.js.
+const FOOTER_LEGAL = 'Tallfind is an independent directory. Store and brand names are trademarks of their owners and are used only to identify them.';
 const HOME_TITLE = 'Tallfind | Reviewed Tall Clothing Directory';
 
 function renderSearchResults(q) {
@@ -690,93 +753,104 @@ function renderHome() {
 }
 
 // ── HOMEPAGE RENDER ──────────────────────────────────────────────────────────
+function dirLinks(base, attrs, men, women, what) {
+    const link = (dir, n) => n ? '<li><a href="/?tab=' + dir + base + '" data-action="tab" data-tab="' + dir + '"' + attrs + '>'
+        + DIR_LABEL[dir] + ' <span class="hp-count">' + n + (n === 1 ? ' store' : ' stores') + '</span>'
+        + '<span class="sr-only"> for ' + escapeHtml(what) + '</span></a></li>' : '';
+    return '<ul class="hp-dir-links">' + link('men', men) + link('women', women) + '</ul>';
+}
+
 function renderHomepage() {
-    const total = countStores();
-    const countNote = homeCountNote(total, menStores.length, womenStores.length);
-    const maxIns = menStores.reduce(function(m, s) { return s.inseamMax && s.inseamMax > m ? s.inseamMax : m; }, 0);
+    const stats = homeStats();
+    const tiles = categoryTiles();
+    const types = storeTypes();
+    const picks = featuredPicks(featured);
 
-    var af = (window.Tallfind && window.Tallfind.affiliates) || null;
+    const tilesHTML = tiles.map(t => '<li class="hp-tile">'
+        + '<h3>' + escapeHtml(t.label) + '</h3>'
+        + '<p>' + escapeHtml(t.problem) + '</p>'
+        + dirLinks('&cat=' + t.key, ' data-cat="' + t.key + '"', t.men, t.women, t.label.toLowerCase())
+        + '</li>').join('');
 
-    var brands = [], seen = {};
-    menStores.concat(womenStores).forEach(function(s) {
-        if (!seen[s.name] && s.tallSpecific) { brands.push(s); seen[s.name] = true; }
-    });
-    menStores.concat(womenStores).forEach(function(s) {
-        if (!seen[s.name]) { brands.push(s); seen[s.name] = true; }
-    });
-    brands = brands.slice(0, 16);
-    var brandsHTML = brands.map(function(s) {
-        var link = shopLink(s, af);
-        var href = safeUrl(link.url);
-        var safeName = escapeHtml(s.name);
-        if (href) {
-            return '<a class="hp-brand" href="' + href + '" target="_blank" rel="' + link.rel + '"'
-                + ' data-store-name="' + safeName + '"'
-                + ' data-store-slug="' + escapeHtml(link.slug || '') + '"'
-                + ' data-affiliate-network="' + escapeHtml(link.network) + '"'
-                + '>' + safeName + NEW_TAB + '</a>';
-        }
-        return '<span class="hp-brand">' + safeName + '</span>';
+    const typesHTML = types.map(t => '<li class="hp-type">'
+        + '<h3>' + (t.key === 'tallSpecific' ? '<span aria-hidden="true">★ </span>' : '') + escapeHtml(t.name) + '</h3>'
+        + '<p>' + escapeHtml(t.def) + '</p>'
+        + dirLinks('&ft=' + t.key, ' data-filter="' + t.key + '"', t.men, t.women, t.name)
+        + '</li>').join('');
+
+    const picksHTML = picks.map(p => {
+        const facts = p.views.map(v => {
+            const m = cardMeasure(v);
+            return '<li>' + (p.views.length > 1 ? DIR_LABEL[v.dir] + ': ' : '') + escapeHtml(v.classification)
+                + (m && m.value ? ', ' + m.label.toLowerCase() + ' ' + escapeHtml(m.value.replace(/^Up to/, 'up to')) : '') + '</li>';
+        }).join('');
+        return '<li class="hp-pick">'
+            + '<p class="hp-pick-label">' + p.label + '</p>'
+            + '<h3><a href="/stores/' + escapeHtml(p.slug) + '/">' + escapeHtml(p.name) + '</a></h3>'
+            + '<ul class="hp-pick-facts">' + facts + '</ul>'
+            + '</li>';
     }).join('');
 
     document.getElementById('homepageContent').innerHTML =
     // ── HERO ──
-    '<section class="hp-hero-section">'
-    + '<div class="hp-hero">'
-    +   '<picture class="hp-hero-pic">'
-    +     '<source media="(max-width: 640px)" type="image/webp" srcset="assets/hero-mobile.webp">'
-    +     '<source media="(max-width: 640px)" type="image/jpeg" srcset="assets/hero-mobile.jpg">'
-    +     '<source type="image/webp" srcset="assets/hero.webp">'
-    +     '<img class="hp-hero-img" src="assets/hero.jpg" alt="Three tall figures standing outdoors: denim and tee, black vest and trousers, cream sweater and chocolate pants" loading="eager" fetchpriority="high">'
-    +   '</picture>'
-    +   '<div class="hp-hero-overlay"></div>'
-    +   '<div class="hp-hero-content">'
-    +     '<div class="hp-pill">Tall Clothing Directory</div>'
-    +     '<h1 tabindex="-1">Find brands that actually fit.</h1>'
-    +     '<p>' + total + ' stores for tall men and women, with the inseams and sizes we have on file for each.</p>'
-    +     '<div class="hp-cta-row">'
-    +       '<a class="hp-cta" href="/?tab=men" data-action="tab" data-tab="men">Shop Men’s ' + ARROW_IN + '</a>'
-    +       '<a class="hp-cta" href="/?tab=women" data-action="tab" data-tab="women">Shop Women’s ' + ARROW_IN + '</a>'
-    +     '</div>'
-    +     '<p class="hp-hero-meta">Store data updated ' + DATA_UPDATED + '</p>'
+    '<section class="hp-hero" aria-labelledby="hpTitle">'
+    + '<div class="hp-hero-text">'
+    +   '<h1 id="hpTitle" tabindex="-1">Find clothes that fit your height.</h1>'
+    +   '<p class="hp-lede">Discover <span id="hpStoreCount">' + stats.stores + '</span> stores for tall men and women, from specialist brands to dedicated tall ranges, '
+    +     'Big &amp; Tall, longer lengths and made to measure.</p>'
+    +   '<div class="hp-actions">'
+    +     '<a class="hp-cta" href="/?tab=men" data-action="tab" data-tab="men">Shop tall men</a>'
+    +     '<a class="hp-cta" href="/?tab=women" data-action="tab" data-tab="women">Shop tall women</a>'
+    +     '<a class="hp-cta-link" href="/how-we-review/">How we classify stores</a>'
     +   '</div>'
     + '</div>'
+    + '<picture class="hp-hero-pic">'
+    +   '<source type="image/webp" srcset="assets/hero-mobile.webp">'
+    +   '<img class="hp-hero-img" src="assets/hero-mobile.jpg" width="1122" height="1402" alt="Three tall figures standing outdoors: denim and tee, black vest and trousers, cream sweater and chocolate pants" loading="eager" fetchpriority="high">'
+    + '</picture>'
     + '</section>'
 
-    // ── BROWSE CARDS ──
-    + '<h2 class="hp-section-label">Browse by category</h2>'
-    + (countNote ? '<p class="hp-browse-note">' + countNote + '</p>' : '')
-    + '<section class="hp-browse-grid">'
-    +   browseCard('men', 'Men’s Tall', menStores.length + ' stores with inseams up to ' + maxIns + '″')
-    +   browseCard('women', 'Women’s Tall', womenStores.length + ' stores with tall or longer sizing')
+    // ── TRUST STRIP ── only what the data and the site's rules support.
+    + '<section class="hp-trust" aria-label="About this directory">'
+    + '<ul>'
+    +   '<li><strong>' + stats.stores + '</strong> stores listed</li>'
+    +   '<li><strong>' + stats.men + '</strong> men’s listings</li>'
+    +   '<li><strong>' + stats.women + '</strong> women’s listings</li>'
+    +   '<li><strong>No sponsored listings</strong> Stores cannot pay to be listed or ranked</li>'
+    +   '<li><strong>Open browsing</strong> No account needed</li>'
+    + '</ul>'
+    + '<p class="hp-trust-note">Store data updated ' + DATA_UPDATED + '. Each listing shows whether its sizes have been verified.</p>'
     + '</section>'
 
-    // ── BRAND MARQUEE ──
-    // The second copy only fills the loop, so it is hidden from keyboards and screen readers.
-    + '<div class="hp-marquee" id="brandMarquee">'
-    +   '<div class="hp-marquee-track">'
-    +     '<nav class="hp-marquee-set" aria-label="Tall-only brands">' + brandsHTML + '</nav>'
-    +     '<div class="hp-marquee-set" aria-hidden="true" inert>' + brandsHTML + '</div>'
-    +   '</div>'
-    + '</div>'
-;
+    // ── FIT PROBLEMS ──
+    + (tiles.length ? '<section class="hp-section" aria-labelledby="hpFit">'
+    + '<div class="hp-section-head"><h2 id="hpFit">Browse by fit problem</h2>'
+    + '<p>Pick what never fits. Each link opens the directory filtered to stores with that category on file.</p></div>'
+    + '<ul class="hp-tiles">' + tilesHTML + '</ul>'
+    + '</section>' : '')
 
-    // Tabbing through the brands scrolls each one into view; put the strip back when focus leaves.
-    var marquee = document.getElementById('brandMarquee');
-    marquee.addEventListener('focusin', function(e) {
-        if (e.target.matches(':focus-visible')) e.target.scrollIntoView({ block: 'nearest', inline: 'center' });
-    });
-    marquee.addEventListener('focusout', function(e) {
-        if (!marquee.contains(e.relatedTarget)) marquee.scrollLeft = 0;
-    });
-    // No pause button: the banner holds still while a pointer rests on it (CSS :hover),
-    // while a brand has keyboard focus, and for as long as a finger is pressed on it.
-    marquee.addEventListener('pointerdown', function(e) {
-        if (e.pointerType !== 'mouse') marquee.classList.add('paused');
-    });
-    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function(type) {
-        marquee.addEventListener(type, function() { marquee.classList.remove('paused'); });
-    });
+    // ── STORE TYPES ──
+    + '<section class="hp-section hp-section-sunken" aria-labelledby="hpTypes">'
+    + '<div class="hp-section-head"><h2 id="hpTypes">Explore store types</h2>'
+    + '<p>Every listing is labeled with one of these, so you know what kind of tall sizing to expect.</p></div>'
+    + '<ul class="hp-types">' + typesHTML + '</ul>'
+    + '</section>'
+
+    // ── SELECTED STORES ──
+    + (picks.length ? '<section class="hp-section" aria-labelledby="hpPicks">'
+    + '<div class="hp-section-head"><h2 id="hpPicks">Selected stores</h2>'
+    + '<p>Editorial picks. No store pays to appear here.</p></div>'
+    + '<ul class="hp-picks">' + picksHTML + '</ul>'
+    + '</section>' : '')
+
+    // ── GUIDES ── only pages that exist.
+    + '<section class="hp-section" aria-labelledby="hpGuides">'
+    + '<div class="hp-section-head"><h2 id="hpGuides">Guides</h2></div>'
+    + '<ul class="hp-guides">'
+    +   '<li><a href="/how-we-review/"><h3>How we review stores</h3><p>What we look for, what we record, and what we do not know.</p></a></li>'
+    +   '<li><a href="/resources/"><h3>Tall resources</h3><p>Other tall sites, projects and communities worth checking.</p></a></li>'
+    + '</ul>'
+    + '</section>';
 
     document.getElementById('homeFooter').innerHTML =
         '<div class="hp-footer-inner">'
@@ -799,7 +873,7 @@ function renderHomepage() {
     +         '<ul>'
     +           '<li><a href="/about/">About</a></li>'
     +           '<li><a href="/how-we-review/">How We Review</a></li>'
-    +           '<li><a href="resources/index.html">Tall Resources</a></li>'
+    +           '<li><a href="/resources/">Tall Resources</a></li>'
     +           '<li><a href="/privacy/">Privacy</a></li>'
     +           '<li><a href="/terms/">Terms</a></li>'
     +         '</ul>'
@@ -814,6 +888,7 @@ function renderHomepage() {
     +     '</div>'
     +     '<div class="hp-footer-bottom">'
     +       '<span>© ' + new Date().getFullYear() + ' Tallfind · No active affiliate links as of December 2026. Brands can’t pay to be listed. <a href="/how-we-review/#disclosure">Affiliate disclosure</a>.</span>'
+    +       '<span class="hp-footer-legal">' + FOOTER_LEGAL + '</span>'
     +     '</div>'
     +   '</div>';
 }
@@ -916,6 +991,7 @@ if (_BROWSER) document.addEventListener('click', function (e) {
             e.preventDefault();
             var opts = {};
             if (el.dataset.filter) opts.filter = el.dataset.filter;
+            if (el.dataset.cat) opts.category = el.dataset.cat;
             if (el.dataset.inseam) opts.inseam = parseInt(el.dataset.inseam, 10);
             if (el.dataset.store) opts.store = el.dataset.store;
             switchTab(el.dataset.tab, opts);
@@ -1192,10 +1268,11 @@ async function initApp() {
     try {
         await Promise.all([
             loadData(),
+            loadFeatured(),
             (window.Tallfind && window.Tallfind.affiliates && window.Tallfind.affiliates.ready) || Promise.resolve()
         ]);
         sortStoreArrays();
-        const _metaText = 'A directory of ' + countStores() + ' clothing stores with tall sizing for men and women. Compare inseams, top sizes and tall-only brands.';
+        const _metaText = homeDescription(homeStats());
         document.getElementById('metaDesc').setAttribute('content', _metaText);
         document.getElementById('ogDesc').setAttribute('content', _metaText);
         const st = readURLState();
@@ -1266,6 +1343,17 @@ if (_BROWSER) {
         shopUrl,
         shopLink,
         homeCountNote,
+        homeStats,
+        renderHomepage,
+        setFeatured: function(list) { featured = list; },
+        homeDescription,
+        categoryTiles,
+        storeTypes,
+        featuredPicks,
+        CLASS_DEFS,
+        FIT_PROBLEMS,
+        TILE_MIN,
+        FOOTER_LEGAL,
         formatInseam,
         sizingRows,
         storeView,

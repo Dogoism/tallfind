@@ -5,38 +5,91 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none';">
-    <meta name="description" id="metaDesc" content="A directory of clothing stores with tall sizing for men and women. Compare inseams, top sizes and tall-only brands.">
-    <meta name="theme-color" content="#F7F8FA">
+    <!-- home:description -->
+    <meta name="description" id="metaDesc" content="Discover 86 stores for tall men and women, from specialist brands to dedicated tall ranges, Big &amp; Tall, longer lengths and made to measure.">
+    <!-- /home:description -->
+    <meta name="theme-color" content="#F6F2EA">
     <link rel="canonical" href="https://tallfind.com/">
     <meta property="og:title" content="Tallfind | Reviewed Tall Clothing Directory">
-    <meta property="og:description" id="ogDesc" content="A directory of clothing stores with tall sizing for men and women. Compare inseams, top sizes and tall-only brands.">
+    <!-- home:og -->
+    <meta property="og:description" id="ogDesc" content="Discover 86 stores for tall men and women, from specialist brands to dedicated tall ranges, Big &amp; Tall, longer lengths and made to measure.">
+    <!-- /home:og -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://tallfind.com/">
     <meta property="og:image" content="https://tallfind.com/assets/og-image.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Tall fashion — Tallfind directory preview">
+    <meta property="og:image:alt" content="Tallfind tall clothing directory preview">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Tallfind | Reviewed Tall Clothing Directory">
-    <meta name="twitter:description" content="A directory of clothing stores with tall sizing for men and women. Compare inseams, top sizes and tall-only brands.">
+    <!-- home:twitter -->
+    <meta name="twitter:description" content="Discover 86 stores for tall men and women, from specialist brands to dedicated tall ranges, Big &amp; Tall, longer lengths and made to measure.">
+    <!-- /home:twitter -->
     <meta name="twitter:image" content="https://tallfind.com/assets/og-image.jpg">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <title>Tallfind | Reviewed Tall Clothing Directory</title>
+    <!-- home:jsonld -->
     <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "Tallfind",
-        "url": "https://tallfind.com/",
-        "logo": "https://tallfind.com/assets/og-image.jpg",
-        "description": "A directory of clothing stores with tall sizing for men and women. Compare inseams, top sizes and tall-only brands.",
-        "sameAs": []
-    }
+{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Organization",
+            "@id": "https://tallfind.com/#organization",
+            "name": "Tallfind",
+            "url": "https://tallfind.com/",
+            "logo": "https://tallfind.com/assets/og-image.jpg",
+            "description": "Discover 86 stores for tall men and women, from specialist brands to dedicated tall ranges, Big & Tall, longer lengths and made to measure.",
+            "sameAs": []
+        },
+        {
+            "@type": "WebSite",
+            "@id": "https://tallfind.com/#website",
+            "name": "Tallfind",
+            "url": "https://tallfind.com/",
+            "description": "Discover 86 stores for tall men and women, from specialist brands to dedicated tall ranges, Big & Tall, longer lengths and made to measure.",
+            "publisher": {
+                "@id": "https://tallfind.com/#organization"
+            }
+        },
+        {
+            "@type": "CollectionPage",
+            "@id": "https://tallfind.com/#webpage",
+            "url": "https://tallfind.com/",
+            "name": "Find clothes that fit your height.",
+            "description": "Discover 86 stores for tall men and women, from specialist brands to dedicated tall ranges, Big & Tall, longer lengths and made to measure.",
+            "isPartOf": {
+                "@id": "https://tallfind.com/#website"
+            },
+            "mainEntity": {
+                "@type": "ItemList",
+                "numberOfItems": 2,
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "url": "https://tallfind.com/men/",
+                        "name": "Men’s tall clothing stores",
+                        "description": "53 stores"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "url": "https://tallfind.com/women/",
+                        "name": "Women’s tall clothing stores",
+                        "description": "46 stores"
+                    }
+                ]
+            }
+        }
+    ]
+}
     </script>
+    <!-- /home:jsonld -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link id="fontStylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print">
-    <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+    <link id="fontStylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet" media="print">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet"></noscript>
     <script src="assets/bootstrap.js"></script>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-98C0R7CN01"></script>
@@ -47,11 +100,11 @@
 <a class="skip-link" href="#content">Skip to main content</a>
 <header>
     <a class="logo" href="/" data-action="home" aria-label="Tallfind home">Tall<em>find</em></a>
-    <nav class="header-nav" aria-label="Directory sections">
-        <a class="pill pill-sm on" id="tab-home" href="/" aria-current="page" data-action="tab" data-tab="home">Home</a>
-        <a class="pill pill-sm" id="tab-men" href="/men/" data-action="tab" data-tab="men">Men's</a>
-        <a class="pill pill-sm" id="tab-women" href="/women/" data-action="tab" data-tab="women">Women's</a>
-        <a class="pill pill-sm" href="resources/index.html">Resources</a>
+    <nav class="header-nav" aria-label="Main">
+        <a class="pill pill-sm" id="tab-men" href="/men/" data-action="tab" data-tab="men">Men</a>
+        <a class="pill pill-sm" id="tab-women" href="/women/" data-action="tab" data-tab="women">Women</a>
+        <a class="pill pill-sm" href="/how-we-review/">How we review</a>
+        <a class="pill pill-sm" href="/resources/">Resources</a>
     </nav>
     <form class="search-wrap" role="search" id="storeSearch">
         <label for="searchInput" class="sr-only" id="searchLabel">Search stores</label>
@@ -70,12 +123,20 @@
 <!-- HOMEPAGE -->
 <div id="homepageSection">
     <div id="homepageContent">
+        <!-- home:noscript -->
         <noscript>
-            <div class="wrap" style="padding-top:32px">
-                <h1 style="font-family:var(--serif);font-size:2.4rem;letter-spacing:-0.03em;margin-bottom:12px">Find tall clothing brands that actually fit.</h1>
-                <p style="color:var(--muted);max-width:600px;line-height:1.6">A directory of clothing stores with tall sizing for men and women. Compare inseams, top sizes and tall-only brands. Use the links above to browse, or enable JavaScript for filters.</p>
+            <div class="wrap hp-noscript">
+                <h1>Find clothes that fit your height.</h1>
+                <p>Discover 86 stores for tall men and women, from specialist brands to dedicated tall ranges, Big &amp; Tall, longer lengths and made to measure.</p>
+                <ul>
+                    <li><a href="/men/">Men’s tall stores (53)</a></li>
+                    <li><a href="/women/">Women’s tall stores (46)</a></li>
+                    <li><a href="/how-we-review/">How we classify stores</a></li>
+                </ul>
+                <p>Filters, search and saved stores need JavaScript.</p>
             </div>
         </noscript>
+        <!-- /home:noscript -->
     </div>
 </div>
 
