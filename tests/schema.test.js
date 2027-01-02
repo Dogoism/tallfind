@@ -226,22 +226,85 @@ describe('filter controls stay hidden until the data is there', () => {
 
     it('is below the threshold for all three in today\'s data, so nothing shows', () => {
         ['men', 'women'].forEach(dir => ['category', 'priceBand', 'shipsTo'].forEach(k => {
-            expect(filterCoverage(dirs[dir], k), dir + ' ' + k).toBe(0);
+            expect(filterCoverage(dirs[dir], k), dir + ' ' + k).toBeLessThan(FILTER_COVERAGE_MIN);
         }));
+    });
+
+    it('has Batch 1 coverage: 7 of 56 men\'s and 14 of 51 women\'s entries', () => {
+        ['category', 'priceBand', 'shipsTo'].forEach(k => {
+            expect(dirs.men.filter(s => s[k === 'category' ? 'categoriesDetailed' : k].length).length, 'men ' + k).toBe(7);
+            expect(dirs.women.filter(s => s[k === 'category' ? 'categoriesDetailed' : k].length).length, 'women ' + k).toBe(14);
+        });
+        expect(dirs.men.length).toBe(56);
+        expect(dirs.women.length).toBe(51);
     });
 });
 
-describe('migrated data', () => {
+describe('entered data', () => {
     const data = JSON.parse(readFileSync('data/stores.json', 'utf8'));
-    const entries = data.flatMap(s => ['men', 'women'].filter(d => s[d]).map(d => ({ name: s.name, dir: d, e: s[d] })));
+    const entries = data.flatMap(s => ['men', 'women'].filter(d => s[d]).map(d => ({ name: s.name, dir: d, key: s.name + ' ' + d, e: s[d] })));
+    const BATCH_1 = [
+        'ASOS women', 'Athleta women', 'Banana Republic women', 'Gap men', 'Gap women', 'Old Navy men', 'Old Navy women',
+        'Levi\'s men', 'Levi\'s women', 'Nike men', 'REI men', 'REI women', 'L.L.Bean men', 'L.L.Bean women',
+        'JCPenney men', 'JCPenney women', 'Dorothy Perkins women', 'Next women', 'Zalando women',
+        'Pretty Little Thing women', 'Yours Clothing women',
+    ].sort();
+    const having = (field) => entries.filter(x => field in x.e).map(x => x.key).sort();
+    const valueOf = (field) => Object.fromEntries(entries.filter(x => x.e[field] != null && field in x.e).map(x => [x.key, x.e[field]]));
 
-    it('sets a region only on the three verified UK storefronts', () => {
-        expect(entries.filter(x => 'region' in x.e).map(x => x.name + ' ' + x.dir + ' ' + x.e.region))
-            .toEqual(['Dorothy Perkins women UK', 'Next women UK', 'Zalando women UK']);
+    it('fills detailed categories, price, shipping and returns for the 21 Batch 1 entries only', () => {
+        ['categoriesDetailed', 'priceBand', 'shipsTo', 'returnsNote', 'heightRange', 'shoeSizeRange'].forEach(f => {
+            expect(having(f), f).toEqual(BATCH_1);
+        });
+        expect(having('dressSizeRange')).toEqual(BATCH_1.filter(k => k.endsWith(' women')));
     });
 
-    it('adds exactly the five approved secondary links', () => {
-        expect(entries.flatMap(x => (x.e.secondaryLinks || []).map(l => x.name + ' ' + x.dir + ' ' + l.url))).toEqual([
+    it('sets a region on Batch 1 and the two Global storefronts', () => {
+        const region = valueOf('region');
+        expect(Object.keys(region).sort()).toEqual(BATCH_1.concat(['Just Tall men', 'Long Legs London women']).sort());
+        expect(Object.keys(region).filter(k => region[k] === 'UK').sort()).toEqual(['Dorothy Perkins women', 'Next women', 'Zalando women']);
+        expect(Object.keys(region).filter(k => region[k] === 'Global').sort()).toEqual(['Just Tall men', 'Long Legs London women']);
+        expect(region['Yours Clothing women']).toBe('US');
+    });
+
+    it('uses the approved price bands', () => {
+        const price = valueOf('priceBand');
+        const of = (band) => Object.keys(price).filter(k => price[k] === band).sort();
+        expect(of('budget')).toEqual(['Dorothy Perkins women', 'JCPenney men', 'JCPenney women', 'Old Navy men', 'Old Navy women']);
+        expect(of('premium')).toEqual(['Athleta women', 'Banana Republic women']);
+        expect(of('luxury')).toEqual([]);
+        expect(price['Pretty Little Thing women']).toBe('mid');
+        expect(price['REI women']).toBe('mid');
+        expect(price['REI men']).toBe('mid');
+        expect(of('mid').length).toBe(14);
+    });
+
+    it('lists only confirmed shipping destinations', () => {
+        const ships = valueOf('shipsTo');
+        expect(ships['Pretty Little Thing women']).toEqual(['US', 'CA']);
+        expect(ships['Yours Clothing women']).toEqual(['US', 'CA', 'AU', 'EU']);
+        ['Dorothy Perkins women', 'Next women', 'Zalando women'].forEach(k => expect(ships[k], k).toEqual(['UK']));
+        expect(Object.keys(ships).filter(k => JSON.stringify(ships[k]) === '["US"]').length).toBe(16);
+    });
+
+    it('gives a height range only where the retailer publishes one, in its wording', () => {
+        expect(valueOf('heightRange')).toEqual({
+            'ASOS women': '5’9”/1.75m or over',
+            'Gap men': '6’ and taller',
+            'Gap women': '5’10” and taller',
+            'Old Navy women': '5’9” and taller',
+            'Nike men': '6’ – 6’5”/183-196cm (Tall tops)',
+            'Next women': '5\' 10" and over',
+        });
+    });
+
+    it('gives dress sizes for ASOS and Next only, and shoe sizes for Yours Clothing only', () => {
+        expect(valueOf('dressSizeRange')).toEqual({ 'ASOS women': 'UK 4, 6, 8, 10, 12, 14, 16, 18', 'Next women': '6 - 20' });
+        expect(valueOf('shoeSizeRange')).toEqual({ 'Yours Clothing women': '8, 9, 10, 11, 12, 13, 14, 15' });
+    });
+
+    it('keeps the five approved secondary links', () => {
+        expect(entries.flatMap(x => (x.e.secondaryLinks || []).map(l => x.key + ' ' + l.url))).toEqual([
             'Abercrombie & Fitch men https://www.abercrombie.com/shop/us/mens-tall-tops-tops',
             'Banana Republic men https://bananarepublic.gap.com/browse/mens-tall/casual-shirts?cid=1126983',
             'Todd Shelton men https://toddshelton.com/shirts/tall-men',
@@ -250,9 +313,7 @@ describe('migrated data', () => {
         ]);
     });
 
-    it('fills none of the other new fields', () => {
-        ['categoriesDetailed', 'priceBand', 'shipsTo', 'returnsNote', 'heightRange', 'dressSizeRange', 'shoeSizeRange'].forEach(f => {
-            expect(entries.filter(x => f in x.e).map(x => x.name), f).toEqual([]);
-        });
+    it('lists Todd Shelton men for tops and bottoms', () => {
+        expect(data.find(s => s.name === 'Todd Shelton').men.categories).toEqual(['tops', 'bottoms']);
     });
 });

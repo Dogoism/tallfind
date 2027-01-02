@@ -540,7 +540,26 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "jeans",
+        "trousers",
+        "dresses",
+        "tops",
+        "jackets-coats",
+        "activewear",
+        "loungewear",
+        "knitwear"
+      ],
+      "region": "US",
+      "priceBand": "mid",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "Return within 28 days of delivery or collection availability. Relevant return deductions may apply.",
+      "heightRange": "5’9”/1.75m or over",
+      "dressSizeRange": "UK 4, 6, 8, 10, 12, 14, 16, 18",
+      "shoeSizeRange": null
     }
   },
   {
@@ -569,7 +588,24 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "trousers",
+        "dresses",
+        "tops",
+        "jackets-coats",
+        "activewear",
+        "knitwear"
+      ],
+      "region": "US",
+      "priceBand": "premium",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "30 days from online delivery. Give-it-a-Workout Guarantee applies. Final sale excluded.",
+      "heightRange": null,
+      "dressSizeRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -626,7 +662,23 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "jeans",
+        "trousers",
+        "dresses",
+        "tops",
+        "skirts"
+      ],
+      "region": "US",
+      "priceBand": "premium",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "Standard 30 days from online delivery. Nonmembers pay $6 for mail returns. Some memberships extend the window.",
+      "heightRange": null,
+      "dressSizeRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -893,7 +945,28 @@
         "sourceUrl": null,
         "lastVerified": null
       },
-      "region": "UK"
+      "region": "UK",
+      "categoriesDetailed": [
+        "jeans",
+        "trousers",
+        "dresses",
+        "tops",
+        "jackets-coats",
+        "swimwear",
+        "loungewear",
+        "shorts",
+        "skirts",
+        "knitwear",
+        "underwear"
+      ],
+      "priceBand": "budget",
+      "shipsTo": [
+        "UK"
+      ],
+      "returnsNote": "Standard 21 days from receipt. Deliver+ provides an additional 14 days to initiate a return.",
+      "heightRange": null,
+      "dressSizeRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -1209,7 +1282,23 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "jeans",
+        "trousers",
+        "tops",
+        "jackets-coats",
+        "loungewear",
+        "knitwear"
+      ],
+      "region": "US",
+      "priceBand": "mid",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "Standard 30 days from online delivery. Nonmembers pay $6 for mail returns. Some memberships extend the window.",
+      "heightRange": "6’ and taller",
+      "shoeSizeRange": null
     },
     "women": {
       "classification": "Tall Section",
@@ -1233,7 +1322,28 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "jeans",
+        "trousers",
+        "dresses",
+        "tops",
+        "jackets-coats",
+        "activewear",
+        "loungewear",
+        "shorts",
+        "skirts",
+        "knitwear"
+      ],
+      "region": "US",
+      "priceBand": "mid",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "Standard 30 days from online delivery. Nonmembers pay $6 for mail returns. Membership extensions apply.",
+      "heightRange": "5’10” and taller",
+      "dressSizeRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -1489,7 +1599,27 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "jeans",
+        "trousers",
+        "tops",
+        "jackets-coats",
+        "activewear",
+        "loungewear",
+        "suits-workwear",
+        "shorts",
+        "knitwear",
+        "underwear"
+      ],
+      "region": "US",
+      "priceBand": "budget",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "Most eligible items can be returned within 60 days of purchase with receipt. Online mail returns available.",
+      "heightRange": null,
+      "shoeSizeRange": null
     },
     "women": {
       "classification": "Tall Section",
@@ -1511,7 +1641,28 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "jeans",
+        "trousers",
+        "dresses",
+        "tops",
+        "jackets-coats",
+        "activewear",
+        "loungewear",
+        "suits-workwear",
+        "skirts",
+        "knitwear"
+      ],
+      "region": "US",
+      "priceBand": "budget",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "Most eligible items within 60 days of purchase with receipt. Online mail returns available.",
+      "heightRange": null,
+      "dressSizeRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -1568,7 +1719,8 @@
         "status": "verified",
         "sourceUrl": "https://justtall.com/en-us/products/plain-tall-mens-t-shirt-black",
         "lastVerified": "2026-12-31"
-      }
+      },
+      "region": "Global"
     }
   },
   {
@@ -1655,7 +1807,22 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "jeans",
+        "trousers",
+        "tops",
+        "loungewear",
+        "knitwear"
+      ],
+      "region": "US",
+      "priceBand": "mid",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "Generally one year from purchase. After one year, defects in materials or craftsmanship may be considered.",
+      "heightRange": null,
+      "shoeSizeRange": null
     },
     "women": {
       "classification": "Tall Section",
@@ -1677,7 +1844,24 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "jeans",
+        "trousers",
+        "tops",
+        "swimwear",
+        "loungewear",
+        "knitwear"
+      ],
+      "region": "US",
+      "priceBand": "mid",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "Generally one year from purchase. Later consideration for material or craftsmanship defects.",
+      "heightRange": null,
+      "dressSizeRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -1764,7 +1948,22 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "jeans",
+        "trousers",
+        "tops",
+        "jackets-coats",
+        "shorts"
+      ],
+      "region": "US",
+      "priceBand": "mid",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "Standard 30-day returns and exchanges. Items must be unworn and unaltered with original tags. Final sale excluded.",
+      "heightRange": null,
+      "shoeSizeRange": null
     },
     "women": {
       "classification": "Tall Section",
@@ -1785,7 +1984,20 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "jeans",
+        "trousers"
+      ],
+      "region": "US",
+      "priceBand": "mid",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "Standard 30-day returns and exchanges. Unworn, unaltered condition with original tags required. Final sale excluded.",
+      "heightRange": null,
+      "dressSizeRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -1847,7 +2059,8 @@
         "status": "needs review",
         "sourceUrl": "https://www.longlegslondon.com/en-us/pages/about-us",
         "lastVerified": null
-      }
+      },
+      "region": "Global"
     }
   },
   {
@@ -2156,7 +2369,27 @@
         "sourceUrl": null,
         "lastVerified": null
       },
-      "region": "UK"
+      "region": "UK",
+      "categoriesDetailed": [
+        "jeans",
+        "trousers",
+        "dresses",
+        "tops",
+        "jackets-coats",
+        "swimwear",
+        "loungewear",
+        "shorts",
+        "skirts",
+        "knitwear"
+      ],
+      "priceBand": "mid",
+      "shipsTo": [
+        "UK"
+      ],
+      "returnsNote": "28 days. Items must be in perfect condition and original packaging. Exceptions apply.",
+      "heightRange": "5' 10\" and over",
+      "dressSizeRange": "6 - 20",
+      "shoeSizeRange": null
     }
   },
   {
@@ -2185,7 +2418,23 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "trousers",
+        "tops",
+        "jackets-coats",
+        "activewear",
+        "loungewear",
+        "shorts"
+      ],
+      "region": "US",
+      "priceBand": "mid",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "60 days from online delivery or store purchase, subject to exceptions.",
+      "heightRange": "6’ – 6’5”/183-196cm (Tall tops)",
+      "shoeSizeRange": null
     }
   },
   {
@@ -2242,7 +2491,26 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "jeans",
+        "trousers",
+        "tops",
+        "jackets-coats",
+        "activewear",
+        "swimwear",
+        "loungewear",
+        "shorts",
+        "knitwear"
+      ],
+      "region": "US",
+      "priceBand": "budget",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "Standard 30 days from online delivery. Nonmembers pay $6 for mail returns. Some memberships extend the window.",
+      "heightRange": null,
+      "shoeSizeRange": null
     },
     "women": {
       "classification": "Tall Section",
@@ -2264,7 +2532,29 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "jeans",
+        "trousers",
+        "dresses",
+        "tops",
+        "jackets-coats",
+        "activewear",
+        "swimwear",
+        "loungewear",
+        "shorts",
+        "skirts",
+        "knitwear"
+      ],
+      "region": "US",
+      "priceBand": "budget",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "Standard 30 days from online delivery. Nonmembers pay $6 for mail returns. Membership extensions apply.",
+      "heightRange": "5’9” and taller",
+      "dressSizeRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -2322,7 +2612,29 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "jeans",
+        "trousers",
+        "dresses",
+        "tops",
+        "jackets-coats",
+        "swimwear",
+        "loungewear",
+        "shorts",
+        "skirts",
+        "knitwear"
+      ],
+      "region": "US",
+      "priceBand": "mid",
+      "shipsTo": [
+        "US",
+        "CA"
+      ],
+      "returnsNote": "21 days from receipt. A $14.99 return charge per parcel is deducted from the refund under the inspected policy.",
+      "heightRange": null,
+      "dressSizeRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -2408,7 +2720,24 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "trousers",
+        "tops",
+        "jackets-coats",
+        "activewear",
+        "swimwear",
+        "knitwear",
+        "underwear"
+      ],
+      "region": "US",
+      "priceBand": "mid",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "Generally one year for REI Co-op members and 90 days for nonmembers, with exceptions.",
+      "heightRange": null,
+      "shoeSizeRange": null
     },
     "women": {
       "classification": "Tall Section",
@@ -2430,7 +2759,22 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "trousers",
+        "tops",
+        "activewear",
+        "swimwear"
+      ],
+      "region": "US",
+      "priceBand": "mid",
+      "shipsTo": [
+        "US"
+      ],
+      "returnsNote": "Generally one year for members and 90 days for nonmembers. Exceptions apply.",
+      "heightRange": null,
+      "dressSizeRange": null,
+      "shoeSizeRange": null
     }
   },
   {
@@ -2729,6 +3073,7 @@
     "men": {
       "classification": "Tall Section",
       "categories": [
+        "tops",
         "bottoms"
       ],
       "inseamMin": null,
@@ -3022,7 +3367,31 @@
         "status": "unverified",
         "sourceUrl": null,
         "lastVerified": null
-      }
+      },
+      "categoriesDetailed": [
+        "jeans",
+        "trousers",
+        "dresses",
+        "tops",
+        "jackets-coats",
+        "swimwear",
+        "loungewear",
+        "shoes",
+        "skirts",
+        "knitwear"
+      ],
+      "region": "US",
+      "priceBand": "mid",
+      "shipsTo": [
+        "US",
+        "CA",
+        "AU",
+        "EU"
+      ],
+      "returnsNote": "Standard online return period of 28 days. Items must be unworn, resalable and have tags attached.",
+      "heightRange": null,
+      "dressSizeRange": null,
+      "shoeSizeRange": "8, 9, 10, 11, 12, 13, 14, 15"
     }
   },
   {
@@ -3052,7 +3421,30 @@
         "sourceUrl": null,
         "lastVerified": null
       },
-      "region": "UK"
+      "region": "UK",
+      "categoriesDetailed": [
+        "jeans",
+        "trousers",
+        "dresses",
+        "tops",
+        "jackets-coats",
+        "activewear",
+        "swimwear",
+        "loungewear",
+        "suits-workwear",
+        "shorts",
+        "skirts",
+        "knitwear",
+        "underwear"
+      ],
+      "priceBand": "mid",
+      "shipsTo": [
+        "UK"
+      ],
+      "returnsNote": "Unused items may be returned within 30 days free of charge.",
+      "heightRange": null,
+      "dressSizeRange": null,
+      "shoeSizeRange": null
     }
   }
 ]
