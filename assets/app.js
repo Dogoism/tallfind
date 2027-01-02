@@ -714,6 +714,9 @@ function searchAllStores(q) {
 
 const DIR_LABEL = { men: 'Men’s', women: 'Women’s' };
 // TallFind is not tied to any store it lists. The same sentence is in assets/shared.js.
+// The founder's note, in the owner's words. Shown once, under the discovery sections.
+const FOUNDER_NOTE = 'I am Usman, 6\'5", and I built TallFind because finding clothes that fit my height took too much searching. '
+    + 'TallFind lists stores for tall men and women, classifies them honestly, and keeps browsing open. No sponsored listings.';
 const FOOTER_LEGAL = 'TallFind is an independent directory. Store and brand names are trademarks of their owners and are used only to identify them.';
 const HOME_TITLE = 'TallFind | Reviewed Tall Clothing Directory';
 
@@ -855,6 +858,10 @@ function renderHomepage() {
     + '<div class="hp-section-head"><h2 id="hpGuides">Guides</h2></div>'
     + '<ul class="hp-guides">' + GUIDES.map(g => '<li><a href="/guides/' + g.slug + '/"><h3>' + escapeHtml(g.title) + '</h3><p>' + escapeHtml(g.summary) + '</p></a></li>').join('') + '</ul>'
     + '<p class="hp-guides-more"><a class="hp-cta-link" href="/guides/">All guides</a> <a class="hp-cta-link" href="/how-we-review/">How we review stores</a> <a class="hp-cta-link" href="/resources/">Tall resources</a></p>'
+    + '</section>'
+    + '<section class="hp-section hp-founder" aria-labelledby="hpWhy">'
+    + '<div class="hp-founder-note"><h2 id="hpWhy">Why TallFind exists</h2>'
+    + '<p>' + escapeHtml(FOUNDER_NOTE) + '</p></div>'
     + '</section>';
 
     document.getElementById('homeFooter').innerHTML =
@@ -1362,6 +1369,7 @@ if (_BROWSER) {
         TILE_MIN,
         GUIDES,
         FOOTER_LEGAL,
+        FOUNDER_NOTE,
         formatInseam,
         sizingRows,
         storeView,

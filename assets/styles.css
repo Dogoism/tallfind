@@ -281,6 +281,19 @@
         .hp-guides h3 { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
         .hp-guides-more { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin-top: var(--space-5); }
         .hp-guides p { margin-top: var(--space-2); font-size: var(--text-sm); line-height: var(--leading-body); color: var(--color-ink-muted); }
+        /* Founder's note: one short paragraph in the display face, set to a readable measure. */
+        .hp-founder-note { max-width: 40rem; padding-left: var(--space-4); border-left: 3px solid var(--color-accent); }
+        .hp-founder-note h2 {
+            font-family: var(--font-body); font-size: var(--text-sm); font-weight: 700; line-height: var(--leading-snug);
+            color: var(--color-accent); margin-bottom: var(--space-2);
+        }
+        .hp-founder-note p {
+            font-family: var(--font-display); font-size: var(--text-lg); line-height: 1.5; color: var(--color-ink);
+        }
+        @media (min-width: 700px) {
+            .hp-founder-note { padding-left: var(--space-5); }
+            .hp-founder-note p { font-size: var(--text-xl); line-height: 1.45; }
+        }
         #homepageContent > .hp-section:last-child { padding-bottom: var(--space-8); }
 
         @media (min-width: 700px) {
