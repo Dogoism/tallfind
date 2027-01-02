@@ -4,6 +4,8 @@ import re
 from html import escape
 from pathlib import Path
 
+from validate_data import store_slug
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -119,7 +121,7 @@ def listing(store, key):
         links = f'<ul class="card-links" aria-label="More at {name}">{items}</ul>'
     note = f'<p class="card-note">{escape(data["note"])}</p>' if data.get("note") else ""
     return ('<li><div class="card-wrap"><div class="store-card">'
-            f'<h2 class="link-title">{name}</h2>'
+            f'<h2 class="link-title"><a href="/stores/{store_slug(store)}/">{name}</a></h2>'
             f'<ul class="badges">{badges}</ul>'
             f'{measure_html}{note}'
             + (f'<dl class="sizing">{rows}</dl>' if rows else "")
@@ -172,3 +174,6 @@ if __name__ == "__main__":
     records = json.loads((ROOT / "data/stores.json").read_text(encoding="utf-8"))
     build(records, "men", "women")
     build(records, "women", "men")
+    # Store pages and the sitemap come from the same data, so one command refreshes everything.
+    import build_store_pages
+    build_store_pages.build_all(records)

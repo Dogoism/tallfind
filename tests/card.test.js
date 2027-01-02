@@ -54,6 +54,25 @@ describe('store card: content', () => {
     });
 });
 
+describe('store card: link to the store page', () => {
+    it('links the name to /stores/<slug>/ in both the static and interactive card', () => {
+        [card(), card({}, {}, { isFaved: false })].forEach(el => {
+            const a = el.querySelector('.link-title a');
+            expect(a.getAttribute('href')).toBe('/stores/test-and-co/');
+            expect(a.textContent).toBe('Test & Co');
+            expect(a.hasAttribute('target')).toBe(false);
+        });
+    });
+
+    it('uses the store\'s own slug field when it has one', () => {
+        expect(card({}, { slug: 'test-co-uk' }).querySelector('.link-title a').getAttribute('href')).toBe('/stores/test-co-uk/');
+    });
+
+    it('keeps the Shop button pointing at the store, not the page', () => {
+        expect(card().querySelector('.shop-btn').getAttribute('href')).toBe('https://testco.com/');
+    });
+});
+
 describe('store card: classification badges', () => {
     it.each([
         ['Tall-Only', '★ Tall-Only', 'badge-tall-only'],
@@ -249,6 +268,7 @@ describe.each(['men', 'women'])('%s static directory uses the same card', dir =>
     const built = [...page.querySelectorAll('.grid > li > .card-wrap')];
     const read = (el) => ({
         name: text(el, '.link-title'),
+        page: el.querySelector('.link-title a') ? el.querySelector('.link-title a').getAttribute('href') : null,
         badges: [...el.querySelectorAll('.badge')].map(b => b.className + '|' + b.textContent),
         measure: el.querySelector('.card-measure') ? el.querySelector('.card-measure').className + '|' + text(el, '.card-measure') : null,
         note: text(el, '.card-note'),
